@@ -61,6 +61,11 @@ img.hero-img { display:block; height:auto; object-fit:cover; }
 /* light grey on the BEFORE half only: multiply turns the white paper grey and leaves the pencil lines black.
    The divider in the drawing sits at 885px of 1774px. */
 .ut-illust-before { position:absolute; top:0; bottom:0; left:0; width:calc(100% * 885 / 1774); background:#ECECE9; mix-blend-mode:multiply; pointer-events:none; }
+/* Finding 02: 2 rows x 2 images (illustration + zine photo); column widths follow each image's ratio (885:887 vs 4:3) so both share a row height. 1px gaps show the border colour as dividers. */
+.ut-illust-grid { display:grid; grid-template-columns:minmax(0,0.9977fr) minmax(0,1.3333fr); gap:1px; background:var(--border); }
+.ut-illust-grid img { width:100%; height:100%; object-fit:cover; }   /* absorbs the sub-pixel height difference in each row */
+.ut-illust-cell { position:relative; }
+.ut-illust-cell.is-before::after { content:""; position:absolute; inset:0; background:#ECECE9; mix-blend-mode:multiply; pointer-events:none; }
 
 /* FINDING 01 SCREENS — the edited screen, then the original, both full width */
 .ut-shot { margin:20px 0 0; }
@@ -83,7 +88,7 @@ img.hero-img { display:block; height:auto; object-fit:cover; }
 #user-testing .ut-card + .ut-illust { margin-top:16px; }
 
 /* Finding 03 */
-.ut-ftitle { font-size:20px; font-weight:600; letter-spacing:-0.01em; line-height:1.35; margin:-6px 0 20px; }
+.ut-ftitle { font-size:var(--catchy); font-weight:600; letter-spacing:-0.01em; line-height:1.3; margin:-6px 0 20px; }
 /* Dropdowns line up with the row text (120px label + 12px gap), like the Before / After rows in Finding 02 */
 .ut-drop { margin-left:132px; }
 .ut-drop summary { display:flex; align-items:center; gap:10px; width:max-content; list-style:none; cursor:pointer; font-size:var(--body); font-weight:400; color:var(--ink); }
@@ -193,6 +198,7 @@ img.hero-img { display:block; height:auto; object-fit:cover; }
     <li><a href="#onsite-photos">Onsite Photos</a></li>
     <li><a href="#user-testing">User Testing</a></li>
     <li><a href="#product-link">Product Link</a></li>
+    <li><a href="#poster">Poster</a></li>
     <li><a href="#reflection">Reflection</a></li>
   </ul>
 </aside>
@@ -311,9 +317,12 @@ img.hero-img { display:block; height:auto; object-fit:cover; }
         <div class="ut-row"><span class="ut-rl">Outcome</span><span class="ut-rb">4/6 participants had no downtime; 2/6 waited only 3–4 minutes.</span></div>
       </div>
     </div>
-    <div class="ut-illust">
-      <img src="../images/FromHandToFont/fhtf-ut2-waitingtime.webp" alt="Illustration. Before: participants sit idle at the table while the facilitator prints. After: participants work on a typography activity while the printing continues." loading="lazy">
-      <span class="ut-illust-before" aria-hidden="true"></span>
+    <!-- each row pairs the illustration with the real zine: before = plain zine, after = zine with the added activity -->
+    <div class="ut-illust ut-illust-grid">
+      <div class="ut-illust-cell is-before"><img src="../images/FromHandToFont/fhtf-ut2-waitingtime-before.jpg" width="885" height="887" alt="Illustration, before: participants sit idle at the table while the facilitator prints." loading="lazy"></div>
+      <img src="../images/FromHandToFont/before-plain.jpg" width="2000" height="1500" alt="The earlier zine for Raw Edge Festival: an introduction to the project and a page of writing prompts, with nothing for participants to do while waiting" loading="lazy">
+      <img src="../images/FromHandToFont/fhtf-ut2-waitingtime-after.jpg" width="887" height="887" alt="Illustration, after: participants work on a typography activity while the printing continues." loading="lazy">
+      <img src="../images/FromHandToFont/after-added-activity.jpg" width="2000" height="1500" alt="The later zine for Bremen Zine Festival with an activity booklet inserted: teams of two or three pick letters from a teammate’s name, favourite subject, animal, a flower and their birth city" loading="lazy">
     </div>
 
     <!-- Third test: participants submit their own drawings from their phones -->
@@ -378,6 +387,24 @@ img.hero-img { display:block; height:auto; object-fit:cover; }
       <span class="link-text"><span class="link-title">Try From Hand to Font</span><span class="link-sub">Opens the web app in a new tab</span></span>
       <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5 3h8v8M13 3L3 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </a>
+  </section>
+
+  <!-- POSTER -->
+  <section class="section" id="poster">
+    <div class="mid-title">Poster</div>
+    <div class="photo-row">
+      <div class="photo-track" role="region" aria-label="Workshop posters" tabindex="0">
+        <img class="is-tall" src="../images/FromHandToFont/posters/poster-01-from-walk-to-font.jpg" alt="From Walk to Font poster: blue walking figures on yellow, 5–6 Sep 2026 at Corner Corner Event Hall, London" loading="lazy">
+        <img class="is-tall" src="../images/FromHandToFont/posters/poster-02-raw-edge-festival.jpg" alt="From Hand to Font poster for RAW Edge Festival: a hand-drawn letter turning into a vector glyph, 19 Sep 2026 at Rhizomatic, London" loading="lazy">
+        <img class="is-tall" src="../images/FromHandToFont/posters/poster-03-vol3-create-space.png" alt="From Hand to Font vol.3 poster: a blue hand-drawn C becoming a pink font C, 23 Oct 2026 at Create Space London" loading="lazy">
+        <img class="is-tall" src="../images/FromHandToFont/posters/poster-04-vol4-bremen.jpg" alt="From Hand to Font vol.4 poster: a scribbled B becoming a solid purple B, 25 Oct 2026 during Bremen Zine Festival" loading="lazy">
+        <img class="is-tall" src="../images/FromHandToFont/posters/poster-05-vol5-kindred-studios.jpg" alt="From Hand to Font vol.5 poster: a scribbled pink K becoming a font K on mint, 18 Nov 2026 at Kindred Studios, London" loading="lazy">
+        <img class="is-tall" src="../images/FromHandToFont/posters/poster-06-vol6-glasgow.jpg" alt="From Hand to Font vol.6 poster: a looped green G becoming a bold G, 24 Nov 2026 at Glasgow Zine Library" loading="lazy">
+        <img class="is-tall" src="../images/FromHandToFont/posters/poster-07-vol7-set91.jpg" alt="From Hand to Font vol.7 poster: a hand-drawn T becoming a red font T, 9 Dec 2026 at SET91, London" loading="lazy">
+      </div>
+      <button class="photo-arrow prev" type="button" aria-label="Previous poster"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M9 2L4 7l5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="photo-arrow next" type="button" aria-label="Next poster"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M5 2l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
   </section>
 
   <!-- REFLECTION -->
