@@ -96,6 +96,8 @@
   .project-image img.zoom-subject { transform: scale(1.22); transform-origin: 44% 100%; }
   /* LinkLand: the phones sit on the right of the photo, so crop from the right and zoom a little to bring them to the middle */
   .project-image img.shift-subject { object-position: 100% 50%; transform: scale(1.06); transform-origin: 100% 50%; }
+  /* Artistry: card.webp is the hero mockup re-framed for this card (computer + phone centred, its red backdrop
+     extended above and below), so the default centred crop keeps both devices whole at every width */
 
   .img-placeholder { display: flex; flex-direction: column; align-items: center; gap: 10px; opacity: 0.3; }
   .img-placeholder-box { width: 36px; height: 36px; border: 1.5px solid var(--ink); }
@@ -103,6 +105,11 @@
 
   .project-meta { padding: 40px 0 40px 40px; border-left: 1px solid var(--border); display: flex; flex-direction: column; justify-content: center; }
   .project-year { font-size: 12px; color: var(--ink-muted); margin-bottom: 8px; letter-spacing: 0.04em; }
+  /* A project still in progress: its image is dimmed with 40 % black, under the "Work in progress" badge */
+  .project-image.is-wip::after { content: ''; position: absolute; inset: 0; background: rgba(0,0,0,0.4); pointer-events: none; }
+  /* "Work in progress" badge in the middle of a card's image */
+  .project-status { position: absolute; left: 50%; top: 50%; z-index: 2; transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 100px; background: rgba(255,255,255,0.92); box-shadow: 0 4px 18px rgba(17,17,16,0.18); font-size: 11px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); white-space: nowrap; }
+  .project-status::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #E4462B; animation: pulse 2s ease-in-out infinite; }
   .project-title { font-size: 24px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.3; margin-bottom: 14px; }
   .project-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 28px; }
   .tag { font-size: 12px; font-weight: 400; color: var(--ink); border: 1px solid var(--tag-border); padding: 3px 10px; border-radius: 100px; }
@@ -216,21 +223,21 @@
     </a>
   </div>
 
-  <!-- 2. PD Ladies Design Talk Series -->
+  <!-- 2. LinkLand -->
   <div class="project-card">
-    <a class="project-link" href="./case-studies/pdladies.html" aria-label="Open PD Ladies Design Talk Series case study">
-      <div class="project-image on-green"><img class="fit-whole" src="./images/PDLadies/hero.png" alt="" loading="lazy"></div>
+    <a class="project-link" href="./case-studies/linkland.html" aria-label="Open LinkLand case study">
+      <div class="project-image"><img class="shift-subject" src="./images/LinkLand/linkland-card.jpg" alt="" loading="lazy"></div>
       <div class="project-meta">
-        <div class="project-year">2026</div>
-        <div class="project-title">PD Ladies Design Talk Series</div>
+        <div class="project-year">2025</div>
+        <div class="project-title">LinkLand</div>
         <div class="project-tags">
-          <span class="tag">Design Talk Series</span><span class="tag">Leadership</span><span class="tag">Communication</span>
+          <span class="tag">Case Study</span><span class="tag">Mobile</span><span class="tag">Long Distance Relationship</span>
         </div>
         <div class="info-grid">
-          <div class="info-row"><div class="info-label">Project Type</div><div class="info-value">Volunteer</div></div>
-          <div class="info-row"><div class="info-label">Role</div><div class="info-value">Design Event Planner</div></div>
-          <div class="info-row"><div class="info-label">Timeline</div><div class="info-value">Jun 2026 – Present</div></div>
-          <div class="info-row"><div class="info-label">Contributions</div><div class="info-value">Theme development, Speaker outreach, Pitch deck design, Event planning &amp; delivery</div></div>
+          <div class="info-row"><div class="info-label">Project Type</div><div class="info-value">Solo Project</div></div>
+          <div class="info-row"><div class="info-label">Role</div><div class="info-value">Product Designer · End to end project ownership</div></div>
+          <div class="info-row"><div class="info-label">Timeline</div><div class="info-value">May – Aug 2025 · 3 months</div></div>
+          <div class="info-row"><div class="info-label">Contributions</div><div class="info-value">UI design, UX design, 3D modeling, User research, Prototyping</div></div>
         </div>
       </div>
     </a>
@@ -256,7 +263,27 @@
     </a>
   </div>
 
-  <!-- 4. HSBC -->
+  <!-- 4. PD Ladies Design Talk Series -->
+  <div class="project-card">
+    <a class="project-link" href="./case-studies/pdladies.html" aria-label="Open PD Ladies Design Talk Series case study">
+      <div class="project-image on-green"><img class="fit-whole" src="./images/PDLadies/hero.png" alt="" loading="lazy"></div>
+      <div class="project-meta">
+        <div class="project-year">2026</div>
+        <div class="project-title">PD Ladies Design Talk Series</div>
+        <div class="project-tags">
+          <span class="tag">Design Talk Series</span><span class="tag">Leadership</span><span class="tag">Communication</span>
+        </div>
+        <div class="info-grid">
+          <div class="info-row"><div class="info-label">Project Type</div><div class="info-value">Volunteer</div></div>
+          <div class="info-row"><div class="info-label">Role</div><div class="info-value">Design Event Planner</div></div>
+          <div class="info-row"><div class="info-label">Timeline</div><div class="info-value">Jun 2026 – Present</div></div>
+          <div class="info-row"><div class="info-label">Contributions</div><div class="info-value">Theme development, Speaker outreach, Pitch deck design, Event planning &amp; delivery</div></div>
+        </div>
+      </div>
+    </a>
+  </div>
+
+  <!-- 5. HSBC -->
   <div class="project-card">
     <a class="project-link" href="./case-studies/hsbc.html" aria-label="Open HSBC case study">
       <div class="project-image"><div class="img-placeholder"><div class="img-placeholder-box"></div><span>Project Image</span></div></div>
@@ -276,10 +303,10 @@
     </a>
   </div>
 
-  <!-- 5. Artistry -->
+  <!-- 6. Artistry -->
   <div class="project-card">
     <a class="project-link" href="./case-studies/artistry.html" aria-label="Open Artistry Community case study">
-      <div class="project-image"><div class="img-placeholder"><div class="img-placeholder-box"></div><span>Project Image</span></div></div>
+      <div class="project-image is-wip"><img src="./images/Artistry/card.webp" alt="" loading="lazy"><span class="project-status">Work in progress</span></div>
       <div class="project-meta">
         <div class="project-year">2026</div>
         <div class="project-title">Artistry Community Online Exhibition Platform</div>
@@ -291,26 +318,6 @@
           <div class="info-row"><div class="info-label">Role</div><div class="info-value">UX Designer</div></div>
           <div class="info-row"><div class="info-label">Timeline</div><div class="info-value">Nov 2025 – Feb 2026 · 3 months</div></div>
           <div class="info-row"><div class="info-label">Contributions</div><div class="info-value">UX design, User research</div></div>
-        </div>
-      </div>
-    </a>
-  </div>
-
-  <!-- 6. LinkLand -->
-  <div class="project-card">
-    <a class="project-link" href="./case-studies/linkland.html" aria-label="Open LinkLand case study">
-      <div class="project-image"><img class="shift-subject" src="./images/LinkLand/linkland-card.jpg" alt="" loading="lazy"></div>
-      <div class="project-meta">
-        <div class="project-year">2025</div>
-        <div class="project-title">LinkLand</div>
-        <div class="project-tags">
-          <span class="tag">Case Study</span><span class="tag">Mobile</span><span class="tag">Long Distance Relationship</span>
-        </div>
-        <div class="info-grid">
-          <div class="info-row"><div class="info-label">Project Type</div><div class="info-value">Solo Project</div></div>
-          <div class="info-row"><div class="info-label">Role</div><div class="info-value">Product Designer · End to end project ownership</div></div>
-          <div class="info-row"><div class="info-label">Timeline</div><div class="info-value">May – Aug 2025 · 3 months</div></div>
-          <div class="info-row"><div class="info-label">Contributions</div><div class="info-value">UI design, UX design, 3D modeling, User research, Prototyping</div></div>
         </div>
       </div>
     </a>

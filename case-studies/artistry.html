@@ -7,6 +7,9 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="casestudy.css?v=3">
 <style>
+/* HERO — the 16:9 mockup fills the hero frame from casestudy.css */
+img.hero-img { display:block; height:auto; object-fit:cover; }
+
 /* Stats row */
 .stat-row { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin:20px 0; max-width:900px; }
 .stat-card { background:var(--white); border:1px solid var(--border); border-radius:10px; padding:24px 20px; text-align:center; }
@@ -108,7 +111,7 @@
 </aside>
 
 <main class="content">
-  <div class="hero-img"><div class="ph-box"></div><span class="ph-label">Hero Image</span></div>
+  <img class="hero-img" src="../images/Artistry/hero.webp" width="1672" height="941" alt="The Artistry Community online exhibition on a desktop monitor and a phone: an artwork with its curator's note, guestbook button and playback controls">
 
   <!-- OVERVIEW -->
   <section class="section" id="overview">
