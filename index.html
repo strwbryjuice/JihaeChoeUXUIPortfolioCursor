@@ -92,6 +92,11 @@
   /* PD Ladies: the banner's line of text spans its full width, so show it whole on its own green */
   .project-card .project-image.on-green { background: #193925; }
   .project-image img.fit-whole { object-fit: contain; }
+  /* HSBC: the wide hero has a warning pop-up on the left, the man in the middle and the app on the right — too wide for this
+     near-square slot. card.webp is the hero cut to the man and the app, with a little more out-of-focus street added above so
+     the shot sits slightly zoomed out; 75% keeps the app whole as the slot narrows.
+     Phones get the full hero (pop-up included) through <picture>, since their slot is wide */
+  .project-image img.hsbc-card { object-position: 75% 50%; }
   /* Earnify: zoom in on the teen and phone (anchored at the bottom so his head stays in frame) */
   .project-image img.zoom-subject { transform: scale(1.22); transform-origin: 44% 100%; }
   /* LinkLand: the phones sit on the right of the photo, so crop from the right and zoom a little to bring them to the middle */
@@ -124,20 +129,58 @@
 
   /* ABOUT */
   .about-section { background: var(--ink); color: var(--white); margin-top: 60px; }
-  .about-layout { max-width: 960px; width: 75vw; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; min-height: 560px; }
+  .about-layout { max-width: 960px; width: 75vw; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; }
   .about-text { padding: 80px 48px 80px 0; display: flex; flex-direction: column; justify-content: center; border-right: 1px solid rgba(255,255,255,0.07); }
   .about-eyebrow { font-size: 11px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-bottom: 22px; display: flex; align-items: center; gap: 10px; }
   .about-eyebrow::before { content: ''; display: block; width: 20px; height: 1px; background: rgba(255,255,255,0.25); }
-  .about-text h2 { font-family: 'Playfair Display', serif; font-size: clamp(22px, 2.2vw, 36px); font-weight: 400; line-height: 1.2; letter-spacing: -0.02em; margin-bottom: 18px; }
-  .about-text h2 em { font-style: italic; color: rgba(255,255,255,0.38); }
-  .about-text p { font-size: 14px; font-weight: 300; color: rgba(255,255,255,0.48); line-height: 1.85; margin-bottom: 32px; }
+  .about-text h2 { font-family: 'Playfair Display', serif; font-size: clamp(22px, 2.2vw, 36px); font-weight: 400; font-style: italic; line-height: 1.2; letter-spacing: -0.02em; margin-bottom: 18px; }
+  .about-text p { font-size: 14px; font-weight: 300; color: rgba(255,255,255,0.48); line-height: 1.85; margin-bottom: 14px; }
+  .about-text p:last-of-type { margin-bottom: 32px; }
   .about-links { display: flex; gap: 18px; flex-wrap: wrap; }
   .about-link { font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.5); text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.15); padding-bottom: 2px; transition: color 0.2s, border-color 0.2s; }
   .about-link:hover { color: var(--white); border-color: rgba(255,255,255,0.5); }
-  .about-photo { background: #191917; display: flex; align-items: center; justify-content: center; }
-  .photo-placeholder { display: flex; flex-direction: column; align-items: center; gap: 14px; opacity: 0.28; }
-  .photo-placeholder-icon { width: 56px; height: 56px; border: 1.5px solid rgba(255,255,255,0.5); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
-  .photo-placeholder span { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.7); font-weight: 500; }
+  /* ABOUT CARD — Jihae's trading card (card.webp) as a holographic foil card. The script at the bottom sets, on .about-card:
+       --px / --py  where the pointer is on the card (50% 50% at rest)
+       --rx / --ry  the tilt: the part of the card under the pointer lifts towards the viewer
+       --o          how lit the foil is: 0 at rest, 1 under the pointer
+       --hyp        how far the pointer is from the middle of the card: 0 to 1
+     At rest the card is just the image; the foil comes up with the pointer (or a finger dragged sideways on touch screens) */
+  .about-card { --px: 50%; --py: 50%; --rx: 0deg; --ry: 0deg; --o: 0; --hyp: 0; --glow1: #c6f58a; --glow2: #7fe3ff;
+    width: min(380px, 100% - 64px); margin: 64px auto; align-self: center; perspective: 1000px;
+    touch-action: pan-y; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+  /* Corner radius matches the corners cut into card.webp (55px on 880 × 1225) */
+  .holo-card { position: relative; aspect-ratio: 880 / 1225; border-radius: 6.3% / 4.53%; overflow: hidden; isolation: isolate;
+    transform: rotateX(var(--rx)) rotateY(var(--ry)) scale(calc(1 + var(--o) * 0.03)); will-change: transform;
+    /* A green-and-aqua glow that opens up around the card while it is lit (at rest it sits hidden behind the card) */
+    box-shadow:
+      calc(var(--o) * -7px) calc(var(--o) * -7px) calc(var(--o) * 22px) calc(var(--o) * -5px) var(--glow1),
+      calc(var(--o) * 7px) calc(var(--o) * 7px) calc(var(--o) * 22px) calc(var(--o) * -5px) var(--glow2),
+      0 0 calc(var(--o) * 40px) calc(var(--o) * 2px) rgba(198,245,138,0.22); }
+  .holo-card img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none; -webkit-user-drag: none; }
+  .holo-card__shine, .holo-card__foil, .holo-card__glare { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; }
+  /* A narrow green-to-aqua band of light that sweeps across the card with the pointer */
+  .holo-card__shine {
+    background: linear-gradient(110deg, transparent 30%, var(--glow1) 47%, var(--glow2) 53%, transparent 70%) no-repeat;
+    background-size: 250% 250%;
+    background-position: calc(80% - var(--px) * 0.6) calc(80% - var(--py) * 0.6);
+    mix-blend-mode: color-dodge; filter: brightness(0.6) contrast(1.35); opacity: calc(var(--o) * 0.5); }
+  /* The foil: glitter over a soft rainbow. The rainbow slides with the tilt and the glitter drifts against it.
+     It shows more towards the edges of the card, the way foil catches the light at an angle, and the mask keeps it
+     faint over Jihae's face so the photo stays natural while the frame and the leaves shimmer */
+  .holo-card__foil {
+    background-image: url('./images/About/sparkles.png'),
+      linear-gradient(125deg, #ff008455 15%, #fca40048 30%, #ffff0038 40%, #00ff8a30 60%, #00cfff48 70%, #cc4cfa55 85%);
+    background-size: 240px 240px, 300% 300%;
+    background-position: calc(var(--px) * -0.5) calc(var(--py) * -0.5), calc(37% + var(--px) * 0.26) calc(37% + var(--py) * 0.26);
+    background-blend-mode: overlay; mix-blend-mode: color-dodge;
+    -webkit-mask-image: radial-gradient(ellipse 46% 34% at 50% 40%, rgba(0,0,0,0.15) 35%, #000 100%);
+    mask-image: radial-gradient(ellipse 46% 34% at 50% 40%, rgba(0,0,0,0.15) 35%, #000 100%);
+    filter: brightness(0.8) contrast(1.2) saturate(1.3); opacity: calc(var(--o) * (0.45 + var(--hyp) * 0.4)); }
+  /* Glare: a soft light where the pointer is, and a little shade on the far side */
+  .holo-card__glare {
+    background: radial-gradient(farthest-corner circle at var(--px) var(--py), rgba(255,255,255,0.6) 4%, rgba(255,255,255,0.2) 24%, rgba(0,0,0,0.35) 95%);
+    mix-blend-mode: overlay; opacity: calc(var(--o) * 0.45); }
+  @media (prefers-reduced-motion: reduce) { .holo-card { transform: none; } }
 
   footer { background: var(--ink); border-top: 1px solid rgba(255,255,255,0.07); }
   .footer-inner { max-width: 960px; width: 75vw; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 20px 0; font-size: 12px; color: rgba(255,255,255,0.3); font-weight: 300; }
@@ -152,11 +195,12 @@
     .project-card { width: 100%; grid-template-columns: 1fr; min-height: unset; }
     .project-card + .project-card { margin-top: 3vh; }
     .project-image { min-height: unset; aspect-ratio: 16 / 10; }
+    .project-image img.hsbc-card { object-position: 50% 50%; }
     .project-meta { padding: 24px 20px 36px; border-left: none; border-top: 1px solid var(--border); }
     .info-row { grid-template-columns: 80px 1fr; }
     .about-layout { width: 100%; grid-template-columns: 1fr; }
     .about-text { padding: 52px 20px 36px; border-right: none; border-bottom: 1px solid rgba(255,255,255,0.07); }
-    .about-photo { min-height: 300px; }
+    .about-card { width: min(340px, 100% - 40px); margin: 44px auto 60px; }
     .footer-inner { width: 100%; padding-left: 20px; padding-right: 20px; }
     .work-section { padding-top: 56px; }
   }
@@ -171,9 +215,8 @@
 <nav>
   <a href="#home" class="nav-item active">Home</a>
   <a href="#work" class="nav-item">UXUI Work</a>
-  <a href="#graphic" class="nav-item">Graphic Work</a>
   <a href="#about" class="nav-item">About</a>
-  <a href="#" class="nav-item">CV</a>
+  <a href="./cv/Jihae-Choe-CV.pdf" class="nav-item" target="_blank" rel="noopener noreferrer">CV</a>
 </nav>
 
 <!-- HERO: Spline -->
@@ -286,7 +329,7 @@
   <!-- 5. HSBC -->
   <div class="project-card">
     <a class="project-link" href="./case-studies/hsbc.html" aria-label="Open HSBC case study">
-      <div class="project-image"><div class="img-placeholder"><div class="img-placeholder-box"></div><span>Project Image</span></div></div>
+      <div class="project-image is-wip"><picture><source media="(max-width: 768px)" srcset="./images/HSBC/hero.webp"><img class="hsbc-card" src="./images/HSBC/card.webp" alt="" loading="lazy"></picture><span class="project-status">Work in progress</span></div>
       <div class="project-meta">
         <div class="project-year">2025</div>
         <div class="project-title">HSBC Redesign for Scam Prevention</div>
@@ -350,22 +393,20 @@
   <div class="about-layout">
     <div class="about-text">
       <div class="about-eyebrow">About</div>
-      <h2>Designing with <em>empathy,</em> building with intent.</h2>
-      <p>I'm a UX/UI designer who bridges the gap between user needs and business goals — bringing research thinking into every pixel, from discovery workshops to polished visual systems.</p>
+      <h2>Beyond the Pixels</h2>
+      <p>I'm a product designer with a background in graphic design, bringing together thoughtful problem-solving and a strong eye for visual detail. Outside of work, I run Type Base workshops, organise design talks with PD Ladies, and spend time sharpening my JavaScript skills.</p>
+      <p>When I'm not designing, you'll probably find me playing Pokopia or wandering through Hyrule.</p>
       <div class="about-links">
-        <a href="mailto:hello@jihaechoe.com" class="about-link">Email</a>
-        <a href="#" class="about-link">LinkedIn</a>
+        <a href="mailto:studiokiiowork@gmail.com" class="about-link">Email</a>
+        <a href="https://www.linkedin.com/in/jihae-choe-09240a339/" class="about-link" target="_blank" rel="noopener noreferrer">LinkedIn</a>
       </div>
     </div>
-    <div class="about-photo">
-      <div class="photo-placeholder">
-        <div class="photo-placeholder-icon">
-          <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
-            <circle cx="13" cy="10" r="4.5" stroke="rgba(255,255,255,0.6)" stroke-width="1.4"/>
-            <path d="M3 23c0-5.523 4.477-10 10-10s10 4.477 10 10" stroke="rgba(255,255,255,0.6)" stroke-width="1.4" stroke-linecap="round"/>
-          </svg>
-        </div>
-        <span>Your photo here</span>
+    <div class="about-card">
+      <div class="holo-card">
+        <img src="./images/About/card.webp" width="880" height="1225" loading="lazy" draggable="false" alt="Jihae Choe as a trading card, smiling in an autumn wood in a black coat and a colourful woven scarf. Evolves from Graphic Designer, HP 180. Move: Beyond the Pixels, 200 — combines design thinking, visual craft, and a little code to bring ideas to life. Weakness: Endless Feedback Loops ×2. Resistance: Complex Problems −30. Retreat cost: One More Tweak. Usually found between Figma, a JavaScript tutorial, and Hyrule.">
+        <div class="holo-card__shine"></div>
+        <div class="holo-card__foil"></div>
+        <div class="holo-card__glare"></div>
       </div>
     </div>
   </div>
@@ -380,10 +421,70 @@
 <script>
 
 const navItems=document.querySelectorAll('.nav-item');
-const sMap=[{id:'home',idx:0},{id:'work',idx:1},{id:'about',idx:3}];
+const sMap=[{id:'home',idx:0},{id:'work',idx:1},{id:'about',idx:2}];
 sMap.forEach(s=>{const el=document.getElementById(s.id);if(el)new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){navItems.forEach(n=>n.classList.remove('active'));navItems[s.idx].classList.add('active');}});},{threshold:0.25}).observe(el);});
 const ro=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');ro.unobserve(e.target);}});},{threshold:0.08});
 document.querySelectorAll('.project-card').forEach(r=>ro.observe(r));
+
+// ABOUT CARD — holographic foil. The pointer (or a finger dragged sideways) tilts the card and moves its light;
+// the values ease towards their target every frame, so the card glides rather than jumps, and settles flat on leaving.
+// The first time the card comes into view a light sweeps across it once, so visitors see it is foil; a tap replays it.
+(() => {
+  const wrap = document.querySelector('.about-card');
+  if (!wrap) return;
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const TILT = 14;                                  // degrees of tilt with the pointer at an edge
+  const cur = { x: 0.5, y: 0.5, o: 0 }, goal = { x: 0.5, y: 0.5, o: 0 };
+  let raf = 0, last = 0, sweep = null, down = null;
+
+  function frame(now) {
+    const dt = Math.min(64, now - (last || now)); last = now;
+    if (sweep) {                                    // the sweep moves the goal along a path: top left to bottom right and back to the middle
+      const t = (now - sweep.start) / sweep.ms;
+      if (t >= 1) { sweep = null; goal.x = 0.5; goal.y = 0.5; goal.o = 0; }
+      else {
+        const e = (1 - Math.cos(Math.PI * t)) / 2;
+        goal.x = 0.15 + 0.7 * e; goal.y = 0.25 + 0.5 * e + Math.sin(Math.PI * 2 * t) * 0.12;
+        goal.o = Math.min(1, Math.sin(Math.PI * t) * 1.6);
+      }
+    }
+    const k = 1 - Math.pow(0.85, dt / 16.7);        // ~15 % of the way per 60 Hz frame, at any refresh rate
+    cur.x += (goal.x - cur.x) * k; cur.y += (goal.y - cur.y) * k; cur.o += (goal.o - cur.o) * k;
+    const dx = cur.x - 0.5, dy = cur.y - 0.5, s = wrap.style;
+    s.setProperty('--px', (cur.x * 100).toFixed(2) + '%');
+    s.setProperty('--py', (cur.y * 100).toFixed(2) + '%');
+    s.setProperty('--rx', (dy * 2 * TILT).toFixed(2) + 'deg');
+    s.setProperty('--ry', (-dx * 2 * TILT).toFixed(2) + 'deg');
+    s.setProperty('--o', cur.o.toFixed(3));
+    s.setProperty('--hyp', Math.min(1, Math.hypot(dx, dy) * 2).toFixed(3));
+    const settled = !sweep && Math.abs(goal.x - cur.x) + Math.abs(goal.y - cur.y) + Math.abs(goal.o - cur.o) < 0.002;
+    raf = settled ? 0 : requestAnimationFrame(frame);
+    if (!raf) last = 0;
+  }
+  const run = () => { if (!raf) raf = requestAnimationFrame(frame); };
+  const aim = e => {
+    const r = wrap.getBoundingClientRect();         // the wrapper never tilts, so its box is a steady frame to measure against
+    goal.x = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+    goal.y = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
+    goal.o = 1; sweep = null; run();
+  };
+  const rest = () => { goal.x = 0.5; goal.y = 0.5; goal.o = 0; run(); };
+  const play = () => { if (!still.matches) { sweep = { start: performance.now(), ms: 2600 }; run(); } };
+
+  wrap.addEventListener('pointermove', aim);
+  wrap.addEventListener('pointerleave', () => { if (!sweep) rest(); });
+  wrap.addEventListener('pointercancel', rest);   // a touch that turned into a scroll
+  wrap.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') down = { x: e.clientX, y: e.clientY }; });
+  wrap.addEventListener('pointerup', e => {
+    if (e.pointerType === 'mouse') return;
+    const tap = down && Math.hypot(e.clientX - down.x, e.clientY - down.y) < 8;
+    down = null;
+    tap ? play() : rest();
+  });
+  new IntersectionObserver((entries, io) => {
+    if (entries.some(e => e.isIntersecting)) { io.disconnect(); if (goal.o === 0) play(); }
+  }, { threshold: 0.6 }).observe(wrap);
+})();
 </script>
 </body>
 </html>
