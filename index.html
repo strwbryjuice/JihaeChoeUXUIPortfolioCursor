@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jihae Choe — Portfolio</title>
+<title>Jay Choe — Portfolio</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <script type="module" src="https://unpkg.com/@splinetool/viewer@1.12.73/build/spline-viewer.js"></script>
 <style>
@@ -15,9 +15,13 @@
 
   /* NAV — light pill */
   nav { position: fixed; top: 24px; left: 50%; transform: translateX(-50%); z-index: 100; background: rgba(240,239,236,0.92); backdrop-filter: blur(16px); border: 1px solid var(--border); border-radius: 100px; padding: 6px 8px; display: flex; align-items: center; gap: 2px; box-shadow: 0 2px 20px rgba(0,0,0,0.07); white-space: nowrap; }
-  .nav-item { text-decoration: none; font-size: 16px; font-weight: 500; color: var(--ink-muted); padding: 8px 16px; border-radius: 100px; transition: color 0.2s, background 0.2s; }
+  .nav-item { position: relative; z-index: 1; text-decoration: none; font-size: 16px; font-weight: 500; color: var(--ink-muted); padding: 8px 16px; border-radius: 100px; transition: color 0.45s cubic-bezier(0.65, 0, 0.35, 1); }
   .nav-item:hover { color: var(--ink); }
-  .nav-item.active { background: var(--ink); color: var(--white); }
+  .nav-item.active, .nav-item.active:hover { color: var(--white); }
+  /* The black pill behind the active item. The script sizes it to that item and slides it across when the active item changes */
+  .nav-pill { position: absolute; left: 0; top: 0; z-index: 0; border-radius: 100px; background: var(--ink); pointer-events: none; opacity: 0; }
+  .nav-pill.is-ready { opacity: 1; transition: transform 0.45s cubic-bezier(0.65, 0, 0.35, 1), width 0.45s cubic-bezier(0.65, 0, 0.35, 1); }
+  @media (prefers-reduced-motion: reduce) { .nav-pill.is-ready { transition: none; } }
 
   /* ── HERO: v13 style — warm grey bg, Three.js, center text + CTA ── */
   .hero { width: 100%; height: 85vh; position: relative; overflow: hidden; background: #E4E2DD; }
@@ -92,6 +96,12 @@
   /* PD Ladies: the banner's line of text spans its full width, so show it whole on its own green */
   .project-card .project-image.on-green { background: #193925; }
   .project-image img.fit-whole { object-fit: contain; }
+  /* Hover: while the pointer is on a card its image zooms in a little and settles back on leaving. It uses the scale
+     property, which stacks on the crops below that use transform. Only on devices that hover, so it never sticks on touch */
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .project-image img { transition: scale 0.6s cubic-bezier(0.2, 0.7, 0.3, 1); }
+    .project-card:hover .project-image img { scale: 1.06; }
+  }
   /* HSBC: the wide hero has a warning pop-up on the left, the man in the middle and the app on the right — too wide for this
      near-square slot. card.webp is the hero cut to the man and the app, with a little more out-of-focus street added above so
      the shot sits slightly zoomed out; 75% keeps the app whole as the slot narrows.
@@ -129,58 +139,43 @@
 
   /* ABOUT */
   .about-section { background: var(--ink); color: var(--white); margin-top: 60px; }
-  .about-layout { max-width: 960px; width: 75vw; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; }
-  .about-text { padding: 80px 48px 80px 0; display: flex; flex-direction: column; justify-content: center; border-right: 1px solid rgba(255,255,255,0.07); }
-  .about-eyebrow { font-size: 11px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-bottom: 22px; display: flex; align-items: center; gap: 10px; }
-  .about-eyebrow::before { content: ''; display: block; width: 20px; height: 1px; background: rgba(255,255,255,0.25); }
-  .about-text h2 { font-family: 'Playfair Display', serif; font-size: clamp(22px, 2.2vw, 36px); font-weight: 400; font-style: italic; line-height: 1.2; letter-spacing: -0.02em; margin-bottom: 18px; }
-  .about-text p { font-size: 14px; font-weight: 300; color: rgba(255,255,255,0.48); line-height: 1.85; margin-bottom: 14px; }
-  .about-text p:last-of-type { margin-bottom: 32px; }
-  .about-links { display: flex; gap: 18px; flex-wrap: wrap; }
+  /* About is one centred column (after creativex.com): eyebrow, title, a short intro and the links, with the orbit below */
+  .about-layout { max-width: 960px; width: 75vw; margin: 0 auto; padding: 96px 0 72px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .about-text { max-width: 600px; display: flex; flex-direction: column; align-items: center; }
+  .about-eyebrow { font-size: 11px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-bottom: 22px; display: flex; align-items: center; justify-content: center; gap: 10px; }
+  .about-eyebrow::before, .about-eyebrow::after { content: ''; display: block; width: 20px; height: 1px; background: rgba(255,255,255,0.25); }
+  .about-text p { font-size: 15px; font-weight: 300; color: rgba(255,255,255,0.55); line-height: 1.85; margin-bottom: 28px; }
+  .about-links { display: flex; gap: 18px; flex-wrap: wrap; justify-content: center; }
   .about-link { font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.5); text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.15); padding-bottom: 2px; transition: color 0.2s, border-color 0.2s; }
   .about-link:hover { color: var(--white); border-color: rgba(255,255,255,0.5); }
-  /* ABOUT CARD — Jihae's trading card (card.webp) as a holographic foil card. The script at the bottom sets, on .about-card:
-       --px / --py  where the pointer is on the card (50% 50% at rest)
-       --rx / --ry  the tilt: the part of the card under the pointer lifts towards the viewer
-       --o          how lit the foil is: 0 at rest, 1 under the pointer
-       --hyp        how far the pointer is from the middle of the card: 0 to 1
-     At rest the card is just the image; the foil comes up with the pointer (or a finger dragged sideways on touch screens) */
-  .about-card { --px: 50%; --py: 50%; --rx: 0deg; --ry: 0deg; --o: 0; --hyp: 0; --glow1: #c6f58a; --glow2: #7fe3ff;
-    width: min(380px, 100% - 64px); margin: 64px auto; align-self: center; perspective: 1000px;
-    touch-action: pan-y; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
-  /* Corner radius matches the corners cut into card.webp (55px on 880 × 1225) */
-  .holo-card { position: relative; aspect-ratio: 880 / 1225; border-radius: 6.3% / 4.53%; overflow: hidden; isolation: isolate;
-    transform: rotateX(var(--rx)) rotateY(var(--ry)) scale(calc(1 + var(--o) * 0.03)); will-change: transform;
-    /* A green-and-aqua glow that opens up around the card while it is lit (at rest it sits hidden behind the card) */
-    box-shadow:
-      calc(var(--o) * -7px) calc(var(--o) * -7px) calc(var(--o) * 22px) calc(var(--o) * -5px) var(--glow1),
-      calc(var(--o) * 7px) calc(var(--o) * 7px) calc(var(--o) * 22px) calc(var(--o) * -5px) var(--glow2),
-      0 0 calc(var(--o) * 40px) calc(var(--o) * 2px) rgba(198,245,138,0.22); }
-  .holo-card img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none; -webkit-user-drag: none; }
-  .holo-card__shine, .holo-card__foil, .holo-card__glare { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; }
-  /* A narrow green-to-aqua band of light that sweeps across the card with the pointer */
-  .holo-card__shine {
-    background: linear-gradient(110deg, transparent 30%, var(--glow1) 47%, var(--glow2) 53%, transparent 70%) no-repeat;
-    background-size: 250% 250%;
-    background-position: calc(80% - var(--px) * 0.6) calc(80% - var(--py) * 0.6);
-    mix-blend-mode: color-dodge; filter: brightness(0.6) contrast(1.35); opacity: calc(var(--o) * 0.5); }
-  /* The foil: glitter over a soft rainbow. The rainbow slides with the tilt and the glitter drifts against it.
-     It shows more towards the edges of the card, the way foil catches the light at an angle, and the mask keeps it
-     faint over Jihae's face so the photo stays natural while the frame and the leaves shimmer */
-  .holo-card__foil {
-    background-image: url('./images/About/sparkles.png'),
-      linear-gradient(125deg, #ff008455 15%, #fca40048 30%, #ffff0038 40%, #00ff8a30 60%, #00cfff48 70%, #cc4cfa55 85%);
-    background-size: 240px 240px, 300% 300%;
-    background-position: calc(var(--px) * -0.5) calc(var(--py) * -0.5), calc(37% + var(--px) * 0.26) calc(37% + var(--py) * 0.26);
-    background-blend-mode: overlay; mix-blend-mode: color-dodge;
-    -webkit-mask-image: radial-gradient(ellipse 46% 34% at 50% 40%, rgba(0,0,0,0.15) 35%, #000 100%);
-    mask-image: radial-gradient(ellipse 46% 34% at 50% 40%, rgba(0,0,0,0.15) 35%, #000 100%);
-    filter: brightness(0.8) contrast(1.2) saturate(1.3); opacity: calc(var(--o) * (0.45 + var(--hyp) * 0.4)); }
-  /* Glare: a soft light where the pointer is, and a little shade on the far side */
-  .holo-card__glare {
-    background: radial-gradient(farthest-corner circle at var(--px) var(--py), rgba(255,255,255,0.6) 4%, rgba(255,255,255,0.2) 24%, rgba(0,0,0,0.35) 95%);
-    mix-blend-mode: overlay; opacity: calc(var(--o) * 0.45); }
-  @media (prefers-reduced-motion: reduce) { .holo-card { transform: none; } }
+  /* ABOUT ORBIT — Jay's photo in the middle with keywords circling it on two dashed rings (after creativex.com).
+     The script at the bottom sizes the rings to fit the chips and moves the chips and the little sparks along them */
+  .about-orbit { width: 100%; padding-top: 48px; }
+  .orbit-stage { position: relative; width: 100%; max-width: 600px; height: 520px; margin: 0 auto; }
+  .orbit-rings { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+  .orbit-rings circle { fill: none; stroke: rgba(255,255,255,0.28); stroke-width: 1; stroke-dasharray: 3 5; }
+  /* Centred with the translate property (not transform) so the hover scale grows it from its own centre */
+  .orbit-photo { position: absolute; left: 50%; top: 50%; width: 110px; height: 110px; translate: -50% -50%; border-radius: 50%; object-fit: cover;
+    box-shadow: 0 0 0 2px var(--white); transition: scale 0.35s cubic-bezier(0.2, 0.7, 0.3, 1); }
+  .orbit-photo:hover { scale: 1.15; }
+  .orbit-keywords { list-style: none; margin: 0; padding: 0; }
+  /* Each chip is centred on its point on the ring; the script moves it with the translate property,
+     which leaves scale free for the hover */
+  .orbit-node { position: absolute; left: 50%; top: 50%; z-index: 2; translate: -50% -50%; display: inline-flex; align-items: center; gap: 7px;
+    padding: 6px 10px; border: 1px solid transparent; border-radius: 100px; font-size: 9.5px; font-weight: 500; letter-spacing: 0.08em; line-height: 1.2;
+    text-transform: uppercase; white-space: nowrap; color: var(--ink); will-change: translate;
+    transition: color 0.2s, background-color 0.2s, border-color 0.2s, scale 0.2s; }
+  .orbit-node.is-dot { color: rgba(255,255,255,0.8); background: #1D1D1C; border-color: rgba(255,255,255,0.14); }
+  .orbit-node.is-dot::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+  /* Hover: any chip turns light purple and grows a little */
+  .orbit-keywords .orbit-node:hover { z-index: 3; scale: 1.1; background: #E2D8FF; border-color: #E2D8FF; color: var(--ink); }
+  .orbit-node.is-pink { background: #F9D3DA; }
+  .orbit-node.is-blue { background: #CCDBFF; }
+  .orbit-node.is-green { background: #C4F1DC; }
+  .orbit-node.is-orange { background: #FCE1C2; }
+  .orbit-spark { position: absolute; left: 50%; top: 50%; z-index: 1; width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; border-radius: 50%;
+    background: #FF6B57; box-shadow: 0 0 8px rgba(255,107,87,0.7); opacity: 0; pointer-events: none; }
+  @media (prefers-reduced-motion: reduce) { .orbit-spark { display: none; } }
 
   footer { background: var(--ink); border-top: 1px solid rgba(255,255,255,0.07); }
   .footer-inner { max-width: 960px; width: 75vw; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 20px 0; font-size: 12px; color: rgba(255,255,255,0.3); font-weight: 300; }
@@ -198,11 +193,15 @@
     .project-image img.hsbc-card { object-position: 50% 50%; }
     .project-meta { padding: 24px 20px 36px; border-left: none; border-top: 1px solid var(--border); }
     .info-row { grid-template-columns: 80px 1fr; }
-    .about-layout { width: 100%; grid-template-columns: 1fr; }
-    .about-text { padding: 52px 20px 36px; border-right: none; border-bottom: 1px solid rgba(255,255,255,0.07); }
-    .about-card { width: min(340px, 100% - 40px); margin: 44px auto 60px; }
+    .about-layout { width: 100%; padding: 64px 16px 56px; }
+    .about-text { padding: 0 4px; }
+    .about-orbit { padding-top: 36px; }
+    .orbit-node { font-size: 9px; }
     .footer-inner { width: 100%; padding-left: 20px; padding-right: 20px; }
     .work-section { padding-top: 56px; }
+  }
+  @media (max-width: 360px) {
+    .orbit-node { font-size: 8.5px; padding: 5px 8px; gap: 5px; }
   }
   @media (max-width: 480px) {
     .nav-item { font-size: 10.5px; padding: 5px 8px; }
@@ -213,6 +212,7 @@
 <body>
 
 <nav>
+  <span class="nav-pill" aria-hidden="true"></span>
   <a href="#home" class="nav-item active">Home</a>
   <a href="#work" class="nav-item">UXUI Work</a>
   <a href="#about" class="nav-item">About</a>
@@ -338,7 +338,7 @@
         </div>
         <div class="info-grid">
           <div class="info-row"><div class="info-label">Project Type</div><div class="info-value">Group Project · 2 Designers</div></div>
-          <div class="info-row"><div class="info-label">Role</div><div class="info-value">Lead Product Designer</div></div>
+          <div class="info-row"><div class="info-label">Role</div><div class="info-value">Product Designer</div></div>
           <div class="info-row"><div class="info-label">Timeline</div><div class="info-value">Sep – Dec 2025 · 3 months</div></div>
           <div class="info-row"><div class="info-label">Contributions</div><div class="info-value">UI design, UX design, User research, Prototyping</div></div>
         </div>
@@ -393,26 +393,38 @@
   <div class="about-layout">
     <div class="about-text">
       <div class="about-eyebrow">About</div>
-      <h2>Beyond the Pixels</h2>
-      <p>I'm a product designer with a background in graphic design, bringing together thoughtful problem-solving and a strong eye for visual detail. Outside of work, I run Type Base workshops, organise design talks with PD Ladies, and spend time sharpening my JavaScript skills.</p>
-      <p>When I'm not designing, you'll probably find me playing Pokopia or wandering through Hyrule.</p>
+      <p>Hi, my name is Jay. I'm a product designer with a graphic design background, combining thoughtful problem-solving with an eye for visual detail. I grew up in Korea, spent most of my school years in the US, and am now based in the UK. Outside of work, I run typography workshops, organise design talks with PD Ladies, sharpen my JavaScript skills, and play Pokémon.</p>
       <div class="about-links">
         <a href="mailto:studiokiiowork@gmail.com" class="about-link">Email</a>
         <a href="https://www.linkedin.com/in/jihae-choe-09240a339/" class="about-link" target="_blank" rel="noopener noreferrer">LinkedIn</a>
       </div>
     </div>
-    <div class="about-card">
-      <div class="holo-card">
-        <img src="./images/About/card.webp" width="880" height="1225" loading="lazy" draggable="false" alt="Jihae Choe as a trading card, smiling in an autumn wood in a black coat and a colourful woven scarf. Evolves from Graphic Designer, HP 180. Move: Beyond the Pixels, 200 — combines design thinking, visual craft, and a little code to bring ideas to life. Weakness: Endless Feedback Loops ×2. Resistance: Complex Problems −30. Retreat cost: One More Tweak. Usually found between Figma, a JavaScript tutorial, and Hyrule.">
-        <div class="holo-card__shine"></div>
-        <div class="holo-card__foil"></div>
-        <div class="holo-card__glare"></div>
+    <div class="about-orbit">
+      <div class="orbit-stage">
+        <svg class="orbit-rings" aria-hidden="true"><circle></circle><circle></circle></svg>
+        <span class="orbit-spark" data-ring="outer" aria-hidden="true"></span>
+        <span class="orbit-spark" data-ring="outer" aria-hidden="true"></span>
+        <span class="orbit-spark" data-ring="inner" aria-hidden="true"></span>
+        <span class="orbit-spark" data-ring="inner" aria-hidden="true"></span>
+        <img class="orbit-photo" src="./images/About/portrait.jpg" width="400" height="400" alt="Jay Choe smiling in an autumn wood, wearing a black coat and a colourful woven scarf">
+        <ul class="orbit-keywords" aria-label="Keywords">
+          <li class="orbit-node is-pink" data-ring="outer">Graphic Design</li>
+          <li class="orbit-node is-dot" data-ring="outer">US-Educated</li>
+          <li class="orbit-node is-blue" data-ring="outer">User-Centred</li>
+          <li class="orbit-node is-dot" data-ring="outer">UK-Based</li>
+          <li class="orbit-node is-orange" data-ring="outer">JavaScript</li>
+          <li class="orbit-node is-green" data-ring="inner">PD Ladies</li>
+          <li class="orbit-node is-dot" data-ring="inner">Leadership</li>
+          <li class="orbit-node is-dot" data-ring="inner">HTML/CSS</li>
+          <li class="orbit-node is-dot" data-ring="inner">Workshops</li>
+          <li class="orbit-node is-dot" data-ring="inner">Proactive</li>
+        </ul>
       </div>
     </div>
   </div>
   <footer>
     <div class="footer-inner">
-      <span>© 2026 Jihae Choe</span>
+      <span>© 2026 Jay Choe</span>
       <span>UX / UI Designer</span>
     </div>
   </footer>
@@ -420,70 +432,194 @@
 
 <script>
 
-const navItems=document.querySelectorAll('.nav-item');
-const sMap=[{id:'home',idx:0},{id:'work',idx:1},{id:'about',idx:2}];
-sMap.forEach(s=>{const el=document.getElementById(s.id);if(el)new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){navItems.forEach(n=>n.classList.remove('active'));navItems[s.idx].classList.add('active');}});},{threshold:0.25}).observe(el);});
+// NAV — the active item follows the scroll: the last section whose top has passed 40 % of the way down the screen
+// (the work section is many screens tall, so "is a quarter of it visible" never fired for it). The black pill slides
+// from the old item to the new one. A click moves the pill straight to its item and holds it there while the page
+// scrolls, so it does not stop at every section on the way.
+(() => {
+  const nav = document.querySelector('nav');
+  const pill = nav.querySelector('.nav-pill');
+  const links = [...nav.querySelectorAll('.nav-item[href^="#"]')];
+  const sections = links.map(a => document.querySelector(a.getAttribute('href')));
+  let active = null, held = false, holdTimer = 0, queued = false;
+
+  function setActive(a) {
+    if (a !== active) {
+      nav.querySelectorAll('.nav-item').forEach(n => n.classList.toggle('active', n === a));
+      active = a;
+    }
+    pill.style.width = a.offsetWidth + 'px';
+    pill.style.height = a.offsetHeight + 'px';
+    pill.style.transform = `translate(${a.offsetLeft}px, ${a.offsetTop}px)`;
+  }
+  function fromScroll() {
+    queued = false;
+    if (held) return;
+    const line = innerHeight * 0.4;
+    let i = 0;
+    sections.forEach((s, k) => { if (s && s.getBoundingClientRect().top <= line) i = k; });
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) i = sections.length - 1;
+    setActive(links[i]);
+  }
+  const release = () => { held = false; fromScroll(); };
+
+  fromScroll();
+  requestAnimationFrame(() => pill.classList.add('is-ready'));   // no slide in from the corner on load
+  addEventListener('scroll', () => {
+    if (held) { clearTimeout(holdTimer); holdTimer = setTimeout(release, 150); return; }   // released once scrolling stops
+    if (!queued) { queued = true; requestAnimationFrame(fromScroll); }
+  }, { passive: true });
+  links.forEach(a => a.addEventListener('click', () => {
+    setActive(a);
+    held = true;
+    clearTimeout(holdTimer); holdTimer = setTimeout(release, 1000);   // in case the page is already there and never scrolls
+  }));
+  addEventListener('resize', () => { held ? setActive(active) : fromScroll(); });
+  addEventListener('load', fromScroll);   // images above may have moved the sections
+  if (document.fonts) document.fonts.ready.then(() => { held ? setActive(active) : fromScroll(); });
+})();
 const ro=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');ro.unobserve(e.target);}});},{threshold:0.08});
 document.querySelectorAll('.project-card').forEach(r=>ro.observe(r));
 
-// ABOUT CARD — holographic foil. The pointer (or a finger dragged sideways) tilts the card and moves its light;
-// the values ease towards their target every frame, so the card glides rather than jumps, and settles flat on leaving.
-// The first time the card comes into view a light sweeps across it once, so visitors see it is foil; a tap replays it.
+// ABOUT ORBIT — the keyword chips circle the photo on two dashed rings (after creativex.com).
+// plan() measures the chips and works out where they can sit without ever touching each other or the photo:
+//   1. Wide enough (desktop): the chips are spaced evenly on each ring, the inner ones offset to sit between the
+//      outer ones, and both rings turn together. The inner ring's size and the offset are picked so a full turn,
+//      checked every 3°, always keeps GAP px of clear space.
+//   2. Too narrow for a full turn (smaller screens): all the chips sit on the outer ring, placed by a seeded random
+//      search so they stay clear while swaying ±12° back and forth; the inner ring stays as a line with its sparks.
+// Hovering eases the motion to a stop; with reduced motion the chips stay still.
 (() => {
-  const wrap = document.querySelector('.about-card');
-  if (!wrap) return;
+  const stage = document.querySelector('.orbit-stage');
+  if (!stage) return;
+  const svg = stage.querySelector('.orbit-rings');
+  const [ringO, ringI] = svg.querySelectorAll('circle');
+  const photo = stage.querySelector('.orbit-photo');
+  const outer = [...stage.querySelectorAll('.orbit-node[data-ring="outer"]')];
+  const chips = outer.concat([...stage.querySelectorAll('.orbit-node[data-ring="inner"]')]);
+  const sparks = [...stage.querySelectorAll('.orbit-spark')].map((el, i) => ({ el, outer: el.dataset.ring === 'outer', a: i * 2.3, seed: i * 1.7 }));
   const still = matchMedia('(prefers-reduced-motion: reduce)');
-  const TILT = 14;                                  // degrees of tilt with the pointer at an edge
-  const cur = { x: 0.5, y: 0.5, o: 0 }, goal = { x: 0.5, y: 0.5, o: 0 };
-  let raf = 0, last = 0, sweep = null, down = null;
+  const TAU = Math.PI * 2, N = 120, STEP = TAU / N;   // a full turn is checked in 120 steps of 3°
+  const GAP = 6;                                      // px of clear space kept around every chip
+  const SPEED = 2.4 * Math.PI / 180;                  // radians per second: one turn in 2.5 minutes
+  const SWAY = 12 * Math.PI / 180;                    // how far the chips sway on smaller screens
+  let L = null, theta = 0, phase = 0, speed = 1, goal = 1, last = 0, raf = 0, visible = false, lastW = 0;
 
-  function frame(now) {
-    const dt = Math.min(64, now - (last || now)); last = now;
-    if (sweep) {                                    // the sweep moves the goal along a path: top left to bottom right and back to the middle
-      const t = (now - sweep.start) / sweep.ms;
-      if (t >= 1) { sweep = null; goal.x = 0.5; goal.y = 0.5; goal.o = 0; }
-      else {
-        const e = (1 - Math.cos(Math.PI * t)) / 2;
-        goal.x = 0.15 + 0.7 * e; goal.y = 0.25 + 0.5 * e + Math.sin(Math.PI * 2 * t) * 0.12;
-        goal.o = Math.min(1, Math.sin(Math.PI * t) * 1.6);
+  function plan() {
+    const W = stage.clientWidth;
+    if (!W) return null;
+    const nO = outer.length, n = chips.length, nI = n - nO;
+    const half = chips.map(el => [el.offsetWidth / 2, el.offsetHeight / 2]);
+    const hMax = Math.max(...half.map(d => d[1]));
+    const halfI = Math.max(...half.slice(nO).map(d => d[0]));
+    const pr = Math.round(Math.max(36, Math.min(64, W * 0.115)));   // photo radius
+    const xs = new Float64Array(n), ys = new Float64Array(n);
+    // The smallest clear space between any two chips, or an inner chip and the photo, with the rings turned by t.
+    // Stops early once it is below floor, as the caller has no use for the exact figure then.
+    const clear = (ang, rO, rI, t, floor) => {
+      for (let i = 0; i < n; i++) { const r = i < nO ? rO : rI; xs[i] = r * Math.cos(ang[i] + t); ys[i] = r * Math.sin(ang[i] + t); }
+      let c = Infinity;
+      for (let p = 0; p < n; p++) {
+        for (let q = p + 1; q < n; q++) {
+          const v = Math.max(Math.abs(xs[p] - xs[q]) - half[p][0] - half[q][0], Math.abs(ys[p] - ys[q]) - half[p][1] - half[q][1]);
+          if (v < c && (c = v) < floor) return c;
+        }
+        if (p >= nO) {
+          const v = Math.hypot(Math.max(Math.abs(xs[p]) - half[p][0], 0), Math.max(Math.abs(ys[p]) - half[p][1], 0)) - pr - GAP;
+          if (v < c && (c = v) < floor) return c;
+        }
+      }
+      return c;
+    };
+    const base = { W, pr, hMax };
+
+    // 1. A full turn
+    const rO = W / 2 - Math.max(...half.slice(0, nO).map(d => d[0])) - 2;
+    let best = null;
+    for (let rI = pr + halfI * 0.5; rI <= rO - hMax * 3; rI += 4) {
+      for (let k = 0; k < N / nI; k++) {
+        const ang = chips.map((_, i) => i < nO ? i * TAU / nO : k * STEP + (i - nO) * TAU / nI);
+        const floor = best ? best.min : GAP;
+        let min = Infinity;
+        for (let s = 0; s < N && min >= floor; s++) min = Math.min(min, clear(ang, rO, rI, s * STEP, floor));
+        if (min >= floor && (!best || min > floor)) best = { ...base, ang, rO, rI, ring: rI, min, sway: 0, full: true };
       }
     }
-    const k = 1 - Math.pow(0.85, dt / 16.7);        // ~15 % of the way per 60 Hz frame, at any refresh rate
-    cur.x += (goal.x - cur.x) * k; cur.y += (goal.y - cur.y) * k; cur.o += (goal.o - cur.o) * k;
-    const dx = cur.x - 0.5, dy = cur.y - 0.5, s = wrap.style;
-    s.setProperty('--px', (cur.x * 100).toFixed(2) + '%');
-    s.setProperty('--py', (cur.y * 100).toFixed(2) + '%');
-    s.setProperty('--rx', (dy * 2 * TILT).toFixed(2) + 'deg');
-    s.setProperty('--ry', (-dx * 2 * TILT).toFixed(2) + 'deg');
-    s.setProperty('--o', cur.o.toFixed(3));
-    s.setProperty('--hyp', Math.min(1, Math.hypot(dx, dy) * 2).toFixed(3));
-    const settled = !sweep && Math.abs(goal.x - cur.x) + Math.abs(goal.y - cur.y) + Math.abs(goal.o - cur.o) < 0.002;
-    raf = settled ? 0 : requestAnimationFrame(frame);
-    if (!raf) last = 0;
-  }
-  const run = () => { if (!raf) raf = requestAnimationFrame(frame); };
-  const aim = e => {
-    const r = wrap.getBoundingClientRect();         // the wrapper never tilts, so its box is a steady frame to measure against
-    goal.x = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
-    goal.y = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
-    goal.o = 1; sweep = null; run();
-  };
-  const rest = () => { goal.x = 0.5; goal.y = 0.5; goal.o = 0; run(); };
-  const play = () => { if (!still.matches) { sweep = { start: performance.now(), ms: 2600 }; run(); } };
+    if (best) return best;
 
-  wrap.addEventListener('pointermove', aim);
-  wrap.addEventListener('pointerleave', () => { if (!sweep) rest(); });
-  wrap.addEventListener('pointercancel', rest);   // a touch that turned into a scroll
-  wrap.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') down = { x: e.clientX, y: e.clientY }; });
-  wrap.addEventListener('pointerup', e => {
-    if (e.pointerType === 'mouse') return;
-    const tap = down && Math.hypot(e.clientX - down.x, e.clientY - down.y) < 8;
-    down = null;
-    tap ? play() : rest();
-  });
-  new IntersectionObserver((entries, io) => {
-    if (entries.some(e => e.isIntersecting)) { io.disconnect(); if (goal.o === 0) play(); }
-  }, { threshold: 0.6 }).observe(wrap);
+    // 2. A sway on the outer ring: start from the best of many random layouts, then nudge one chip at a time,
+    //    keeping any nudge that does no harm. If that still is not clear across ±12°, the sway gets smaller.
+    const r = W / 2 - Math.max(...half.map(d => d[0])) - 2;
+    let seed = 7;
+    const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+    const worst = (ang, sway, floor) => {               // checked every 3° of the sway
+      let m = Infinity;
+      for (let i = 0; i <= 8 && m >= floor; i++) m = Math.min(m, clear(ang, r, r, sway * (i / 4 - 1), floor));
+      return m;
+    };
+    for (let i = 0; i < 1200; i++) {
+      const ang = chips.map(() => rnd() * TAU);
+      const min = worst(ang, SWAY, best ? best.min : -Infinity);
+      if (!best || min > best.min) best = { ...base, ang, rO: r, rI: r, ring: Math.round((pr + r) / 2), min, sway: SWAY, full: false };
+    }
+    for (let i = 0; i < 4000; i++) {
+      const ang = best.ang.slice();
+      ang[Math.floor(rnd() * n)] += (rnd() - 0.5) * 0.6 * (1 - i / 4800);
+      const min = worst(ang, SWAY, best.min);
+      if (min >= best.min) Object.assign(best, { ang, min });
+    }
+    while (best.min < GAP && best.sway > 0) {
+      best.sway = Math.max(0, best.sway - 4 * Math.PI / 180);
+      best.min = worst(best.ang, best.sway, -Infinity);
+    }
+    return best;
+  }
+
+  function place() {
+    chips.forEach((el, i) => {
+      const r = i < outer.length ? L.rO : L.rI, a = L.ang[i] + theta;
+      el.style.translate = `calc(${(r * Math.cos(a)).toFixed(1)}px - 50%) calc(${(r * Math.sin(a)).toFixed(1)}px - 50%)`;
+    });
+    sparks.forEach(sp => {
+      const r = sp.outer ? L.rO : L.ring;
+      sp.el.style.transform = `translate3d(${(r * Math.cos(sp.a)).toFixed(1)}px, ${(r * Math.sin(sp.a)).toFixed(1)}px, 0)`;
+      sp.el.style.opacity = (0.15 + 0.85 * (0.5 + 0.5 * Math.sin(sp.a * 3 + sp.seed))).toFixed(2);
+    });
+  }
+
+  function layout() {
+    const P = plan();
+    if (!P) return;
+    L = P; lastW = P.W; theta = 0; phase = 0;
+    const H = Math.ceil(2 * (L.rO + L.hMax) + 8);
+    stage.style.height = H + 'px';
+    svg.setAttribute('viewBox', `0 0 ${L.W} ${H}`);
+    [[ringO, L.rO], [ringI, L.ring]].forEach(([c, r]) => {
+      c.setAttribute('cx', L.W / 2); c.setAttribute('cy', H / 2); c.setAttribute('r', r.toFixed(1));
+    });
+    photo.style.width = photo.style.height = 2 * L.pr + 'px';
+    place();
+  }
+
+  function frame(now) {
+    const dt = Math.min(64, now - (last || now)) / 1000; last = now;
+    speed += (goal - speed) * (1 - Math.pow(0.04, dt));   // eases to a stop on hover and back up after
+    if (L.full) theta += SPEED * speed * dt;
+    else if (L.sway) { phase += SPEED * speed * dt / L.sway; theta = L.sway * Math.sin(phase); }
+    sparks.forEach(sp => { sp.a += SPEED * 4 * speed * dt; });
+    place();
+    raf = requestAnimationFrame(frame);
+  }
+  const start = () => { if (!raf && L && visible && !still.matches) { last = 0; raf = requestAnimationFrame(frame); } };
+  const stop = () => { cancelAnimationFrame(raf); raf = 0; };
+
+  layout();
+  if (document.fonts) document.fonts.ready.then(() => { stop(); layout(); start(); });
+  new ResizeObserver(() => { if (stage.clientWidth !== lastW) { stop(); layout(); start(); } }).observe(stage);
+  new IntersectionObserver(es => { visible = es.some(e => e.isIntersecting); visible ? start() : stop(); }).observe(stage);
+  stage.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') goal = 0; });
+  stage.addEventListener('pointerleave', () => { goal = 1; });
+  still.addEventListener('change', () => { stop(); place(); start(); });
 })();
 </script>
 </body>
