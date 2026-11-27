@@ -12,6 +12,206 @@
 /* Hero is a real image here, not the grey placeholder box */
 img.hero-img { display:block; height:auto; object-fit:cover; }
 
+/* AFFINITY MAP — interview quotes as sticky notes, grouped as on the original board. Each cluster sets its colours:
+   --h for its header, --n for its notes; a wide cluster has --cols sub-groups and spans --span columns (default --cols).
+   Headers are centred. Six columns down to an 860px-wide board, then three, two and one as it narrows */
+.aff-wrap { container-type:inline-size; width:100%; max-width:900px; margin:8px auto 0; }   /* same width as the paragraph above */
+.aff-head { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:10px; }
+/* Summary switch: on (the default) shows only each group's key note (.is-key); off shows every note */
+.aff-summary { display:inline-flex; align-items:center; gap:8px; padding:4px 0; border:0; background:none; font:inherit; font-size:13px; font-weight:500; color:var(--ink); cursor:pointer; }
+.aff-summary-track { position:relative; width:32px; height:18px; border-radius:99px; background:#C9C6C0; transition:background-color .2s; }
+.aff-summary-thumb { position:absolute; top:2px; left:2px; width:14px; height:14px; border-radius:50%; background:var(--white); box-shadow:0 1px 2px rgba(17,17,16,.25); transition:transform .2s; }
+.aff-summary[aria-checked="true"] .aff-summary-track { background:var(--ink); }
+.aff-summary[aria-checked="true"] .aff-summary-thumb { transform:translateX(14px); }
+.aff-summary-state { min-width:2em; font-weight:400; color:var(--muted); }
+.aff-summary:focus-visible { outline:2px solid var(--ink); outline-offset:3px; border-radius:4px; }
+.aff-board.is-summary .aff-note:not(.is-key) { display:none; }
+/* First interview: notes take their participant's colour (A–E, as on the original board) and the group headers turn dark,
+   so the colours read as people rather than themes. The legend in the header row names them */
+.p-a { --n:#A9D6FB; } .p-b { --n:#F5B9B7; } .p-c { --n:#BCF3CE; } .p-d { --n:#F9EFA8; } .p-e { --n:#F4B2D6; }
+.aff-board.is-people .aff-label { background:#2F2E2B; color:var(--white); }
+.aff-legend { display:flex; align-items:center; gap:5px; font-size:12px; color:var(--muted); }
+.aff-legend span { display:inline-grid; place-items:center; width:20px; height:20px; border-radius:5px; background:var(--n); font-size:11px; font-weight:600; color:var(--ink); }
+/* The three conclusions drawn from the map, under the arrow */
+.aff-conclusions { width:100%; max-width:900px; display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:12px; }
+@media (max-width: 640px) { .aff-conclusions { grid-template-columns:minmax(0, 1fr); } }   /* (auto-fit here would hold the page 684px wide on phones) */
+.aff-conclusion { background:var(--ink); border-radius:10px; padding:22px 22px 24px; font-size:17px; font-weight:600; line-height:1.4; letter-spacing:-.01em; color:var(--white); }
+.aff-conclusion span { display:block; margin-bottom:12px; font-size:var(--cat); font-weight:500; letter-spacing:.14em; color:rgba(255,255,255,.45); }
+/* "See raw color coding example": pointing at it (or focusing / tapping it) shows the colour-coded transcripts */
+.aff-raw { position:relative; }
+.aff-raw-btn { display:inline-flex; align-items:center; gap:6px; padding:4px 0; border:0; background:none; font:inherit; font-size:13px; font-weight:500; color:var(--ink);
+  text-decoration:underline dotted; text-underline-offset:4px; cursor:zoom-in; }
+.aff-raw-pop { position:absolute; top:calc(100% + 8px); right:0; z-index:20; width:min(560px, 90vw); padding:8px; background:var(--white); border:1px solid var(--border);
+  border-radius:10px; box-shadow:0 12px 40px rgba(17,17,16,.18); opacity:0; visibility:hidden; transform:translateY(-4px);
+  transition:opacity .2s, transform .2s, visibility 0s .2s; pointer-events:none; }
+.aff-raw-pop.is-wide { width:min(760px, 92vw); }
+.aff-raw-pop.is-floating { right:auto; }
+.aff-raw-pop.is-floating.is-shown { opacity:1; visibility:visible; transform:none; transition:opacity .2s, transform .2s; }
+.aff-head-end { display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
+.aff-raw-pop img { display:block; width:100%; height:auto; max-height:78vh; object-fit:contain; border-radius:6px; }
+.aff-raw:hover .aff-raw-pop, .aff-raw:focus-within .aff-raw-pop, .aff-raw.is-open .aff-raw-pop { opacity:1; visibility:visible; transform:none; transition:opacity .2s, transform .2s; }
+.aff-board { background:#E9E7E3; border-radius:10px; padding:14px; display:grid; grid-template-columns:repeat(6, minmax(0,1fr)); gap:10px; align-items:start; }
+.aff-cluster { display:flex; flex-direction:column; gap:8px; min-width:0; }
+.aff-cluster.is-wide { grid-column:span var(--span, var(--cols)); }
+.aff-theme { background:var(--h); border-radius:6px; padding:11px 12px; font-size:13.5px; font-weight:600; line-height:1.35; color:var(--ink); text-align:center; }
+.aff-groups { display:grid; grid-template-columns:repeat(var(--cols, 3), minmax(0,1fr)); gap:10px; align-items:start; }
+.aff-group { display:flex; flex-direction:column; gap:8px; min-width:0; }
+.aff-label { background:var(--h); border-radius:6px; padding:9px 8px; font-size:12px; font-weight:600; line-height:1.35; color:var(--ink); text-align:center; }
+.aff-groups .aff-label { background:color-mix(in srgb, var(--h) 70%, #fff); }
+.aff-note { margin:0; background:var(--n); border-radius:6px; padding:9px 10px; font-size:12px; font-weight:400; line-height:1.5; color:var(--ink); box-shadow:0 1px 2px rgba(17,17,16,.06); }
+.aff-note cite { display:block; margin-top:6px; font-size:10px; font-style:normal; letter-spacing:.02em; color:#4D4B47; }
+@container (max-width: 859px) {
+  .aff-board { grid-template-columns:repeat(3, minmax(0,1fr)); }
+  .aff-cluster.is-wide { grid-column:1 / -1; }
+}
+/* Third interview: one board 8 columns wide, wider than the column, so it scrolls sideways inside .aff-scroll —
+   drag it with the mouse, or scroll / swipe. It keeps its 8 columns at every width (these rules outrank the ones above) */
+.aff-scroll { overflow-x:auto; border-radius:10px; cursor:grab; scrollbar-width:thin; }
+.aff-scroll.is-dragging { cursor:grabbing; user-select:none; }
+.aff-scroll:focus-visible { outline:2px solid var(--ink); outline-offset:3px; }
+.aff-scroll .aff-board.cols-8 { grid-template-columns:repeat(8, 137px); width:max-content; padding:14px; }
+.aff-scroll .aff-board.cols-8 .aff-cluster.is-wide { grid-column:span var(--span, var(--cols)); }
+.aff-scroll .aff-board.cols-8 .aff-groups { grid-template-columns:repeat(var(--cols, 3), minmax(0,1fr)); }
+@container (max-width: 639px) {
+  .aff-board { grid-template-columns:repeat(2, minmax(0,1fr)); }
+  .aff-groups { grid-template-columns:repeat(2, minmax(0,1fr)); }
+}
+@container (max-width: 419px) {
+  .aff-board { grid-template-columns:1fr; padding:14px; }
+  .aff-groups { grid-template-columns:1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .aff-raw-pop, .aff-raw:hover .aff-raw-pop, .aff-summary-track, .aff-summary-thumb { transition:none; } }
+/* FIRST INTERVIEW CAROUSEL — the affinity group, with the OX testing result waiting to its right (a sliver of it shows).
+   The arrows, a swipe, or a click on the sliver bring the other one in. Slides line up with the 900px column; --side is the
+   space either side of it, where the neighbouring slide peeks in. The track takes the height of the slide in view */
+.fi-carousel { --gap:16px; --side:max(36px, calc((100cqw - 900px) / 2)); container-type:inline-size; position:relative; }
+.fi-track { position:relative; display:flex; gap:var(--gap); align-items:flex-start; overflow-x:auto; overflow-y:hidden; padding:0 var(--side);
+  scroll-padding:0 var(--side); scroll-snap-type:x mandatory; scroll-behavior:smooth; overscroll-behavior-x:contain; scrollbar-width:none; transition:height .35s ease; }
+.fi-track::-webkit-scrollbar { display:none; }
+.fi-slide { flex:0 0 calc(100cqw - 2 * var(--side)); min-width:0; scroll-snap-align:start; transition:opacity .35s; }
+.fi-slide > p strong { font-weight:600; }
+.fi-slide:not(.is-current) { opacity:.35; cursor:pointer; }
+.fi-slide:not(.is-current) * { pointer-events:none; }
+.fi-arrow { position:absolute; top:220px; z-index:5; display:grid; place-items:center; width:44px; height:44px; padding:0; border:1px solid var(--border);
+  border-radius:50%; background:var(--white); color:var(--ink); box-shadow:0 4px 16px rgba(17,17,16,.14); cursor:pointer; transition:transform .2s; }
+.fi-arrow:hover { transform:scale(1.06); }
+.fi-arrow[hidden] { display:none; }
+.fi-arrow.is-next { right:max(4px, calc((var(--side) - var(--gap) - 44px) / 2)); }
+.fi-arrow.is-prev { left:max(4px, calc((var(--side) - var(--gap) - 44px) / 2)); }
+.fi-purpose { transition:opacity .18s; }
+.fi-purpose.is-swapping { opacity:0; }
+@media (prefers-reduced-motion: reduce) { .fi-track { scroll-behavior:auto; transition:none; } .fi-slide, .fi-purpose { transition:none; } }
+/* USER JOURNEY 1 — the stages as circles; a zoom line opens "Verification Attempt" (.is-open) into the four steps below,
+   each with its screen and its pain point (key words in red). Lines up with the 900px column; stacks on narrow screens */
+.uj { container-type:inline-size; width:100%; max-width:900px; margin:16px 0 0; }
+.uj-stages { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); gap:16px; position:relative; z-index:1; }
+.uj-stage { aspect-ratio:1; width:100%; max-width:150px; justify-self:center; border:1.5px solid var(--ink); border-radius:50%; background:var(--bg); overflow:hidden;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; padding:12px; text-align:center; }
+.uj-stage span { font-size:15px; font-weight:600; line-height:1.2; letter-spacing:-.01em; color:var(--ink); }
+.uj-stage img { display:block; height:48%; width:auto; margin-top:-4%; }
+.uj-zoom { display:block; width:100%; height:56px; margin-top:-22px; overflow:visible; }
+.uj-zoom polyline { fill:none; stroke:var(--ink); stroke-width:1.5; vector-effect:non-scaling-stroke; }
+/* each step spans three shared rows (title, screen, pain point), so the screens line up even when a title wraps */
+.uj-steps { list-style:none; margin:28px 0 0; padding:0; display:grid; grid-template-columns:1fr 1.6fr 1.4fr 1fr; grid-template-rows:auto auto auto; column-gap:20px; row-gap:12px; }
+.uj-step { display:grid; grid-row:span 3; grid-template-rows:subgrid; row-gap:12px; align-items:start; min-width:0; }
+.uj-step-title { align-self:end; }
+.uj-step-title { font-size:16px; font-weight:600; letter-spacing:-.01em; line-height:1.3; color:var(--ink); }
+.uj-shot { height:210px; display:flex; align-items:center; justify-content:center; }
+.uj-shot img { display:block; max-width:100%; max-height:100%; width:auto; height:auto; border:1px solid var(--border); border-radius:4px; background:var(--white); }
+.uj-pain { margin:0; font-size:13px; font-weight:500; line-height:1.5; color:var(--ink); }
+.uj-red { color:#C0352A; }   /* a touch darker than the page red so small text stays readable (5:1) */
+@container (max-width: 640px) {
+  .uj-stages { grid-template-columns:repeat(3, minmax(0,1fr)); row-gap:12px; }
+  .uj-stage span { font-size:13px; }
+  .uj-zoom { display:none; }
+  .uj-steps { grid-template-columns:1fr; row-gap:12px; }
+  .uj-step + .uj-step { margin-top:16px; }
+  .uj-shot { height:240px; }
+}
+/* USER JOURNEY 2 — a journey map as a table: the stages across the top (each with its picture), and the user's thought,
+   needs, pain point and the opportunity down each column. Key needs in red, the conclusion in blue across the bottom.
+   On narrow screens it scrolls sideways inside its box, with the row names kept in view */
+/* Summary switch (same as the affinity maps): on, the default, shows only the stages, needs and conclusion */
+.uj2-box { width:100%; max-width:900px; margin:16px 0 0; }
+.uj2-head { display:flex; align-items:center; margin-bottom:8px; }
+.uj2.is-summary .uj2-detail { display:none; }
+.uj2-wrap { container-type:inline-size; width:100%; max-width:900px; overflow-x:auto; }   /* size containment: the table's 780px minimum scrolls here instead of widening the page */
+.uj2 { width:100%; min-width:780px; border-collapse:collapse; table-layout:fixed; }
+.uj2 thead th { border-top:1.5px solid var(--ink); }   /* on the cells, so the sticky row-name cell keeps it too */
+.uj2 th, .uj2 td { padding:12px 8px; border-bottom:1px solid #D8D6D1; vertical-align:middle; text-align:center; font-size:12.5px; line-height:1.45; color:var(--ink); }
+.uj2 td { font-weight:400; }
+.uj2 th[scope="row"] { width:92px; text-align:left; padding-left:0; font-size:14px; font-weight:600; position:sticky; left:0; background:var(--bg); z-index:1; }
+.uj2 thead th[scope="col"] { vertical-align:bottom; padding-top:16px; }
+.uj2 thead img { display:block; width:100%; max-width:118px; height:auto; aspect-ratio:1; object-fit:cover; margin:0 auto 10px; border-radius:4px; }
+.uj2-stage { display:block; font-size:13.5px; font-weight:600; line-height:1.3; letter-spacing:-.01em; }
+.uj2 .uj2-red { color:#C0352A; }
+.uj2-conclusion td { padding:18px 8px; font-size:15px; font-weight:600; line-height:1.45; color:#2E4FD8; }
+.uj2-wrap:focus-visible { outline:2px solid var(--ink); outline-offset:4px; }
+/* Light red highlight for a key sentence (Limitation) */
+/* BUSINESS OBJECTIVE: today's path vs. the redesigned path, with the two business costs lined up in the last two columns */
+.bo { container-type:inline-size; width:100%; max-width:900px; margin:24px 0 0; }
+.bo-grid { display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); column-gap:28px; }
+.bo-impact { grid-column:4 / 6; display:flex; align-items:center; gap:10px; margin-bottom:14px; font-size:var(--cat); font-weight:500; letter-spacing:.14em; text-transform:uppercase; color:#6B6964; white-space:nowrap; }
+.bo-impact::before, .bo-impact::after { content:''; flex:1; height:1px; background:#CFCCC6; }
+.bo-lane { grid-column:1 / -1; display:flex; align-items:center; gap:10px; margin-bottom:12px; font-size:16px; font-weight:600; line-height:1.35; letter-spacing:-.01em; }
+.bo-pill { flex:none; padding:3px 10px; border-radius:100px; font-size:11px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--white); }
+.bo-lane.is-now .bo-pill { background:#C0352A; }
+.bo-lane.is-new .bo-pill { background:#2E4FD8; }
+.bo-steps { grid-column:1 / -1; display:grid; grid-template-columns:subgrid; list-style:none; margin:0 0 30px; padding:0; }
+.bo-steps:last-child { margin-bottom:0; }
+.bo-step { position:relative; display:flex; flex-direction:column; justify-content:space-between; gap:12px; min-height:128px; padding:14px 14px 16px; background:var(--white); border:1px solid var(--border); border-radius:10px; font-size:14px; line-height:1.45; color:var(--ink); }
+/* Chevron in the gap between two steps */
+.bo-step:not(:last-child)::after { content:''; position:absolute; top:50%; right:-19px; width:8px; height:8px; border-top:1.5px solid #B9B7B1; border-right:1.5px solid #B9B7B1; transform:translateY(-50%) rotate(45deg); }
+.bo-steps.is-new .bo-step:not(:last-child)::after { border-color:#2E4FD8; }
+.bo-step.is-late { border:1.5px dashed #C0352A; }
+.bo-step.is-fix { border:1.5px solid #2E4FD8; }
+.bo-step.is-cost { background:#FBEAE8; border-color:#F3C6C0; }
+.bo-step.is-saved { background:#EAEFFC; border-color:#C9D4F8; }
+.bo-tag { font-size:11px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; }
+.is-cost .bo-tag { color:#C0352A; }
+.is-saved .bo-tag { color:#2E4FD8; }
+/* Narrow: each path becomes a vertical list with arrows pointing down */
+@container (max-width: 640px) {
+  .bo-grid { grid-template-columns:minmax(0, 1fr); }
+  .bo-impact { display:none; }
+  .bo-steps { display:flex; flex-direction:column; gap:22px; }
+  .bo-step { min-height:0; }
+  .bo-step:not(:last-child)::after { top:auto; bottom:-15px; right:auto; left:50%; transform:translateX(-50%) rotate(135deg); }
+}
+mark.hl-red { background:#F9D5D1; color:inherit; padding:1px 3px; border-radius:3px; -webkit-box-decoration-break:clone; box-decoration-break:clone; }
+/* SURVEY DONUTS — the script at the bottom draws each donut from the list in its figure, with the headline share in the
+   middle. Pointing at a slice or its row (or focusing the row, or tapping on a touch screen) lifts that slice, fades the
+   others and shows that slice's share in the middle. Pointing at the middle lifts the highlighted group and grows the
+   headline. Side by side when the card is wide enough, stacked below that */
+/* Card colour; the slices' gaps use it too */
+.donut-card { --donut-bg:#F4F3F0; container-type:inline-size; margin:0; background:var(--donut-bg); border-radius:6px; padding:22px; }
+.donut-wrap { display:grid; grid-template-columns:36% 1fr; gap:22px; align-items:center; }
+.donut-svg { display:block; width:100%; height:auto; overflow:visible; }
+.donut-svg path { stroke:var(--donut-bg); stroke-width:3; stroke-linejoin:round; transform-origin:0 0; transition:opacity .2s, transform .25s cubic-bezier(.2,.7,.3,1); cursor:pointer; }
+.donut-card.is-focus .donut-svg path:not(.on) { opacity:.25; }
+.donut-svg path.on { transform:scale(1.06); }
+.donut-hit { fill:transparent; cursor:pointer; }
+.donut-center { pointer-events:none; transform-origin:0 0; transition:transform .3s cubic-bezier(.2,.7,.3,1); }
+.donut-card.is-group .donut-center { transform:scale(1.2); }
+.donut-num { font-size:36px; font-weight:600; letter-spacing:-.03em; fill:#D0392B; transition:fill .2s; }
+.donut-card.is-focus:not(.is-group) .donut-num { fill:var(--ink); }
+.donut-sub { font-size:12.5px; font-weight:500; letter-spacing:.08em; text-transform:uppercase; fill:#6B6964; }
+.donut-rows { list-style:none; margin:0; padding:0; border-top:1px solid #E1DFDA; }
+.donut-rows li { display:grid; grid-template-columns:9px 1fr auto 28px; gap:8px; align-items:center; padding:5px 6px; border-bottom:1px solid #E1DFDA;
+  font-size:12px; line-height:1.3; color:#6B6964; cursor:default; outline:none; transition:opacity .2s, background-color .2s; }
+.donut-rows li.hi { background:rgba(208,57,43,.07); color:var(--ink); font-weight:500; }
+.donut-rows li i { width:9px; height:9px; border-radius:2px; }
+.donut-rows .pct { text-align:right; font-variant-numeric:tabular-nums; }
+.donut-rows li.hi .pct { font-weight:600; }
+.donut-rows .n { font-size:11px; font-weight:400; color:#6B6964; text-align:right; font-variant-numeric:tabular-nums; }
+.donut-card.is-focus .donut-rows li:not(.on) { opacity:.4; }
+.donut-rows li:focus-visible { box-shadow:inset 0 0 0 2px var(--ink); }
+@container (max-width: 399px) {
+  .donut-wrap { grid-template-columns:1fr; gap:18px; }
+  .donut-svg { max-width:180px; margin:0 auto; }
+}
+@media (prefers-reduced-motion: reduce) { .donut-svg path, .donut-rows li, .donut-center { transition:none; } }
+
 /* TEST: center content column */
 .content { display:flex; flex-direction:column; align-items:center; }
 .content > * { width:100%; }
@@ -144,11 +344,36 @@ img.hero-img { display:block; height:auto; object-fit:cover; }
           <div class="evident-list">
             <div class="evident-item">
               <div class="evident-text"><strong>Evident 1.</strong> Around 60% of users think they know 2–4 rules they must not do against scam, which is relatively a lot to practice.</div>
-              <div class="evident-graph" style="background:#EDECEA;"><div class="ph-box" style="width:28px;height:28px;border-color:rgba(17,17,16,0.12);"></div><span class="ph-label">Graph</span></div>
+              <figure class="donut-card" data-center="76%" data-center-label="2–4 rules" aria-label="How many “never do this” rules users recall. 76% recall 2 to 4 rules.">
+                <div class="donut-wrap">
+                  <svg class="donut-svg" viewBox="-112 -112 224 224" aria-hidden="true"></svg>
+                  <div>
+                    <ul class="donut-rows">
+                      <li data-n="1" data-c="#D3D0CA"><span>0 rules</span></li>
+                      <li data-n="7" data-c="#96938D"><span>1 rule</span></li>
+                      <li data-n="11" data-c="#F4B8AF" class="hi"><span>2 rules</span></li>
+                      <li data-n="11" data-c="#D0392B" class="hi"><span>3 rules</span></li>
+                      <li data-n="3" data-c="#7E1C13" class="hi"><span>4 rules</span></li>
+                    </ul>
+                  </div>
+                </div>
+              </figure>
             </div>
             <div class="evident-item">
               <div class="evident-text"><strong>Evident 2.</strong> Around 60% of users think they can provide information to scammers that a bank will never ask from users.</div>
-              <div class="evident-graph" style="background:#E8E6E2;"><div class="ph-box" style="width:28px;height:28px;border-color:rgba(17,17,16,0.12);"></div><span class="ph-label">Graph</span></div>
+              <figure class="donut-card" data-center="55%" data-center-label="Risky picks" aria-label="Q17, multiple choice, counted by answer. 55% of answers picked a request banks never make.">
+                <div class="donut-wrap">
+                  <svg class="donut-svg" viewBox="-112 -112 224 224" aria-hidden="true"></svg>
+                  <div>
+                    <ul class="donut-rows">
+                      <li data-n="9" data-c="#D0392B" class="hi"><span>OTP over the phone</span></li>
+                      <li data-n="8" data-c="#F4B8AF" class="hi"><span>Transfer to a “safe account”</span></li>
+                      <li data-n="4" data-c="#7E1C13" class="hi"><span>Log in via a text link</span></li>
+                      <li data-n="17" data-c="#D3D0CA"><span>None of the above</span></li>
+                    </ul>
+                  </div>
+                </div>
+              </figure>
             </div>
           </div>
         </div>
@@ -158,15 +383,53 @@ img.hero-img { display:block; height:auto; object-fit:cover; }
           <div class="evident-list">
             <div class="evident-item">
               <div class="evident-text"><strong>Evident 1.</strong> More than half of users say they understand why and what banks require.</div>
-              <div class="evident-graph" style="background:#EDECEA;"><div class="ph-box" style="width:28px;height:28px;border-color:rgba(17,17,16,0.12);"></div><span class="ph-label">Graph</span></div>
+              <figure class="donut-card" data-center="58%" data-center-label="Understand" aria-label="Clarity of the bank’s identity verification explanation, 33 responses. 58% agree or strongly agree that it is clear.">
+                <div class="donut-wrap">
+                  <svg class="donut-svg" viewBox="-112 -112 224 224" aria-hidden="true"></svg>
+                  <div>
+                    <ul class="donut-rows">
+                      <li data-n="6" data-c="#7E1C13" class="hi"><span>Strongly agree</span></li>
+                      <li data-n="13" data-c="#D0392B" class="hi"><span>Agree</span></li>
+                      <li data-n="13" data-c="#D3D0CA"><span>Neutral</span></li>
+                      <li data-n="1" data-c="#96938D"><span>(Strongly) disagree</span></li>
+                    </ul>
+                  </div>
+                </div>
+              </figure>
             </div>
             <div class="evident-item">
               <div class="evident-text"><strong>Evident 2.</strong> However when roughly 70% of users face scam or scam-like messages they cannot tell if it is a scam.</div>
-              <div class="evident-graph" style="background:#E8E6E2;"><div class="ph-box" style="width:28px;height:28px;border-color:rgba(17,17,16,0.12);"></div><span class="ph-label">Graph</span></div>
+              <figure class="donut-card" data-center="68%" data-center-label="Sometimes" aria-label="How often users feel unsure whether a warning message is real or a scam, 34 responses. 68% sometimes feel unsure.">
+                <div class="donut-wrap">
+                  <svg class="donut-svg" viewBox="-112 -112 224 224" aria-hidden="true"></svg>
+                  <div>
+                    <ul class="donut-rows">
+                      <li data-n="6" data-c="#7E1C13"><span>Very often</span></li>
+                      <li data-n="23" data-c="#D0392B" class="hi"><span>Sometimes</span></li>
+                      <li data-n="5" data-c="#D3D0CA"><span>Rarely</span></li>
+                      <li data-n="0" data-c="#96938D"><span>Never</span></li>
+                    </ul>
+                  </div>
+                </div>
+              </figure>
             </div>
             <div class="evident-item">
               <div class="evident-text"><strong>Evident 3.</strong> Key anxiety triggers are "repeated verification, account lockouts, urgent wording, and complexity."</div>
-              <div class="evident-graph" style="background:#E4E2DE;"><div class="ph-box" style="width:28px;height:28px;border-color:rgba(17,17,16,0.12);"></div><span class="ph-label">Graph</span></div>
+              <figure class="donut-card" data-center="52%" data-center-label="Top 2" aria-label="Security aspects that cause anxiety, multiple choice, 79 answers from 34 responses. 52% of answers were repeated ID checks or account lockouts.">
+                <div class="donut-wrap">
+                  <svg class="donut-svg" viewBox="-112 -112 224 224" aria-hidden="true"></svg>
+                  <div>
+                    <ul class="donut-rows">
+                      <li data-n="23" data-c="#D0392B" class="hi"><span>Repeated ID checks</span></li>
+                      <li data-n="18" data-c="#F4B8AF" class="hi"><span>Account lockouts</span></li>
+                      <li data-n="13" data-c="#96938D"><span>Slow to reach support</span></li>
+                      <li data-n="11" data-c="#D3D0CA"><span>Unclear recovery process</span></li>
+                      <li data-n="9" data-c="#77746F"><span>Pressuring wording</span></li>
+                      <li data-n="5" data-c="#B4B1AB"><span>Scam-like wording</span></li>
+                    </ul>
+                  </div>
+                </div>
+              </figure>
             </div>
           </div>
         </div>
@@ -180,102 +443,308 @@ img.hero-img { display:block; height:auto; object-fit:cover; }
         <span style="font-size:var(--body);font-weight:500;color:var(--ink);padding-top:2px;">Who</span>
         <span style="font-size:var(--body);font-weight:300;line-height:1.7;">5 HSBC UK users who showed high confidence from the survey</span>
         <span style="font-size:var(--body);font-weight:500;color:var(--ink);padding-top:2px;">How</span>
-        <span style="font-size:var(--body);font-weight:300;line-height:1.7;">1:1 conversation through Zoom call, 30–45 minutes</span>
+        <span style="font-size:var(--body);font-weight:300;line-height:1.7;">1:1 Zoom calls of 30–45 minutes with 3 participants (A–C).<br>The other 2 (D, E) could only spare about 10 minutes, so I had a short,<br>casual conversation with them in person.</span>
         <span style="font-size:var(--body);font-weight:500;color:var(--ink);padding-top:2px;">Num</span>
         <span style="font-size:var(--body);font-weight:300;line-height:1.7;">Total of 5</span>
         <span style="font-size:var(--body);font-weight:500;color:var(--ink);padding-top:2px;">Purpose</span>
-        <span style="font-size:var(--body);font-weight:300;line-height:1.7;">To check how they protect themselves from scam</span>
+        <span id="fi-purpose" class="fi-purpose" aria-live="polite" style="font-size:var(--body);font-weight:300;line-height:1.7;">To check how they protect themselves from scam</span>
       </div>
 
-      <!-- From affinity group -->
-      <div style="font-size:var(--body);font-weight:500;color:var(--ink);margin-bottom:10px;">From Affinity Group:</div>
-      <p>When users feel rushed, they are more likely to follow a scam attacker's instructions — but current banking experiences do not give an instant answer to help them escape from the panic moment.</p>
-      <div class="img-ph" style="aspect-ratio:16/9;background:#DDD9D3;"><div class="ph-box"></div><span class="ph-label">Affinity Group Diagram</span></div>
-
-      <!-- From OX testing -->
-      <div style="font-size:var(--body);font-weight:500;color:var(--ink);margin-bottom:10px;margin-top:32px;">From Testing:</div>
-      <p>Even confident users couldn't tell real HSBC texts from fake, so their scam-spotting ability may be overestimated. <em style="color:var(--muted);font-style:normal;">(from desk research and survey)</em></p>
-
-      <!-- OX result table -->
-      <div style="max-width:900px;margin:16px 0 0;border:1px solid var(--border);border-radius:10px;overflow:hidden;">
-
-        <!-- Header row: message images + labels -->
-        <div style="display:grid;grid-template-columns:48px repeat(5,1fr);border-bottom:1px solid var(--border);">
-          <div style="padding:12px 14px;"></div>
-          <div style="border-left:1px solid var(--border);display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 10px;">
-            <div style="width:100%;aspect-ratio:9/16;background:#E8E6E2;border-radius:4px;display:flex;align-items:center;justify-content:center;"><span style="font-size:8px;letter-spacing:0.08em;text-transform:uppercase;color:rgba(17,17,16,0.28);font-weight:500;">IMG</span></div>
-            <span style="font-size:var(--cat);font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);">Fake</span>
+      <!-- First interview: the affinity group, with the OX testing result waiting to its right -->
+      <div class="fi-carousel" role="region" aria-roledescription="carousel" aria-label="First interview findings">
+        <div class="fi-track">
+          <div class="fi-slide is-current" role="group" aria-roledescription="slide" aria-label="1 of 2: affinity group" data-purpose="To check how they protect themselves from scam">
+              <p><strong>When users feel rushed, they are more likely to follow a scam attacker's instructions — but current banking experiences do not give an instant answer to help them escape from the panic moment.</strong></p>
+              <div class="aff-wrap">
+              <div class="aff-head">
+                <button type="button" class="aff-summary" role="switch" aria-checked="true">
+                  <span class="aff-summary-track" aria-hidden="true"><span class="aff-summary-thumb"></span></span>
+                  Summary <span class="aff-summary-state">On</span>
+                </button>
+                <div class="aff-head-end">
+                  <div class="aff-legend">Participants <span class="p-a">A</span><span class="p-b">B</span><span class="p-c">C</span><span class="p-d">D</span><span class="p-e">E</span></div>
+                  <div class="aff-raw">
+                    <button type="button" class="aff-raw-btn" aria-describedby="aff-raw-pop-1">
+                      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><rect x="1.5" y="2" width="11" height="10" rx="1.5" stroke="currentColor" stroke-width="1.3"/><path d="M1.5 9.5l3-3 2.5 2.5 2-2 3.5 3.5" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+                      See raw color coding example
+                    </button>
+                    <div class="aff-raw-pop is-wide" id="aff-raw-pop-1" role="tooltip">
+                      <img src="../images/HSBC/affinity-raw-first-interview.png" width="1102" height="796" alt="First interview transcripts colour-coded by theme: participants A (20s male HSBC user, working in the UK), B (50s female non-HSBC user, British) and C (20s female HSBC user, international student in the UK) from 30–45 minute 1:1 interviews, and short notes in Korean for D (70s female non-HSBC user, Korean) and E (60s female non-HSBC user, Korean) from 10-minute casual conversations.">
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="aff-board is-summary is-people" role="group" aria-label="Affinity map of notes from the first interview, coloured by participant A to E">
+                <div class="aff-cluster">
+                  <div class="aff-label">It must be somewhere in the app</div>
+                  <p class="aff-note p-a">I do not know much about scam protection knowledge<cite>Participant A</cite></p>
+                  <p class="aff-note p-a">I guess I can reach out HSBC from official number in the app?<cite>Participant A</cite></p>
+                  <p class="aff-note p-a">actually I do not know what to do if I get scam other than emailing or calling them<cite>Participant A</cite></p>
+                  <p class="aff-note p-b">I’d just go on my on my app on the on the app the HSBC app and check my balance and check my charges.<cite>Participant B</cite></p>
+                  <p class="aff-note p-c is-key">I think help desk number is on HSBC app somewhere right?<cite>Participant C</cite></p>
+                </div>
+                <div class="aff-cluster">
+                  <div class="aff-label">Testing with scam / real text messages</div>
+                  <p class="aff-note p-a">cannot tell which is right<cite>Participant A</cite></p>
+                  <p class="aff-note p-a">Ah I thought they will not block my account so it was fake message<cite>Participant A</cite></p>
+                  <p class="aff-note p-b is-key">(pause for a while) I cannot distinguish them<cite>Participant B</cite></p>
+                  <p class="aff-note p-c">I think they all look fake to me<cite>Participant C</cite></p>
+                </div>
+                <div class="aff-cluster">
+                  <div class="aff-label">People with high app proficiency prefer app notifications</div>
+                  <p class="aff-note p-a is-key">I think it is hard to fake around in app notification<cite>Participant A</cite></p>
+                  <p class="aff-note p-b">“I’d just go on my… HSBC app and check… activity.”<cite>Participant B</cite></p>
+                </div>
+                <div class="aff-cluster">
+                  <div class="aff-label">Trust in the value of an official name</div>
+                  <p class="aff-note p-a is-key">just have a feeling that big named bank will protect me<cite>Participant A</cite></p>
+                </div>
+                <div class="aff-cluster">
+                  <div class="aff-label">One strong rule makes an impact</div>
+                  <p class="aff-note p-b is-key">“we’ve never spoken to you on the phone… If anyone… says it’s Starling It’s a scam”<cite>Participant B</cite></p>
+                  <p class="aff-note p-e">got message from carrier that I should never answer a random phone call from strange number<cite>Participant E</cite></p>
+                  <p class="aff-note p-d">TV news told me that never click link from random message<cite>Participant D</cite></p>
+                  <p class="aff-note p-b">“If someone calls you… ask for your one time pass code never give it to them”<cite>Participant B</cite></p>
+                </div>
+                <div class="aff-cluster">
+                  <div class="aff-label">Googling contact numbers is common</div>
+                  <p class="aff-note p-a">I guess I can google HSBC’s official number<cite>Participant A</cite></p>
+                  <p class="aff-note p-b">just search it right?<cite>Participant B</cite></p>
+                  <p class="aff-note p-c is-key">I just googled it and I see Gemini AI tells me HSBC’s number<cite>Participant C</cite></p>
+                </div>
+                <div class="aff-cluster">
+                  <div class="aff-label">Panic plays a major role in scams</div>
+                  <p class="aff-note p-b">I was so scared that my Amazon was hacked so I download the app they told me to do so<cite>Participant B</cite></p>
+                  <p class="aff-note p-b is-key">I was in panic so just did what they told me to do<cite>Participant B</cite></p>
+                  <p class="aff-note p-a">I guess if I am in emergency to be honest I will probably be tricked more easily<cite>Participant A</cite></p>
+                </div>
+                <div class="aff-cluster">
+                  <div class="aff-label">Not much resistance to short education</div>
+                  <p class="aff-note p-e">got message from carrier that I should never answer a random phone call from strange number<cite>Participant E</cite></p>
+                  <p class="aff-note p-d">TV news told me that never click link from random message<cite>Participant D</cite></p>
+                  <p class="aff-note p-a">as long as (education) is not long, I am willing to get it<cite>Participant A</cite></p>
+                  <p class="aff-note p-a">I tend to just skip if the education is too long and boring<cite>Participant A</cite></p>
+                  <p class="aff-note p-c is-key">if education is short enough I am willing to get it<cite>Participant C</cite></p>
+                </div>
+                <div class="aff-cluster">
+                  <div class="aff-label">Not willing to learn scam-prevention rules</div>
+                  <p class="aff-note p-b">“we’ve never spoken to you on the phone… If anyone… says it’s Starling It’s a scam”<cite>Participant B</cite></p>
+                  <p class="aff-note p-a is-key">Trusts the bank to cover it. Finds education a hassle.<cite>Participant A</cite></p>
+                </div>
+                <div class="aff-cluster">
+                  <div class="aff-label">A third person nearby helps users snap out of the panic moment</div>
+                  <p class="aff-note p-b is-key">my husband told me that’s scam<cite>Participant B</cite></p>
+                  <p class="aff-note p-c">I had my friend next to me that time when I first get the scam message<cite>Participant C</cite></p>
+                </div>
+              </div>
+              </div>
           </div>
-          <div style="border-left:1px solid var(--border);display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 10px;">
-            <div style="width:100%;aspect-ratio:9/16;background:#E8E6E2;border-radius:4px;display:flex;align-items:center;justify-content:center;"><span style="font-size:8px;letter-spacing:0.08em;text-transform:uppercase;color:rgba(17,17,16,0.28);font-weight:500;">IMG</span></div>
-            <span style="font-size:var(--cat);font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);">Fake</span>
+          <div class="fi-slide" role="group" aria-roledescription="slide" aria-label="2 of 2: from testing" data-purpose="To test whether users can tell scam texts from real HSBC texts. Most examples in desk research were email scams, with few that reflect the scams HSBC account holders face today">
+              <!-- From OX testing -->
+              <p><strong>Both desk research and my own test showed that confident users couldn't tell real HSBC texts from fake ones, so their scam-spotting ability may be overestimated.</strong></p>
+
+              <!-- OX result table -->
+              <div style="max-width:900px;margin:16px 0 0;border:1px solid var(--border);border-radius:10px;overflow:hidden;">
+
+                <!-- Header row: message images + labels -->
+                <div style="display:grid;grid-template-columns:48px repeat(5,1fr);border-bottom:1px solid var(--border);">
+                  <div style="padding:12px 14px;"></div>
+                  <div style="border-left:1px solid var(--border);display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 10px;">
+                    <img src="../images/HSBC/ox-test-1.png" width="102" height="97" alt="Text message from “PASSCODE”: HSBC: Your OTP is 429384 for a payment of 850.00 GBP to EXPEDIA. If this wasn’t you, call us immediately on 0330 828 1274" style="display:block;width:100%;max-width:132px;height:auto;aspect-ratio:4/5;object-fit:contain;padding:6px;background:var(--white);border:1px solid var(--border);border-radius:6px;">
+                    <span style="font-size:var(--cat);font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);">Fake</span>
+                  </div>
+                  <div style="border-left:1px solid var(--border);display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 10px;">
+                    <img src="../images/HSBC/ox-test-2.png" width="68" height="70" alt="Text message: Dear Customer, your card is temporarily blocked for security reasons. Call the number given for details" style="display:block;width:100%;max-width:132px;height:auto;aspect-ratio:4/5;object-fit:contain;padding:6px;background:var(--white);border:1px solid var(--border);border-radius:6px;">
+                    <span style="font-size:var(--cat);font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);">Fake</span>
+                  </div>
+                  <div style="border-left:1px solid var(--border);display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 10px;">
+                    <img src="../images/HSBC/ox-test-3.png" width="67" height="65" alt="Text message: Dear Customer, EUR1.00 requested by PayPal on your credit card was authorised. Call us if you disagree" style="display:block;width:100%;max-width:132px;height:auto;aspect-ratio:4/5;object-fit:contain;padding:6px;background:var(--white);border:1px solid var(--border);border-radius:6px;">
+                    <span style="font-size:var(--cat);font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);">Real</span>
+                  </div>
+                  <div style="border-left:1px solid var(--border);display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 10px;">
+                    <img src="../images/HSBC/ox-test-4.png" width="64" height="81" alt="Text message: Dear Customer, EUR1.00 requested by PayPal on your credit card was authorised. Call us if you disagree" style="display:block;width:100%;max-width:132px;height:auto;aspect-ratio:4/5;object-fit:contain;padding:6px;background:var(--white);border:1px solid var(--border);border-radius:6px;">
+                    <span style="font-size:var(--cat);font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);">Real</span>
+                  </div>
+                  <div style="border-left:1px solid var(--border);display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 10px;">
+                    <img src="../images/HSBC/ox-test-5.png" width="64" height="81" alt="Text message: Dear Customer, EUR1.00 requested by PayPal on your credit card was declined. Call us if you disagree" style="display:block;width:100%;max-width:132px;height:auto;aspect-ratio:4/5;object-fit:contain;padding:6px;background:var(--white);border:1px solid var(--border);border-radius:6px;">
+                    <span style="font-size:var(--cat);font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);">Real</span>
+                  </div>
+                </div>
+
+                <!-- Row A -->
+                <div style="display:grid;grid-template-columns:48px repeat(5,1fr);border-bottom:1px solid var(--border);">
+                  <div style="padding:14px;font-size:var(--body);font-weight:500;display:flex;align-items:center;justify-content:center;">A</div>
+                  <div style="padding:14px;text-align:center;font-size:18px;color:#111110;border-left:1px solid var(--border);display:flex;align-items:center;justify-content:center;">○</div>
+                  <div style="padding:14px;text-align:center;font-size:18px;color:#111110;border-left:1px solid var(--border);display:flex;align-items:center;justify-content:center;">○</div>
+                  <div style="padding:14px;text-align:center;font-size:18px;color:#D0392B;border-left:1px solid var(--border);display:flex;align-items:center;justify-content:center;">✕</div>
+                  <div style="padding:14px;text-align:center;font-size:18px;color:#D0392B;border-left:1px solid var(--border);display:flex;align-items:center;justify-content:center;">✕</div>
+                  <div style="padding:14px;text-align:center;font-size:18px;color:#D0392B;border-left:1px solid var(--border);display:flex;align-items:center;justify-content:center;">✕</div>
+                </div>
+
+                <!-- Row B -->
+                <div style="display:grid;grid-template-columns:48px repeat(5,1fr);border-bottom:1px solid var(--border);">
+                  <div style="padding:14px;font-size:var(--body);font-weight:500;display:flex;align-items:center;justify-content:center;">B</div>
+                  <div style="padding:14px;text-align:center;font-size:18px;color:#111110;border-left:1px solid var(--border);display:flex;align-items:center;justify-content:center;">○</div>
+                  <div style="padding:14px;text-align:center;font-size:18px;color:#D0392B;border-left:1px solid var(--border);display:flex;align-items:center;justify-content:center;">✕</div>
+                  <div style="padding:14px;text-align:center;font-size:18px;color:#D0392B;border-left:1px solid var(--border);display:flex;align-items:center;justify-content:center;">✕</div>
+                  <div style="padding:14px;text-align:center;font-size:18px;color:#D0392B;border-left:1px solid var(--border);display:flex;align-items:center;justify-content:center;">✕</div>
+                  <div style="padding:14px;text-align:center;font-size:18px;color:#D0392B;border-left:1px solid var(--border);display:flex;align-items:center;justify-content:center;">✕</div>
+                </div>
+
+                <!-- Row C (text span) -->
+                <div style="display:grid;grid-template-columns:48px 1fr;border-bottom:1px solid var(--border);">
+                  <div style="padding:14px;font-size:var(--body);font-weight:500;display:flex;align-items:center;justify-content:center;">C</div>
+                  <div style="padding:14px;font-size:13px;font-weight:300;line-height:1.6;color:var(--muted);border-left:1px solid var(--border);">Could not even attempt to distinguish by saying "Actually cannot tell the difference at all, they all look fake"</div>
+                </div>
+
+                <!-- Row D -->
+                <div style="display:grid;grid-template-columns:48px repeat(5,1fr);border-bottom:1px solid var(--border);">
+                  <div style="padding:14px;font-size:var(--body);font-weight:500;display:flex;align-items:center;justify-content:center;">D</div>
+                  <div style="padding:14px;text-align:center;font-size:18px;color:#111110;border-left:1px solid var(--border);display:flex;align-items:center;justify-content:center;">○</div>
+                  <div style="padding:14px;text-align:center;font-size:18px;color:#D0392B;border-left:1px solid var(--border);display:flex;align-items:center;justify-content:center;">✕</div>
+                  <div style="padding:14px;text-align:center;font-size:18px;color:#111110;border-left:1px solid var(--border);display:flex;align-items:center;justify-content:center;">○</div>
+                  <div style="padding:14px;text-align:center;font-size:18px;color:#D0392B;border-left:1px solid var(--border);display:flex;align-items:center;justify-content:center;">✕</div>
+                  <div style="padding:14px;text-align:center;font-size:18px;color:#D0392B;border-left:1px solid var(--border);display:flex;align-items:center;justify-content:center;">✕</div>
+                </div>
+
+                <!-- Row E -->
+                <div style="display:grid;grid-template-columns:48px repeat(5,1fr);">
+                  <div style="padding:14px;font-size:var(--body);font-weight:500;display:flex;align-items:center;justify-content:center;">E</div>
+                  <div style="padding:14px;text-align:center;font-size:18px;color:#D0392B;border-left:1px solid var(--border);display:flex;align-items:center;justify-content:center;">✕</div>
+                  <div style="padding:14px;text-align:center;font-size:18px;color:#111110;border-left:1px solid var(--border);display:flex;align-items:center;justify-content:center;">○</div>
+                  <div style="padding:14px;text-align:center;font-size:18px;color:#D0392B;border-left:1px solid var(--border);display:flex;align-items:center;justify-content:center;">✕</div>
+                  <div style="padding:14px;text-align:center;font-size:18px;color:#D0392B;border-left:1px solid var(--border);display:flex;align-items:center;justify-content:center;">✕</div>
+                  <div style="padding:14px;text-align:center;font-size:18px;color:#D0392B;border-left:1px solid var(--border);display:flex;align-items:center;justify-content:center;">✕</div>
+                </div>
+
+              </div>
           </div>
-          <div style="border-left:1px solid var(--border);display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 10px;">
-            <div style="width:100%;aspect-ratio:9/16;background:#E8E6E2;border-radius:4px;display:flex;align-items:center;justify-content:center;"><span style="font-size:8px;letter-spacing:0.08em;text-transform:uppercase;color:rgba(17,17,16,0.28);font-weight:500;">IMG</span></div>
-            <span style="font-size:var(--cat);font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);">Real</span>
+        </div>
+        <button type="button" class="fi-arrow is-prev" aria-label="Show the affinity group" hidden><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M11 4L6 9l5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="button" class="fi-arrow is-next" aria-label="Show From Testing"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M7 4l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+
+      <!-- Third interview -->
+      <div class="cat" style="margin-top:48px;">Primary Research · Third Interview</div>
+      <div class="catchy">The scam looked like the bank, and the bank stepped in only after the money was gone</div>
+
+      <!-- Interview meta -->
+      <div style="display:grid;grid-template-columns:80px 1fr;gap:8px 24px;max-width:900px;margin-bottom:32px;">
+        <span style="font-size:var(--body);font-weight:500;color:var(--ink);padding-top:2px;">Who</span>
+        <span style="font-size:var(--body);font-weight:300;line-height:1.7;">1 HSBC UK user who had actually been scammed</span>
+        <span style="font-size:var(--body);font-weight:500;color:var(--ink);padding-top:2px;">How</span>
+        <span style="font-size:var(--body);font-weight:300;line-height:1.7;">1:1 Zoom call for 1 hour</span>
+        <span style="font-size:var(--body);font-weight:500;color:var(--ink);padding-top:2px;">Purpose</span>
+        <span style="font-size:var(--body);font-weight:300;line-height:1.7;">To hear a genuine victim’s step-by-step account of how the scam unfolded</span>
+      </div>
+
+      <div style="font-size:var(--body);font-weight:500;color:var(--ink);margin-bottom:10px;max-width:900px;">Key Affinity Group</div>
+      <div class="aff-wrap">
+      <div class="aff-head">
+        <button type="button" class="aff-summary" role="switch" aria-checked="true">
+          <span class="aff-summary-track" aria-hidden="true"><span class="aff-summary-thumb"></span></span>
+          Summary <span class="aff-summary-state">On</span>
+        </button>
+        <div class="aff-raw">
+          <button type="button" class="aff-raw-btn" aria-describedby="aff-raw-pop-3">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><rect x="1.5" y="2" width="11" height="10" rx="1.5" stroke="currentColor" stroke-width="1.3"/><path d="M1.5 9.5l3-3 2.5 2.5 2-2 3.5 3.5" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+            See raw color coding example
+          </button>
+          <div class="aff-raw-pop is-wide" id="aff-raw-pop-3" role="tooltip">
+            <img src="../images/HSBC/affinity-raw-third-interview.png" width="1604" height="792" alt="Transcript of the third interview between the interviewer (Attendees 1) and the participant (Attendees 2), with the participant’s quotes highlighted in colours that match the affinity groups, and margin notes such as hard to wait in the urgent moment, tired extra work and waiting, and want bank’s more active intervene.">
           </div>
-          <div style="border-left:1px solid var(--border);display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 10px;">
-            <div style="width:100%;aspect-ratio:9/16;background:#E8E6E2;border-radius:4px;display:flex;align-items:center;justify-content:center;"><span style="font-size:8px;letter-spacing:0.08em;text-transform:uppercase;color:rgba(17,17,16,0.28);font-weight:500;">IMG</span></div>
-            <span style="font-size:var(--cat);font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);">Real</span>
+        </div>
+      </div>
+      <div class="aff-scroll" tabindex="0" aria-label="Affinity map, drag or scroll sideways to see more">
+      <div class="aff-board cols-8 is-summary" role="group" aria-label="Affinity map of quotes from the interview with Attendee 2">
+        <div class="aff-cluster is-wide" style="--h:#F2A29E;--n:#F9CFCB;--cols:3;">
+          <div class="aff-theme">Scam starts “outside” the bank, then mimics the bank</div>
+          <div class="aff-groups">
+            <div class="aff-group">
+              <div class="aff-label">Entry point: message + link creates a “bank problem” narrative</div>
+              <p class="aff-note is-key">“I just got a notification of my message with a link… I should click on the link to reivy my bank.”<cite>Attendee 2, ~05:48–06:37</cite></p>
+              <p class="aff-note">“I just thought this was directly from my bank.”<cite>Attendee 2, ~06:37–07:41</cite></p>
+            </div>
+            <div class="aff-group">
+              <div class="aff-label">Fake site visually matches expectation</div>
+              <p class="aff-note is-key">“This website is just like exactly my bank.”<cite>Attendee 2, ~08:06–08:18</cite></p>
+              <p class="aff-note">“It just write the name of the bank at the top… input your log in… password.”<cite>Attendee 2, ~20:42–21:15</cite></p>
+            </div>
+            <div class="aff-group">
+              <div class="aff-label">Credential + OTP capture → immediate loss</div>
+              <p class="aff-note">“I need to input my details… user information… password.”<cite>Attendee 2, ~08:18–08:35</cite></p>
+              <p class="aff-note is-key">“I got… OTP… I apply the… OTP… within a minute… debited… 10,000 pounds.”<cite>Attendee 2, ~08:35–08:59</cite></p>
+              <p class="aff-note">“I didn’t withdraw… my withdraw almost 10,000 pounds.”<cite>Attendee 2, ~01:47–02:43</cite></p>
+            </div>
           </div>
-          <div style="border-left:1px solid var(--border);display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 10px;">
-            <div style="width:100%;aspect-ratio:9/16;background:#E8E6E2;border-radius:4px;display:flex;align-items:center;justify-content:center;"><span style="font-size:8px;letter-spacing:0.08em;text-transform:uppercase;color:rgba(17,17,16,0.28);font-weight:500;">IMG</span></div>
-            <span style="font-size:var(--cat);font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);">Real</span>
+        </div>
+        <div class="aff-cluster" style="--h:#F7D5A3;--n:#FBE7C9;">
+          <div class="aff-label">Busy hanging out (high cognitive load)</div>
+            <p class="aff-note is-key">“I was at home so I’m doing some, I’m communicating with my friend. So suddenly I just got a notification.”<cite>Attendee 2</cite></p>
+        </div>
+        <div class="aff-cluster" style="--h:#A9BBF6;--n:#D3DDFB;">
+          <div class="aff-label">Starts to feel anxious</div>
+            <p class="aff-note is-key">“Once I saw the message, I thought maybe that was a troubleshoot.”<cite>Attendee 2, ~10:29–10:59</cite></p>
+        </div>
+        <div class="aff-cluster" style="--h:#D9A6F0;--n:#EDD3F8;">
+          <div class="aff-label">User’s personality is a little careless</div>
+            <p class="aff-note is-key">“I don’t have a mind to check it out…”<cite>Attendee 2, ~10:29–10:59</cite></p>
+            <p class="aff-note">“I just thought this was directly from my bank.”<cite>Attendee 2, ~06:37–07:41</cite></p>
+            <p class="aff-note">“This website is just like exactly my bank.”<cite>Attendee 2, ~08:06–08:18</cite></p>
+        </div>
+        <div class="aff-cluster is-wide" style="--h:#EFA0EF;--n:#F7D0F7;--cols:2;">
+          <div class="aff-theme">Trust erosion changes banking behaviour</div>
+          <div class="aff-groups">
+            <div class="aff-group">
+              <div class="aff-label">Stopped using HSBC from shock</div>
+              <p class="aff-note is-key">“That’s the reason why I choose to get another ban… That’s why I changed my bank.”<cite>Attendee 2, ~02:43–03:28</cite></p>
+            </div>
+            <div class="aff-group">
+              <div class="aff-label">Reduced app usage due to fear</div>
+              <p class="aff-note is-key">“Yes I hardly use it because of the previous… events.”<cite>Attendee 2, ~46:16</cite></p>
+              <p class="aff-note">“I just pause not to use it…”<cite>Attendee 2, ~46:16–46:49</cite></p>
+            </div>
           </div>
         </div>
-
-        <!-- Row A -->
-        <div style="display:grid;grid-template-columns:48px repeat(5,1fr);border-bottom:1px solid var(--border);">
-          <div style="padding:14px;font-size:var(--body);font-weight:500;display:flex;align-items:center;justify-content:center;">A</div>
-          <div style="padding:14px;text-align:center;font-size:18px;color:#111110;border-left:1px solid var(--border);display:flex;align-items:center;justify-content:center;">○</div>
-          <div style="padding:14px;text-align:center;font-size:18px;color:#111110;border-left:1px solid var(--border);display:flex;align-items:center;justify-content:center;">○</div>
-          <div style="padding:14px;text-align:center;font-size:18px;color:#D0392B;border-left:1px solid var(--border);display:flex;align-items:center;justify-content:center;">✕</div>
-          <div style="padding:14px;text-align:center;font-size:18px;color:#D0392B;border-left:1px solid var(--border);display:flex;align-items:center;justify-content:center;">✕</div>
-          <div style="padding:14px;text-align:center;font-size:18px;color:#D0392B;border-left:1px solid var(--border);display:flex;align-items:center;justify-content:center;">✕</div>
+        <div class="aff-cluster" style="--h:#E9545E;--n:#F6B5B9;">
+          <div class="aff-label">Big transaction made without a security step</div>
+            <p class="aff-note">“OTP (…apply…)… within a minute… debited… 10,000 pounds.”<cite>Attendee 2</cite></p>
+            <p class="aff-note is-key">“They somehow… withdrawing money before the bank even gets in touch with you.” “Yes.”<cite>Attendee 2</cite></p>
         </div>
-
-        <!-- Row B -->
-        <div style="display:grid;grid-template-columns:48px repeat(5,1fr);border-bottom:1px solid var(--border);">
-          <div style="padding:14px;font-size:var(--body);font-weight:500;display:flex;align-items:center;justify-content:center;">B</div>
-          <div style="padding:14px;text-align:center;font-size:18px;color:#111110;border-left:1px solid var(--border);display:flex;align-items:center;justify-content:center;">○</div>
-          <div style="padding:14px;text-align:center;font-size:18px;color:#D0392B;border-left:1px solid var(--border);display:flex;align-items:center;justify-content:center;">✕</div>
-          <div style="padding:14px;text-align:center;font-size:18px;color:#D0392B;border-left:1px solid var(--border);display:flex;align-items:center;justify-content:center;">✕</div>
-          <div style="padding:14px;text-align:center;font-size:18px;color:#D0392B;border-left:1px solid var(--border);display:flex;align-items:center;justify-content:center;">✕</div>
-          <div style="padding:14px;text-align:center;font-size:18px;color:#D0392B;border-left:1px solid var(--border);display:flex;align-items:center;justify-content:center;">✕</div>
+        <div class="aff-cluster" style="--h:#A9E2F7;--n:#D4F0FB;">
+          <div class="aff-label">Help-seeking path: call → wait → branch</div>
+            <p class="aff-note">“I called their support number.”<cite>Attendee 2, ~11:10–11:21</cite></p>
+            <p class="aff-note is-key">“My waiting process was about five to 10 minutes.”<cite>Attendee 2, ~13:02–13:08</cite></p>
+            <p class="aff-note">“They told me to come over directly to the ban to check it out.”<cite>Attendee 2, ~11:34–12:06</cite></p>
         </div>
-
-        <!-- Row C (text span) -->
-        <div style="display:grid;grid-template-columns:48px 1fr;border-bottom:1px solid var(--border);">
-          <div style="padding:14px;font-size:var(--body);font-weight:500;display:flex;align-items:center;justify-content:center;">C</div>
-          <div style="padding:14px;font-size:13px;font-weight:300;line-height:1.6;color:var(--muted);border-left:1px solid var(--border);">Could not even attempt to distinguish by saying "Actually cannot tell the difference at all, they all look fake"</div>
+        <div class="aff-cluster" style="--h:#A9E2F7;--n:#D4F0FB;">
+          <div class="aff-label">Recovery actions: deactivate + reset access</div>
+            <p class="aff-note is-key">“The bank helped me de activated my bank… help me change my log in.”<cite>Attendee 2, ~15:22–15:42</cite></p>
+            <p class="aff-note">“Change my… user name and password… with my debit card.”<cite>Attendee 2, ~17:09–17:31</cite></p>
         </div>
-
-        <!-- Row D (text span) -->
-        <div style="display:grid;grid-template-columns:48px 1fr;border-bottom:1px solid var(--border);">
-          <div style="padding:14px;font-size:var(--body);font-weight:500;display:flex;align-items:center;justify-content:center;">D</div>
-          <div style="padding:14px;font-size:13px;font-weight:300;line-height:1.6;color:var(--muted);border-left:1px solid var(--border);">Could not participate due to low eye sight</div>
+        <div class="aff-cluster" style="--h:#A9E2F7;--n:#D4F0FB;">
+          <div class="aff-label">Escalation: police report burden on user</div>
+            <p class="aff-note is-key">“I have to report to the police… give them some evidence…”<cite>Attendee 2, ~14:57–15:19</cite></p>
         </div>
-
-        <!-- Row E -->
-        <div style="display:grid;grid-template-columns:48px repeat(5,1fr);border-bottom:1px solid var(--border);">
-          <div style="padding:14px;font-size:var(--body);font-weight:500;display:flex;align-items:center;justify-content:center;">E</div>
-          <div style="padding:14px;text-align:center;font-size:18px;color:#111110;border-left:1px solid var(--border);display:flex;align-items:center;justify-content:center;">○</div>
-          <div style="padding:14px;text-align:center;font-size:18px;color:#D0392B;border-left:1px solid var(--border);display:flex;align-items:center;justify-content:center;">✕</div>
-          <div style="padding:14px;text-align:center;font-size:18px;color:#111110;border-left:1px solid var(--border);display:flex;align-items:center;justify-content:center;">○</div>
-          <div style="padding:14px;text-align:center;font-size:18px;color:#D0392B;border-left:1px solid var(--border);display:flex;align-items:center;justify-content:center;">✕</div>
-          <div style="padding:14px;text-align:center;font-size:18px;color:#D0392B;border-left:1px solid var(--border);display:flex;align-items:center;justify-content:center;">✕</div>
+        <div class="aff-cluster" style="--h:#AEEDB9;--n:#D6F6DC;">
+          <div class="aff-label">User feels blamed</div>
+            <p class="aff-note is-key">“They told me it was my fault… because I was the one… to recognize that this was a link from Scamp.”<cite>Attendee 2, ~19:48–20:16</cite></p>
         </div>
-
-        <!-- Row F -->
-        <div style="display:grid;grid-template-columns:48px repeat(5,1fr);">
-          <div style="padding:14px;font-size:var(--body);font-weight:500;display:flex;align-items:center;justify-content:center;">F</div>
-          <div style="padding:14px;text-align:center;font-size:18px;color:#D0392B;border-left:1px solid var(--border);display:flex;align-items:center;justify-content:center;">✕</div>
-          <div style="padding:14px;text-align:center;font-size:18px;color:#111110;border-left:1px solid var(--border);display:flex;align-items:center;justify-content:center;">○</div>
-          <div style="padding:14px;text-align:center;font-size:18px;color:#D0392B;border-left:1px solid var(--border);display:flex;align-items:center;justify-content:center;">✕</div>
-          <div style="padding:14px;text-align:center;font-size:18px;color:#D0392B;border-left:1px solid var(--border);display:flex;align-items:center;justify-content:center;">✕</div>
-          <div style="padding:14px;text-align:center;font-size:18px;color:#D0392B;border-left:1px solid var(--border);display:flex;align-items:center;justify-content:center;">✕</div>
+        <div class="aff-cluster" style="--h:#F3CFF3;--n:#F9E6F9;">
+          <div class="aff-label">User wants the bank as an active gatekeeper, instead of having to be careful themselves</div>
+            <p class="aff-note is-key">“I will have to give a bank a call that I’m the one requesting to withdraw a light form so they would know if it was from me.”<cite>Attendee 2</cite></p>
+            <p class="aff-note">“Then getting a message like click on this to report here, click on that. So this will help.”<cite>Attendee 2</cite></p>
         </div>
-
+      </div>
+      </div>
+      </div>
+      <div class="block-arrow" style="max-width:900px;">
+        <svg width="24" height="16" viewBox="0 0 24 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><polygon points="0,0 24,0 12,16" fill="#888884"/></svg>
+      </div>
+      <div class="aff-conclusions">
+        <div class="aff-conclusion"><span>01</span>Vulnerable when the user is under high cognitive load</div>
+        <div class="aff-conclusion"><span>02</span>Relies on the user’s vigilance to detect a scam in the first place</div>
+        <div class="aff-conclusion"><span>03</span>Currently, HSBC focuses on procedures, not protection</div>
       </div>
     </section>
 
@@ -381,7 +850,41 @@ img.hero-img { display:block; height:auto; object-fit:cover; }
       <div class="cat">User Journey 1</div>
       <div class="catchy">Verifying suspicion came with too much friction</div>
       <p>Scenario : User receives an SMS claiming suspicious activity or policy-related action try to check if this it is scam or not</p>
-      <div class="img-ph" style="aspect-ratio:16/9;background:#D9D6D0;"><div class="ph-box"></div><span class="ph-label">User Journey Map</span></div>
+      <!-- User journey 1: five stages, with "Verification Attempt" opened up into the four ways the user tried to verify -->
+      <figure class="uj" aria-label="User journey 1: from receiving a suspicious SMS to giving up on verifying it">
+        <ol class="uj-stages">
+          <li class="uj-stage"><img src="../images/HSBC/uj1-sms.png" width="100" height="156" alt="Phone showing a text message with a verification code"><span>Receive SMS</span></li>
+          <li class="uj-stage"><span>Thinking</span></li>
+          <li class="uj-stage"><span>Immediate Suspicion</span></li>
+          <li class="uj-stage is-open"><span>Verification Attempt</span></li>
+          <li class="uj-stage"><span>Outcome</span></li>
+        </ol>
+        <svg class="uj-zoom" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true">
+          <polyline points="0,9.5 64,9.5 66.5,0" /><polyline points="73.5,0 76,9.5 100,9.5" />
+        </svg>
+        <ol class="uj-steps">
+          <li class="uj-step">
+            <div class="uj-step-title">1. Ask via chatbot</div>
+            <div class="uj-shot"><img src="../images/HSBC/uj1-chatbot.png" width="161" height="342" alt="HSBC app chat: the user asks whether a number is HSBC’s, and the chatbot replies that it didn’t understand and offers common queries"></div>
+            <p class="uj-pain">Default AI cannot serve users instantly / Delayed human responses</p>
+          </li>
+          <li class="uj-step">
+            <div class="uj-step-title">2. Search in app</div>
+            <div class="uj-shot"><img src="../images/HSBC/uj1-app.png" width="535" height="350" alt="Three HSBC app screens: Library, then Fraud and security tips, then a long text page on latest scams, with arrows tracing the path between them"></div>
+            <p class="uj-pain">Hard-to-find UI paths and <span class="uj-red">text-heavy scam guidance</span> in the HSBC app</p>
+          </li>
+          <li class="uj-step">
+            <div class="uj-step-title">3. Search on Google</div>
+            <div class="uj-shot"><img src="../images/HSBC/uj1-google.png" width="472" height="340" alt="Google results for “hsbc official number in uk”: Companies House, the FCA register and Wikipedia appear before any official HSBC page"></div>
+            <p class="uj-pain">Need to scroll down to find the official HSBC site because <span class="uj-red">the top links are often irrelevant</span></p>
+          </li>
+          <li class="uj-step">
+            <div class="uj-step-title">4. Tired from the journey</div>
+            <div class="uj-shot"><img src="../images/HSBC/uj1-tired.jpg" width="483" height="600" alt="Illustration: a young person stopped on a busy London pavement with a tote bag and takeaway coffee, pressing a hand to their forehead while checking their phone as commuters rush past"></div>
+            <p class="uj-pain">User faces a <span class="uj-red">high cost of verifying</span> a suspicious number properly</p>
+          </li>
+        </ol>
+      </figure>
       <div class="block-arrow" style="max-width:900px;">
         <svg width="24" height="16" viewBox="0 0 24 16" xmlns="http://www.w3.org/2000/svg"><polygon points="0,0 24,0 12,16" fill="#888884"/></svg>
       </div>
@@ -394,7 +897,72 @@ img.hero-img { display:block; height:auto; object-fit:cover; }
       <div class="cat" style="max-width:900px;">User Journey 2</div>
       <div class="catchy" style="max-width:900px;">When users are busy or distracted, the current system intervenes too late.</div>
       <p style="max-width:900px;">Scenario : User receives an SMS claiming to be from HSBC and lost money from putting personal info to scammer while User was busy to hang out with his friend</p>
-      <div class="img-ph" style="aspect-ratio:16/9;background:#D4D2CE;max-width:900px;"><div class="ph-box"></div><span class="ph-label">User Journey Map 2</span></div>
+      <!-- User journey 2: a journey map table, stages across, thoughts / needs / pain points / opportunities down -->
+      <div class="uj2-box">
+      <div class="uj2-head">
+        <button type="button" class="aff-summary" role="switch" aria-checked="true">
+          <span class="aff-summary-track" aria-hidden="true"><span class="aff-summary-thumb"></span></span>
+          Summary <span class="aff-summary-state">On</span>
+        </button>
+      </div>
+      <div class="uj2-wrap" role="region" aria-label="User journey 2 map" tabindex="0">
+        <table class="uj2 is-summary">
+          <thead>
+            <tr>
+              <th scope="row">Stage</th>
+              <th scope="col"><img src="../images/HSBC/uj2-stage-1.jpg" width="480" height="480" alt="Illustration: the man in a plaid shirt alone on his sofa at home, on a phone call with a friend through earbuds, as a new text message notification appears on his phone"><span class="uj2-stage">Receives an SMS with a link while talking to a friend</span></th>
+              <th scope="col"><img src="../images/HSBC/uj2-stage-2.jpg" width="150" height="159" alt="Illustration: a hand holding a phone showing a fake HSBC log-in page asking for a one-time passcode"><span class="uj2-stage">Clicks the smishing link and enters personal info</span></th>
+              <th scope="col"><img src="../images/HSBC/uj2-stage-3.jpg" width="166" height="166" alt="Illustration: a man in a bar on the phone, looking alarmed, while a friend sits beside him"><span class="uj2-stage">The HSBC app flags a £10,000 transaction, so he calls HSBC</span></th>
+              <th scope="col"><img src="../images/HSBC/uj2-stage-4.jpg" width="161" height="160" alt="Illustration: the man and his friend at a bank branch counter talking to a staff member"><span class="uj2-stage">Rushes to the bank</span></th>
+              <th scope="col"><img src="../images/HSBC/uj2-stage-5.jpg" width="159" height="159" alt="Illustration: the man on a city street on the phone, gesturing in frustration, with his friend"><span class="uj2-stage">Reports the case to the police</span></th>
+              <th scope="col"><img src="../images/HSBC/uj2-stage-6.jpg" width="159" height="159" alt="Illustration: the man walking home along a city street, hand on his head, with his friend"><span class="uj2-stage">Goes home without a solid resolution or reimbursement</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="uj2-detail">
+              <th scope="row">Thought</th>
+              <td>This feels urgent, and it looks legitimate — I shouldn’t ignore it.</td>
+              <td>Well, the website looks real, like the logo.</td>
+              <td>There was about a five-minute wait before I could speak to the bank.</td>
+              <td>Waiting feels dangerous — I might lose more money.</td>
+              <td>I feel responsible, but I wish the system had protected me sooner.</td>
+              <td>I want the bank to step in before it’s too late.</td>
+            </tr>
+            <tr>
+              <th scope="row">Needs</th>
+              <td>I need to quickly know whether this message is real or a scam, even when I’m distracted.</td>
+              <td class="uj2-red">I need the system to stop me before I enter sensitive information.</td>
+              <td class="uj2-red">I need protection. There should be a way for banks to step in and protect users even after a transfer has gone through.</td>
+              <td>I need to feel that the bank is actively protecting me, not just making me wait.</td>
+              <td>I need a guided process, not multiple disconnected reports.</td>
+              <td>I need protection before it’s too late — not blame after the fact.</td>
+            </tr>
+            <tr class="uj2-detail">
+              <th scope="row">Pain point</th>
+              <td>Real vs fake signals look identical in everyday contexts.</td>
+              <td>Familiar security cues (logo, OTP) falsely signal safety.</td>
+              <td>High urgency, but no clear in-app guidance.</td>
+              <td>Waiting feels anxious when money is at risk.</td>
+              <td>Reporting feels fragmented and exhausting.</td>
+              <td>Lack of closure and lingering distrust toward the system.</td>
+            </tr>
+            <tr class="uj2-detail">
+              <th scope="row">Opportunity</th>
+              <td>Enable instant, in-app verification of suspicious messages before users feel the need to click anything.</td>
+              <td>Intervene before irreversible actions by introducing system-level stop signals, not optional warnings.</td>
+              <td>Transform transaction alerts into decisive action moments with clear, guided next steps.</td>
+              <td>Reduce panic by making bank intervention visible and directing users to the safest response path.</td>
+              <td>Streamline post-incident reporting through a unified, guided process across institutions.</td>
+              <td>Shift the experience from blame and uncertainty to prevention and long-term protection.</td>
+            </tr>
+            <tr class="uj2-conclusion">
+              <th scope="row">Conclusion</th>
+              <td colspan="6">Scams are more likely to succeed when users are distracted on an external channel, and the bank’s current system depends too much on user vigilance. HSBC needs just-in-time, risk-based, proactive intervention.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      </div>
       <div class="block-arrow" style="max-width:900px;">
         <svg width="24" height="16" viewBox="0 0 24 16" xmlns="http://www.w3.org/2000/svg"><polygon points="0,0 24,0 12,16" fill="#888884"/></svg>
       </div>
@@ -522,7 +1090,7 @@ img.hero-img { display:block; height:auto; object-fit:cover; }
 
       <!-- UT REFLECTION -->
       <div class="cat" style="margin-top:48px;">UT Reflection</div>
-      <p>Usability testing showed that the main issue was not simply the fragmented journey of verifying suspicious messages across multiple channels. More importantly, users were often unwilling to take extra steps to verify scams at all, even when urgency was increased. This revealed that the experience relied too heavily on users recognizing risk and acting on their own in moments of pressure.</p>
+      <p>Usability testing showed that the main issue was not simply the fragmented journey of verifying suspicious messages across multiple channels. More importantly, <mark class="hl-red">users were often unwilling to take extra steps to verify scams at all, even when urgency was increased.</mark> This revealed that the experience relied too heavily on users recognizing risk and acting on their own in moments of pressure.</p>
 
       <div style="display:grid;grid-template-columns:1fr 40px 1fr;gap:16px;align-items:center;margin-top:24px;">
 
@@ -584,7 +1152,29 @@ img.hero-img { display:block; height:auto; object-fit:cover; }
       <div class="cat">Business Objective</div>
       <div class="catchy">Reduce reimbursement and potential customer loss</div>
       <p>Bridging the gap between a user's perceived knowledge and their actual ability to detect a scam. The users experienced fraud decides to stop using HSBC, which means that in order to keep the user, fraud needs to be prevented in advance.</p>
-      <div class="img-ph" style="aspect-ratio:16/9;background:#D9D6D0;"><div class="ph-box"></div><span class="ph-label">Business Objective Image</span></div>
+      <figure class="bo" aria-label="Today, HSBC steps in after the money is gone, which leads to reimbursement cost and customer loss. With the redesign, HSBC steps in at the moment of risk, so no money is lost and the customer stays.">
+        <div class="bo-grid">
+          <div class="bo-impact">Business impact</div>
+
+          <div class="bo-lane is-now"><span class="bo-pill">Today</span>HSBC steps in only after the money is gone</div>
+          <ol class="bo-steps is-now">
+            <li class="bo-step">A scam text arrives while the user is busy</li>
+            <li class="bo-step">Under pressure, they follow the scammer and send the money</li>
+            <li class="bo-step is-late">HSBC flags the transfer once the money has already gone</li>
+            <li class="bo-step is-cost">HSBC reimburses the loss<span class="bo-tag">Reimbursement cost</span></li>
+            <li class="bo-step is-cost">The customer loses trust and leaves HSBC<span class="bo-tag">Customer loss</span></li>
+          </ol>
+
+          <div class="bo-lane is-new"><span class="bo-pill">Redesign</span>HSBC steps in at the moment of risk</div>
+          <ol class="bo-steps is-new">
+            <li class="bo-step">A scam text arrives while the user is busy</li>
+            <li class="bo-step is-fix">Smart Intervention and Micro-tips flag the risk before the transfer is final</li>
+            <li class="bo-step is-fix">Quick Cancel lets them stop the transfer straight from the notification</li>
+            <li class="bo-step is-saved">No money is lost, so there is nothing to reimburse<span class="bo-tag">Reimbursement avoided</span></li>
+            <li class="bo-step is-saved">The customer feels protected and stays with HSBC<span class="bo-tag">Customer retained</span></li>
+          </ol>
+        </div>
+      </figure>
     </section>
 
     <!-- CONCLUSION -->
@@ -593,7 +1183,7 @@ img.hero-img { display:block; height:auto; object-fit:cover; }
       <div class="cat">Take away</div>
       <p>This process showed that test delivery matters: tone, urgency, gesture, and pacing should all be considered as part of the protocol. However, it also revealed that changing the delivery of a task does not necessarily change user behavior. Even interview-based hypotheses can be clearly rejected in usability testing, reinforcing the need for behavioral validation.</p>
       <div class="cat">Limitation</div>
-      <p>While 30+ participants joined the survey, the study lacks diverse perspectives from multiple scam victims (only 1 interviewed). Users who experienced scams showed higher skepticism towards the researcher's approach. With more time and outreach, having 4 more scam victims' voices would make this study more mature.</p>
+      <p>While 30+ participants joined the survey, the study lacks diverse perspectives from multiple scam victims (only 1 interviewed). Users who experienced scams showed higher skepticism towards the researcher's approach. With more time and outreach, <mark class="hl-red">having 4 more scam victims' voices would make this study more mature.</mark></p>
     </section>
 
   </main>
@@ -613,6 +1203,147 @@ img.hero-img { display:block; height:auto; object-fit:cover; }
     });
   }, { rootMargin: '-20% 0px -60% 0px' });
   sections.forEach(s => observer.observe(s));
+</script>
+<script>
+// SURVEY DONUTS — each figure lists its slices as <li data-n data-c>; rows marked .hi make up the headline share.
+// This draws the donut from that list (clockwise from 12 o'clock, a thin gap of the card colour between slices), adds each
+// row's swatch, share and count, and puts the headline share (data-center) in the middle. Pointing at a slice or its row,
+// focusing a row with the keyboard or tapping a slice shows that slice's share in the middle; pointing at (or tapping) the
+// middle lifts the whole highlighted group and grows the headline. The list stays the readable version for screen
+// readers; the drawing itself is hidden from them.
+document.querySelectorAll('.donut-card').forEach(card => {
+  const svg = card.querySelector('.donut-svg');
+  const NS = 'http://www.w3.org/2000/svg', R = 104, r = 66;
+  const make = (tag, attrs, parent = svg) => { const el = document.createElementNS(NS, tag); for (const k in attrs) el.setAttribute(k, attrs[k]); parent.appendChild(el); return el; };
+  const data = [...card.querySelectorAll('.donut-rows li')].map(li => ({ li, n: +li.dataset.n, c: li.dataset.c, hi: li.classList.contains('hi') }));
+  const total = data.reduce((s, d) => s + d.n, 0);
+  const pt = (rad, a) => `${(rad * Math.cos(a)).toFixed(2)} ${(rad * Math.sin(a)).toFixed(2)}`;
+  let a0 = -Math.PI / 2;
+  data.forEach(d => {
+    const a1 = a0 + d.n / total * Math.PI * 2, big = a1 - a0 > Math.PI ? 1 : 0;
+    d.pct = (d.n / total * 100).toFixed(1) + '%';
+    if (d.n) d.path = make('path', { d: `M${pt(R, a0)} A${R} ${R} 0 ${big} 1 ${pt(R, a1)} L${pt(r, a1)} A${r} ${r} 0 ${big} 0 ${pt(r, a0)} Z`,
+      fill: d.c });
+    d.li.insertAdjacentHTML('afterbegin', `<i style="background:${d.c}"></i>`);
+    d.li.insertAdjacentHTML('beforeend', `<span class="pct">${d.pct}</span><span class="n">(${d.n})</span>`);
+    d.li.tabIndex = 0;
+    a0 = a1;
+  });
+  const hit = make('circle', { r: r - 2, class: 'donut-hit' });              // the middle, for pointing at the headline
+  const center = make('g', { class: 'donut-center' });
+  const num = make('text', { class: 'donut-num', 'text-anchor': 'middle' }, center);
+  const sub = make('text', { class: 'donut-sub', 'text-anchor': 'middle', y: 29 }, center);
+
+  // (the slices are never moved in the DOM to bring one forward: moving the hovered element loses its pointerleave)
+  const mark = list => data.forEach(x => { const on = list.includes(x); if (x.path) x.path.classList.toggle('on', on); x.li.classList.toggle('on', on); });
+  const middle = (big, small) => { num.textContent = big; sub.textContent = small; num.setAttribute('y', small ? 7 : 13); };
+  const reset = () => { card.classList.remove('is-focus', 'is-group'); mark([]); middle(card.dataset.center, card.dataset.centerLabel); };
+  const show = d => { card.classList.add('is-focus'); card.classList.remove('is-group'); mark([d]); middle(d.pct, `${d.n} out of ${total}`); };
+  const group = () => { card.classList.add('is-focus', 'is-group'); mark(data.filter(x => x.hi)); middle(card.dataset.center, card.dataset.centerLabel); };
+  const leave = e => { if (e.pointerType === 'mouse') reset(); };           // a tap stays until the next tap
+
+  data.forEach(d => {                                                         // a slice of 0 has no path, only its row
+    [d.path, d.li].filter(Boolean).forEach(el => { el.addEventListener('pointerenter', () => show(d)); el.addEventListener('pointerleave', leave); });
+    d.li.addEventListener('focus', () => show(d));
+    d.li.addEventListener('blur', reset);
+  });
+  hit.addEventListener('pointerenter', group);
+  hit.addEventListener('pointerleave', leave);
+  card.addEventListener('pointerleave', leave);
+  document.addEventListener('pointerdown', e => { if (!card.contains(e.target)) reset(); });
+  reset();
+});
+</script>
+<script>
+// FIRST INTERVIEW CAROUSEL — scroll-snap does the moving (arrows, swipe, or a click on the peeking slide); this keeps track of
+// the slide in view, shows only the arrow that leads somewhere, fits the track to that slide's height (also when the
+// summary switch changes it), and swaps the interview's Purpose line to the one for that slide (data-purpose)
+document.querySelectorAll('.fi-carousel').forEach(car => {
+  const track = car.querySelector('.fi-track'), slides = [...track.children];
+  const prev = car.querySelector('.fi-arrow.is-prev'), next = car.querySelector('.fi-arrow.is-next');
+  const purpose = document.getElementById('fi-purpose');
+  let cur = 0, queued = false;
+  const go = i => {
+    const s = slides[Math.max(0, Math.min(slides.length - 1, i))];
+    track.scrollTo({ left: s.offsetLeft - parseFloat(getComputedStyle(track).paddingLeft) });
+  };
+  const sync = () => {
+    queued = false;
+    const step = slides[1].offsetLeft - slides[0].offsetLeft;
+    const was = cur;
+    cur = Math.max(0, Math.min(slides.length - 1, Math.round(track.scrollLeft / step)));
+    slides.forEach((s, k) => s.classList.toggle('is-current', k === cur));
+    if (purpose && cur !== was && slides[cur].dataset.purpose) {   // the interview's Purpose line describes the slide in view
+      const text = slides[cur].dataset.purpose;
+      purpose.classList.add('is-swapping');
+      setTimeout(() => { purpose.textContent = text; purpose.classList.remove('is-swapping'); }, 180);
+    }
+    prev.hidden = cur === 0;
+    next.hidden = cur === slides.length - 1;
+    track.style.height = slides[cur].offsetHeight + 'px';
+  };
+  track.addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(sync); } }, { passive: true });
+  prev.addEventListener('click', () => go(cur - 1));
+  next.addEventListener('click', () => go(cur + 1));
+  slides.forEach((s, k) => s.addEventListener('click', () => { if (k !== cur) go(k); }));
+  const ro = new ResizeObserver(sync);
+  slides.forEach(s => ro.observe(s));
+  sync();
+});
+// AFFINITY SCROLL — the third-interview board is wider than the column: drag it sideways with the mouse (scrolling and
+// swiping work as usual). A drag never counts as a click on what is under the pointer
+document.querySelectorAll('.aff-scroll').forEach(el => {
+  let drag = false, moved = false, x0 = 0, s0 = 0;
+  el.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    drag = true; moved = false; x0 = e.clientX; s0 = el.scrollLeft;
+  });
+  addEventListener('pointermove', e => {
+    if (!drag) return;
+    const dx = e.clientX - x0;
+    if (!moved && Math.abs(dx) > 4) { moved = true; el.classList.add('is-dragging'); }
+    if (moved) el.scrollLeft = s0 - dx;
+  });
+  addEventListener('pointerup', () => { drag = false; el.classList.remove('is-dragging'); });
+  el.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+});
+// SUMMARY SWITCHES — flip between the summary (the default) and the full version: on an affinity map, the key notes or every
+// note; on user journey 2, the needs alone or every row
+document.querySelectorAll('.aff-summary').forEach(sw => {
+  const board = sw.closest('.aff-wrap, .uj2-box').querySelector('.aff-board, .uj2');
+  const state = sw.querySelector('.aff-summary-state');
+  sw.addEventListener('click', () => {
+    const on = board.classList.toggle('is-summary');
+    sw.setAttribute('aria-checked', on);
+    state.textContent = on ? 'On' : 'Off';
+  });
+});
+// RAW COLOR CODING PREVIEW — opens while the mouse is on the link (or while it has keyboard focus), toggles on a tap on touch
+// screens (Safari does not focus a button on tap), and closes on a tap anywhere else. A preview inside the first-interview
+// carousel would be cut off by the carousel's scrolling track, so that one lives on the page itself (.is-floating) and is
+// placed under its link each time it opens
+document.querySelectorAll('.aff-raw').forEach(raw => {
+  const btn = raw.querySelector('.aff-raw-btn'), pop = raw.querySelector('.aff-raw-pop');
+  const floating = !!raw.closest('.fi-track');
+  if (floating) { pop.classList.add('is-floating'); document.body.appendChild(pop); }
+  const open = () => {
+    raw.classList.add('is-open');
+    if (!floating) return;
+    const r = btn.getBoundingClientRect();
+    pop.style.top = (r.bottom + scrollY + 8) + 'px';
+    pop.style.left = Math.max(8, r.right + scrollX - pop.offsetWidth) + 'px';
+    pop.classList.add('is-shown');
+  };
+  const close = () => { raw.classList.remove('is-open'); pop.classList.remove('is-shown'); };
+  btn.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') open(); });
+  btn.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') close(); });
+  btn.addEventListener('focus', open);
+  btn.addEventListener('blur', close);
+  let input = 'mouse';                                     // what pressed the link last (Safari's click has no pointerType)
+  btn.addEventListener('pointerdown', e => { input = e.pointerType; });
+  btn.addEventListener('click', () => { if (input !== 'mouse') (raw.classList.contains('is-open') ? close : open)(); });
+  document.addEventListener('pointerdown', e => { if (!raw.contains(e.target)) close(); });
+});
 </script>
 </body>
 </html>

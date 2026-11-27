@@ -141,10 +141,10 @@
   .about-section { background: var(--ink); color: var(--white); margin-top: 60px; }
   /* About is one centred column (after creativex.com): eyebrow, title, a short intro and the links, with the orbit below */
   .about-layout { max-width: 960px; width: 75vw; margin: 0 auto; padding: 96px 0 72px; display: flex; flex-direction: column; align-items: center; text-align: center; }
-  .about-text { max-width: 600px; display: flex; flex-direction: column; align-items: center; }
+  .about-text { max-width: 660px; display: flex; flex-direction: column; align-items: center; }
   .about-eyebrow { font-size: 11px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-bottom: 22px; display: flex; align-items: center; justify-content: center; gap: 10px; }
   .about-eyebrow::before, .about-eyebrow::after { content: ''; display: block; width: 20px; height: 1px; background: rgba(255,255,255,0.25); }
-  .about-text p { font-size: 15px; font-weight: 300; color: rgba(255,255,255,0.55); line-height: 1.85; margin-bottom: 28px; }
+  .about-text p { font-size: clamp(17px, 1.4vw, 20px); font-weight: 300; color: rgba(255,255,255,0.55); line-height: 1.75; margin-bottom: 32px; text-wrap: pretty; }
   .about-links { display: flex; gap: 18px; flex-wrap: wrap; justify-content: center; }
   .about-link { font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.5); text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.15); padding-bottom: 2px; transition: color 0.2s, border-color 0.2s; }
   .about-link:hover { color: var(--white); border-color: rgba(255,255,255,0.5); }
@@ -393,7 +393,7 @@
   <div class="about-layout">
     <div class="about-text">
       <div class="about-eyebrow">About</div>
-      <p>Hi, my name is Jay. I'm a product designer with a graphic design background, combining thoughtful problem-solving with an eye for visual detail. I grew up in Korea, spent most of my school years in the US, and am now based in the UK. Outside of work, I run typography workshops, organise design talks with PD Ladies, sharpen my JavaScript skills, and play Pokémon.</p>
+      <p>Hi, my name is Jay. I'm a product designer with a graphic design background, combining thoughtful problem-solving with an eye for visual detail. I spent most of my school years in the US and am now based in the UK. Outside of work, I run typography workshops, organise design talks with PD Ladies, sharpen my JavaScript skills, and play Pokémon.</p>
       <div class="about-links">
         <a href="mailto:studiokiiowork@gmail.com" class="about-link">Email</a>
         <a href="https://www.linkedin.com/in/jihae-choe-09240a339/" class="about-link" target="_blank" rel="noopener noreferrer">LinkedIn</a>
