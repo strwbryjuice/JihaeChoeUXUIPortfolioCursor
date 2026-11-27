@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <title>HSBC Scam Prevention Prototype</title>
+  <link rel="stylesheet" href="css/styles.css?v=11">
+</head>
+<body>
+<main class="stage">
+  <div class="device-wrap" id="deviceWrap">
+    <div class="device" id="device" data-screen="logon">
+
+      <!-- Shared status bar (StatusBar component) -->
+      <div class="status-bar" aria-hidden="true">
+        <div class="sb-left"><span class="sb-time">9:41</span></div>
+        <div class="sb-island"></div>
+        <div class="sb-right"><img src="assets/img/status-icons.svg" alt=""></div>
+      </div>
+
+      <!-- 1 · Log on — Figma 81:8962 -->
+      <section class="screen" data-screen="logon" aria-label="Log on">
+        <img class="abs logon-hero" src="assets/img/logon-hero.jpg" alt="">
+        <img class="abs more" src="assets/img/icon-more-sm.svg" alt="" style="left:326px;top:232px">
+        <p class="abs logon-hello">Good morning<br>chlwlgo****</p>
+        <button class="abs logon-btn" type="button" data-go="pin">Log on with Mobile Banking PIN</button>
+        <div class="abs logon-fscs"><img src="assets/img/logon-fscs.png" alt="FSCS protected"></div>
+        <div class="abs seccode">
+          <div class="seccode-icon" aria-hidden="true">
+            <span class="s1"><img src="assets/img/seccode-shield.svg" alt=""></span>
+            <span class="s2"></span>
+            <span class="s3"><img src="assets/img/seccode-dots.svg" alt=""><img src="assets/img/seccode-dots.svg" alt=""><img src="assets/img/seccode-dots.svg" alt=""></span>
+          </div>
+          <p>Generate security code</p>
+        </div>
+      </section>
+
+      <!-- 2 · Enter PIN — Figma 81:9017 (empty) / 81:8994 (filled) -->
+      <section class="screen" data-screen="pin" aria-label="Enter your Mobile Banking PIN">
+        <div class="abs pin-wrap">
+          <div class="pin-top">
+            <div class="pin-head">
+              <p class="pin-title">Log on</p>
+              <div class="pin-sub"><p>Enter your Mobile Banking PIN</p><span class="help" aria-hidden="true"><img src="assets/img/icon-help.svg" alt=""><span>?</span></span></div>
+            </div>
+            <div class="pin-dots" id="pinDots">
+              <img src="assets/img/pin-dot.svg" alt=""><img src="assets/img/pin-dot.svg" alt=""><img src="assets/img/pin-dot.svg" alt="">
+              <img src="assets/img/pin-dot.svg" alt=""><img src="assets/img/pin-dot.svg" alt=""><img src="assets/img/pin-dot.svg" alt="">
+            </div>
+          </div>
+          <p class="pin-forgot">Forgotten your Banking PIN?</p>
+        </div>
+        <button class="abs pin-hit" type="button" id="pinHit" aria-label="Enter the next PIN digit"></button>
+        <!-- iPhone number pad (the default keyboard for a PIN); slides up once the screen is in -->
+        <div class="numpad" id="pinPad" role="group" aria-label="Number pad">
+          <div class="numpad-keys">
+            <button class="np-key" type="button" data-d="1"><b>1</b><i>&nbsp;</i></button>
+            <button class="np-key" type="button" data-d="2"><b>2</b><i>ABC</i></button>
+            <button class="np-key" type="button" data-d="3"><b>3</b><i>DEF</i></button>
+            <button class="np-key" type="button" data-d="4"><b>4</b><i>GHI</i></button>
+            <button class="np-key" type="button" data-d="5"><b>5</b><i>JKL</i></button>
+            <button class="np-key" type="button" data-d="6"><b>6</b><i>MNO</i></button>
+            <button class="np-key" type="button" data-d="7"><b>7</b><i>PQRS</i></button>
+            <button class="np-key" type="button" data-d="8"><b>8</b><i>TUV</i></button>
+            <button class="np-key" type="button" data-d="9"><b>9</b><i>WXYZ</i></button>
+            <span aria-hidden="true"></span>
+            <button class="np-key" type="button" data-d="0"><b>0</b><i>&nbsp;</i></button>
+            <button class="np-key np-del" type="button" data-del aria-label="Delete"><img src="assets/img/kb-delete.svg" alt=""></button>
+          </div>
+          <div class="numpad-foot"></div>
+        </div>
+      </section>
+
+      <!-- 3 · Micro-tip while logging in (N) — Figma 81:9160 -->
+      <section class="screen" data-screen="tip" aria-label="Logging you in, with a scam tip">
+        <div class="abs tip-card">
+          <img class="logo" src="assets/img/hsbc-logo.svg" alt="HSBC">
+          <div class="tip-body">
+            <p class="tip-text">Bank never asks you OTP outside of mobile app</p>
+            <p class="tip-more">Learn more tips <img src="assets/img/icon-arrow-red.svg" alt=""></p>
+          </div>
+        </div>
+        <p class="abs tip-loading">Logging you in ...</p>
+        <div class="abs tip-bar"><i id="tipFill"></i></div>
+        <p class="abs tip-pct" id="tipPct">3 %</p>
+      </section>
+
+      <!-- 4 · Home — Figma 81:9184 (375 x 817) -->
+      <section class="screen screen--home" data-screen="home" aria-label="Home">
+        <div class="scroll home-scroll">
+          <div class="home-page">
+            <div class="abs home-hero"><img src="assets/img/home-hero.png" alt=""></div>
+            <div class="abs home-fade"></div>
+            <img class="abs home-menu" src="assets/img/home-menu-a.svg" alt="">
+            <div class="abs home-chips"><span class="chip chip--on">Favourites</span><span class="chip chip--off">All</span></div>
+            <div class="abs home-card home-card--acc">
+              <div class="abs acc-left">
+                <div class="acc-mark"><img src="assets/img/home-hsbc-hex.svg" alt=""></div>
+                <div><p class="acc-name">Bank A/C</p><p class="acc-no">40-05-09-71753584</p></div>
+              </div>
+              <p class="abs acc-bal">£****</p>
+              <div class="abs acc-icons"><span class="star"><img src="assets/img/icon-star.svg" alt=""></span><span class="kebab"><img src="assets/img/icon-kebab.svg" alt=""></span></div>
+            </div>
+            <div class="abs home-nav">
+              <img class="house" src="assets/img/home-house.svg" alt="">
+              <div class="tabs"><span class="divider"></span><p><span>Pay</span><span>Cards</span><span>Invest</span></p></div>
+            </div>
+            <img class="abs home-menu" src="assets/img/home-menu.svg" alt="">
+            <div class="abs home-products"><p>Your products</p><img src="assets/img/home-eye.svg" alt=""></div>
+            <div class="abs home-actions">
+              <button class="qa qa--pay" type="button" data-go="from"><img class="qa-icon" src="assets/img/home-pay-uk.svg" alt=""><span class="qa-label">Pay<br>someone in<br>the UK</span></button>
+              <div class="qa"><div class="qa-col"><img src="assets/img/home-transfer-circle.svg" alt=""><span class="qa-label">Transfer<br>between<br>your<br>accounts</span><img class="qa-transfer-icon" src="assets/img/home-transfer-icon.svg" alt=""></div></div>
+              <div class="qa qa--bill"><span class="qa-billicon"><img src="assets/img/home-paybill.svg" alt=""><img class="msg" src="assets/img/home-paybill-msg.svg" alt=""></span><span class="qa-label">Pay a bill<br>or company</span></div>
+              <div class="qa qa--edit"><div class="qa-col"><span class="qa-edit"><img src="assets/img/home-edit-plus.svg" alt=""></span><span class="qa-label">Edit</span></div></div>
+            </div>
+            <div class="abs home-discover">
+              <p>Discover more</p>
+              <div class="discover-img"><img src="assets/img/home-discover.png" alt=""><img src="assets/img/home-discover-more.svg" alt=""></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5 · From — Figma 81:8922 (81:7829 = account picked) -->
+      <section class="screen" data-screen="from" aria-label="Pay from">
+        <button class="icon-btn btn-close" type="button" data-back aria-label="Close"><img src="assets/img/icon-close-x.svg" alt=""></button>
+        <p class="hdr-title" style="top:63.79px">From</p>
+        <img class="more" src="assets/img/icon-more-sm.svg" alt="" style="left:339.55px;top:73.04px">
+        <img class="hdr-line" src="assets/img/line-header.svg" alt="">
+        <div class="abs acct-list">
+          <button class="acct" type="button" data-pick-from>
+            <span class="acct-row">
+              <span><span class="acct-name">Bank A/C</span><span class="acct-no">00-11-22-3333333</span></span>
+              <span class="acct-right"><span class="acct-bal">£ 999.99</span><span class="radio"><img src="assets/img/radio-off-19.svg" alt=""><img class="dot" src="assets/img/radio-on-dot.svg" alt=""></span></span>
+            </span>
+            <img class="acct-line" src="assets/img/line-row.svg" alt="">
+          </button>
+          <button class="acct" type="button" data-pick-from>
+            <span class="acct-row">
+              <span><span class="acct-name">Online Bonus Saver</span><span class="acct-no">00-11-22-3333333</span></span>
+              <span class="acct-right"><span class="acct-bal">£ 1999.99</span><span class="radio"><img src="assets/img/radio-off-19.svg" alt=""><img class="dot" src="assets/img/radio-on-dot.svg" alt=""></span></span>
+            </span>
+            <img class="acct-line" src="assets/img/line-row.svg" alt="">
+          </button>
+        </div>
+      </section>
+
+      <!-- 6 · To — Figma 81:7784 -->
+      <section class="screen" data-screen="to" aria-label="Pay to">
+        <button class="icon-btn btn-back" type="button" data-back aria-label="Back" style="left:11.73px;top:63.55px"><img src="assets/img/icon-back.svg" alt=""></button>
+        <p class="hdr-title" style="top:62.05px">To</p>
+        <img class="more" src="assets/img/icon-more-sm.svg" alt="" style="left:341.78px;top:71.3px">
+        <img class="hdr-line" src="assets/img/line-header.svg" alt="">
+        <button class="abs add-payee" type="button" data-go="payee" data-action="new-payee">
+          <span class="plus"><img src="assets/img/icon-plus-circle.svg" alt=""><span>+</span></span>
+          <p>Add a new payee</p>
+        </button>
+        <div class="abs to-band" style="top:166.3px"></div>
+        <p class="abs to-letter" style="top:190.3px">J</p>
+        <div class="abs payees">
+          <div class="payee"><div><p class="payee-name is-first">Sopia Lee</p><p class="payee-meta">04-00-03 32669708</p><p class="payee-bank">Monzo-DHQLW</p></div><span class="radio"><img src="assets/img/radio-off-20.svg" alt=""></span></div>
+          <img class="payee-line" src="assets/img/line-row-a.svg" alt="">
+          <div class="payee"><div><p class="payee-name">Jessica Smith</p><p class="payee-meta">13-20-03 3982718</p><p class="payee-bank">Monzo-DHQLW</p></div><span class="radio"><img src="assets/img/radio-off-20.svg" alt=""></span></div>
+          <img class="payee-line" src="assets/img/line-row-b.svg" alt="">
+          <div class="payee"><div><p class="payee-name">Oliver James Harrison</p><p class="payee-meta">12-23-56-7891022</p><p class="payee-bank">Monzo-LSKAL</p></div><span class="radio"><img src="assets/img/radio-off-20.svg" alt=""></span></div>
+          <img class="payee-line" src="assets/img/line-row-b.svg" alt="">
+          <div class="payee"><div><p class="payee-name">Adrian Daiku</p><p class="payee-meta">12-23-56-7891022</p><p class="payee-bank">Monzo-AKUSK</p></div><span class="radio"><img src="assets/img/radio-off-20.svg" alt=""></span></div>
+          <img class="payee-line" src="assets/img/line-row-b.svg" alt="">
+          <div class="payee"><div><p class="payee-name">Charlie Emerson Quinn</p><p class="payee-meta">12-23-56-7891022</p><p class="payee-bank">Monzo-AKUSK</p></div><span class="radio"><img src="assets/img/radio-off-20.svg" alt=""></span></div>
+          <img class="payee-line" src="assets/img/line-row-b.svg" alt="">
+        </div>
+        <div class="abs to-band" style="top:729.3px"></div>
+        <p class="abs to-letter" style="top:753.3px;left:17.5px">Q</p>
+      </section>
+
+      <!-- 7 · Add a new payee — Figma 81:7935 (empty) … 81:8411 (complete); keyboards 81:8595 -->
+      <section class="screen" data-screen="payee" aria-label="Add a new payee">
+        <button class="icon-btn btn-back" type="button" data-back aria-label="Back" style="left:12px;top:60.5px"><img src="assets/img/icon-back.svg" alt=""></button>
+        <div class="hdr-payee"><b>Jessica Smith</b><span>29-49-30 4390723</span></div>
+        <img class="more" src="assets/img/icon-more-sm.svg" alt="" style="left:342.05px;top:68.25px">
+        <img class="hdr-line" src="assets/img/line-header.svg" alt="">
+        <div class="scroll form-scroll" id="formScroll">
+          <div class="form-page">
+            <label class="fld-label" for="fName" style="top:17.86px">Payee full name</label>
+            <div class="fld fld--name" style="top:42.86px"><input id="fName" type="text" maxlength="138" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Enter payee full name" data-count="cName"></div>
+            <p class="fld-count" id="cName" style="top:90.86px">0/138</p>
+            <label class="fld-label" for="fSort" style="top:134.86px">Sort code</label>
+            <div class="fld" style="top:159.86px"><input id="fSort" type="text" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="Enter 6 digit sort code" data-digits></div>
+            <label class="fld-label" for="fAcc" style="top:251.86px">Account number</label>
+            <div class="fld" style="top:276.86px"><input id="fAcc" type="text" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="Enter 8 digit account number" data-digits></div>
+            <div class="acc-type" style="top:354.86px">
+              <div><b>Payee account type</b><span>Is this transfer going to a business account?</span></div>
+              <button class="toggle" type="button" aria-pressed="false" aria-label="Business account"><i></i><img src="assets/img/toggle-off.svg" alt=""><b></b></button>
+            </div>
+            <img class="form-divider" src="assets/img/line-divider-345.svg" alt="" style="top:419.86px">
+            <label class="fld-label" for="fSave" style="top:453.86px">Save payee as</label>
+            <div class="fld fld--save" style="top:480.86px"><textarea id="fSave" rows="2" maxlength="18" spellcheck="false" placeholder="The payee will appear with this name in your payee list" data-count="cSave"></textarea></div>
+            <p class="fld-count fld-count--2" id="cSave" style="top:541.86px">0/18</p>
+            <label class="fld-label" for="fRef" style="top:594.86px;left:15.5px;font-weight:600">Reference</label>
+            <div class="fld" style="top:619.86px;left:15.5px"><input id="fRef" type="text" maxlength="18" autocomplete="off" spellcheck="false" placeholder="Enter reference" data-count="cRef"></div>
+            <p class="fld-count fld-count--2" id="cRef" style="top:664.66px;left:15.5px">0/18</p>
+          </div>
+        </div>
+        <div class="form-bar"><button class="cta" type="button" id="checkPayee" disabled>Check payee details</button></div>
+
+        <!-- Name doesn't match — Figma 81:8479 -->
+        <div class="sheet-dim" data-sheet-dim="mismatch" style="background:rgba(32,32,32,.62)"></div>
+        <div class="sheet sheet--mismatch" id="sheetMismatch" role="dialog" aria-modal="true" aria-labelledby="mmTitle">
+          <div class="mm-head">
+            <button class="sheet-x" type="button" data-close-sheet aria-label="Close"><img src="assets/img/icon-close-x.svg" alt=""></button>
+            <h2>Check payee details</h2>
+            <img class="more" src="assets/img/icon-more-sm.svg" alt="" style="position:relative">
+          </div>
+          <div class="mm-icon"><img src="assets/img/warn-circle-yellow.svg" alt=""><span class="bang">!</span></div>
+          <div class="mm-body">
+            <h3 id="mmTitle">Name doesn’t match</h3>
+            <div class="mm-rest">
+              <div class="mm-rows">
+                <div class="mm-row"><span>Name you entered</span><b id="mmName">Jessica Smith</b></div>
+                <div class="mm-row"><span>Sort code</span><b id="mmSort">23-01-20</b></div>
+                <div class="mm-row"><span>Account number</span><b id="mmAcc">38294023</b></div>
+              </div>
+              <div class="mm-scam">
+                <h4>This could be a scam</h4>
+                <p>You should check the name with the payee before continuing. Contact them using details from an official website or a trusted source. Select ‘Edit details’ to correct it.<br><br>You could <b>lose your money</b> if you pay the wrong account.</p>
+                <div class="mm-btns">
+                  <button class="cta cta-outline" type="button" id="mmEdit">Edit details</button>
+                  <button class="cta cta-outline" type="button" id="mmContinue">Continue anyway</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8 · Payment details — Figma 81:8608 (empty) / 81:8698 (ready) -->
+      <section class="screen" data-screen="payment" aria-label="Payment details">
+        <button class="icon-btn btn-back" type="button" data-back aria-label="Back" style="left:11.95px;top:64px"><img src="assets/img/icon-back.svg" alt=""></button>
+        <div class="hdr-payee" style="top:46px"><b>Jessica Smith</b><span>29-49-30 4390723</span></div>
+        <img class="more" src="assets/img/icon-more-sm.svg" alt="" style="left:342px;top:71.75px">
+        <img class="hdr-line" src="assets/img/line-header.svg" alt="">
+        <div class="scroll pay-scroll" id="payScroll"><div class="pay-page">
+        <p class="abs matched" id="matchedBadge"><img src="assets/img/icon-check-teal.svg" alt="">Payee details matched</p>
+        <div class="abs pay-amount">
+          <label class="lbl" for="fAmount">Amount</label>
+          <div class="amount-box"><input id="fAmount" type="text" inputmode="decimal" autocomplete="off" placeholder="Enter Amount" data-amount><span class="help" aria-hidden="true"><img src="assets/img/icon-help.svg" alt=""><span>?</span></span></div>
+          <p class="balance"><b>Available balance:</b> £100.00</p>
+        </div>
+        <p class="abs pay-label" style="top:273px">Reason for payment</p>
+        <button class="abs pay-box" type="button" style="top:297px" id="reasonBtn" aria-haspopup="dialog"><span id="reasonText">Select reason of your payment</span><img class="chev" src="assets/img/icon-back.svg" alt=""></button>
+        <div class="abs standing"><p>Create standing order?</p><button class="toggle" type="button" aria-pressed="false" aria-label="Create standing order"><i></i><img src="assets/img/toggle-off.svg" alt=""><b></b></button></div>
+        <img class="abs pay-line" src="assets/img/line-342.svg" alt="">
+        <p class="abs pay-label" style="top:449.89px">Payment date</p>
+        <div class="abs pay-box" style="top:473.89px"><span>Now</span><img class="cal" src="assets/img/icon-calendar.png" alt=""></div>
+        <p class="abs pay-label" style="top:555.68px">Reference</p>
+        <div class="abs pay-box" style="top:579.68px"><input id="fPayRef" type="text" maxlength="18" autocomplete="off" spellcheck="false" placeholder="Enter Reference"></div>
+        <button class="cta pay-cta" type="button" id="makePayment" disabled>Make payment</button>
+        </div></div>
+
+        <!-- Protect against scams — Figma 81:8791 -->
+        <div class="sheet-dim" data-sheet-dim="reason"></div>
+        <div class="sheet sheet--reason" id="sheetReason" role="dialog" aria-modal="true" aria-labelledby="reasonTitle">
+          <div class="reason-head">
+            <div class="row"><h2 id="reasonTitle">Protect against scams</h2><button class="sheet-x" type="button" data-close-sheet aria-label="Close" style="position:relative"><img src="assets/img/icon-close-16.svg" alt=""></button></div>
+            <p>We ask this to help protect you against scams.</p>
+          </div>
+          <div class="reason-list" id="reasonList">
+            <button type="button">Online marketplace</button>
+            <button type="button">Pay my own account</button>
+            <button type="button" data-value="Pay friends or family">Pay friends or family</button>
+            <button type="button">Invoice or bill for goods/services</button>
+            <button type="button">Told to by bank/police/other org</button>
+            <button type="button">Cryptocurrency</button>
+            <button type="button">Investments</button>
+            <button type="button">Buy a house or vehicle</button>
+          </div>
+        </div>
+
+        <!-- Extra check for an unusual payment (F): one short pop-up saying what looks wrong about the receiver's account —
+             Figma 81:9307 New Account, 81:9116 High-Risk Region, 81:9133 Report History, 81:9089 Suspicious, 81:9105 Rushing -->
+        <div class="sheet-dim" data-sheet-dim="risk"></div>
+        <div class="sheet sheet--risk" id="sheetRisk" role="dialog" aria-modal="true" aria-labelledby="riskTitle">
+          <button class="icon-btn sheet-x" type="button" data-close-sheet aria-label="Close" id="riskX"><img src="assets/img/icon-close-16.svg" alt=""></button>
+          <img class="risk-icon" id="riskIcon" src="assets/img/risk-newacc.svg" alt="">
+          <div class="risk-text" id="riskText"><h3 id="riskTitle">New Account</h3><p id="riskBody"></p></div>
+          <button class="cta risk-cta" type="button" id="riskGo">Send money anyway</button>
+          <button class="cta cta-grey risk-cta" type="button" id="riskCancel">Cancel Transaction</button>
+        </div>
+      </section>
+
+      <!-- 9 · Review before sending — Figma 81:9382 -->
+      <section class="screen" data-screen="review" aria-label="Would you like to send this payment?">
+        <button class="icon-btn btn-back" type="button" data-back aria-label="Back" style="left:11.95px;top:64px"><img src="assets/img/icon-back.svg" alt=""></button>
+        <div class="hdr-payee" style="top:46px"><b>Jessica Smith</b><span>29-49-30 4390723</span></div>
+        <img class="more" src="assets/img/icon-more-sm.svg" alt="" style="left:342px;top:71.75px">
+        <img class="hdr-line" src="assets/img/line-header.svg" alt="">
+        <div class="abs rv-icons" aria-hidden="true">
+          <span class="rv-bank"><img src="assets/img/review-hsbc-circle.svg" alt=""><img class="logo" src="assets/img/review-hsbc-logo.svg" alt=""></span>
+          <img class="rv-arrow" src="assets/img/review-arrow.svg" alt="">
+          <span class="rv-bank"><img src="assets/img/review-wise-circle.svg" alt=""><img class="wise" src="assets/img/review-wise-logo.svg" alt=""></span>
+        </div>
+        <p class="abs rv-title">Would you like to send<br><span class="red" id="rvAmount">£ 100.00</span> to <span class="red" id="rvName">Jess Stander</span>?</p>
+        <div class="abs conf-rows rv-rows">
+          <div class="conf-row"><span>From</span><span class="two"><b>Bank A/C</b><b>00-11-22-3333333</b></span></div>
+          <img class="conf-line" src="assets/img/line-344.svg" alt="">
+          <div class="conf-row conf-row--sf"><span>To</span><span class="two"><b id="rvTo">Jess Stander</b><b>Wise Bank</b><b id="rvAcc">12-23-56-7891022</b></span></div>
+          <img class="conf-line" src="assets/img/line-344.svg" alt="">
+          <div class="conf-row"><span>Reason for payment</span><b id="rvReason">Invest</b></div>
+          <img class="conf-line" src="assets/img/line-344.svg" alt="">
+          <div class="conf-row"><span>Reference</span><b id="rvRef">Dubai chocolate</b></div>
+        </div>
+        <div class="abs limit-tip rv-tip">
+          <div class="l"><img src="assets/img/icon-info.svg" alt=""><div class="t"><b>It could be a scam</b><span>Did someone ask you to send money in an urgent manner?</span></div></div>
+          <img class="chev" src="assets/img/icon-chevron-sm.svg" alt="">
+        </div>
+        <div class="abs rv-btns">
+          <button class="conf-btn conf-btn--red" type="button" data-go="confirm">Make this transfer</button>
+          <button class="conf-btn conf-btn--line" type="button" data-go="home" data-reset-flow>Cancel this transfer</button>
+        </div>
+      </section>
+
+      <!-- 10 · Confirmation with the daily-limit prompt (C) — Figma 81:9466 -->
+      <section class="screen" data-screen="confirm" aria-label="Confirmation">
+        <button class="icon-btn conf-x" type="button" data-go="home" data-reset-flow aria-label="Close"><img src="assets/img/icon-close-x3.svg" alt=""></button>
+        <p class="hdr-title" style="top:64px">Confirmation</p>
+        <div class="abs conf-icons"><img class="share" src="assets/img/icon-share.svg" alt=""><img class="more" style="position:relative" src="assets/img/icon-more-sm.svg" alt=""></div>
+        <img class="hdr-line" src="assets/img/line-header.svg" alt="" style="top:91px">
+        <img class="abs conf-check" src="assets/img/icon-check-big.svg" alt="">
+        <p class="abs conf-title">Thank You</p>
+        <div class="abs conf-rows">
+          <div class="conf-row"><span>From</span><span class="two"><b>Bank A/C</b><b>00-11-22-3333333</b></span></div>
+          <img class="conf-line" src="assets/img/line-344.svg" alt="">
+          <div class="conf-row conf-row--sf"><span>To</span><span class="two"><b id="cfName">Jessica Smith</b><b id="cfAcc">12-23-56-7891022</b></span></div>
+          <img class="conf-line" src="assets/img/line-344.svg" alt="">
+          <div class="conf-row conf-row--pad"><span>Amount</span><b id="cfAmount">£ 100.00</b></div>
+          <img class="conf-line" src="assets/img/line-344.svg" alt="">
+          <div class="conf-row"><span>Reason for payment</span><b id="cfReason">Pay friends or family</b></div>
+          <img class="conf-line" src="assets/img/line-344.svg" alt="">
+          <div class="conf-row"><span>Reference</span><b id="cfRef">Dubai chocolate</b></div>
+        </div>
+        <div class="abs conf-box">
+          <div class="limit-tip">
+            <div class="l"><img src="assets/img/icon-info.svg" alt=""><div class="t"><b>Set a daily limit to stay safer</b><span>A daily limit greatly reduces the risk of unauthorised transfers.</span></div></div>
+            <img class="chev" src="assets/img/icon-chevron-sm.svg" alt="">
+          </div>
+          <button class="conf-btn conf-btn--red" type="button" data-go="home" data-reset-flow>Confirm</button>
+          <button class="conf-btn conf-btn--line" type="button" data-go="from" data-reset-flow>Make another transfer</button>
+        </div>
+      </section>
+
+      <!-- 11 · S · "Money Out" notification with a 5-second Cancel — Figma 80:5123 (430 x 932 frame, drawn at
+           375 / 430); the banner drops in and the ring counts down, after the screen recording 82:10656 -->
+      <section class="screen screen--ios" data-screen="ios" aria-label="iPhone home screen with an HSBC notification">
+        <div class="ios-stage">
+          <img class="ios-home" src="assets/img/ios-home.jpg" alt="">
+          <div class="notif" id="notif">
+            <div class="notif-app" aria-hidden="true"><img src="assets/img/notif-hsbc.svg" alt=""><span>UK</span></div>
+            <div class="notif-main">
+              <div class="notif-text"><b>Money Out</b><p>£100.00 transaction | MZ Starling From HSB ...</p></div>
+              <div class="notif-side">
+                <span class="notif-now">now</span>
+                <button class="notif-cancel" type="button" id="notifCancel" aria-label="Cancel this £100.00 payment">
+                  <svg class="notif-ring" viewBox="0 0 15.905 15.905" aria-hidden="true"><circle class="trk" cx="7.9525" cy="7.9525" r="6.78"/><circle class="arc" cx="7.9525" cy="7.9525" r="6.78"/></svg>
+                  <span>Cancel</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 12 · S · Cancel opens the app on that payment. Figma has no frame for it yet, only the sticky note in 80:5123
+           ("Transaction details / Are you sure you want to cancel this transaction? / Yes (5:00)"); laid out like the review screen -->
+      <section class="screen" data-screen="s-confirm" aria-label="Cancel this transaction?">
+        <button class="icon-btn conf-x" type="button" data-go="home" aria-label="Close"><img src="assets/img/icon-close-x3.svg" alt=""></button>
+        <p class="hdr-title" style="top:64px">Transaction details</p>
+        <img class="hdr-line" src="assets/img/line-header.svg" alt="" style="top:91px">
+        <div class="abs rv-icons" aria-hidden="true">
+          <span class="rv-bank"><img src="assets/img/review-hsbc-circle.svg" alt=""><img class="logo" src="assets/img/review-hsbc-logo.svg" alt=""></span>
+          <img class="rv-arrow" src="assets/img/review-arrow.svg" alt="">
+          <span class="rv-bank rv-bank--initials">MZ</span>
+        </div>
+        <p class="abs rv-title">Are you sure you want to<br><span class="red">cancel this transaction</span>?</p>
+        <div class="abs conf-rows rv-rows">
+          <div class="conf-row"><span>To</span><b>MZ Starling</b></div>
+          <img class="conf-line" src="assets/img/line-344.svg" alt="">
+          <div class="conf-row"><span>From</span><span class="two"><b>Bank A/C</b><b>00-11-22-3333333</b></span></div>
+          <img class="conf-line" src="assets/img/line-344.svg" alt="">
+          <div class="conf-row"><span>Amount</span><b>£ 100.00</b></div>
+          <img class="conf-line" src="assets/img/line-344.svg" alt="">
+          <div class="conf-row"><span>Time</span><b>Today, 1:47</b></div>
+        </div>
+        <div class="abs limit-tip rv-tip">
+          <div class="l"><img src="assets/img/icon-info.svg" alt=""><div class="t"><b>It can still be stopped</b><span>You have 5 minutes to cancel this payment.</span></div></div>
+          <img class="chev" src="assets/img/icon-chevron-sm.svg" alt="">
+        </div>
+        <div class="abs rv-btns">
+          <button class="conf-btn conf-btn--red" type="button" id="scYes">Yes, cancel it (5:00)</button>
+          <button class="conf-btn conf-btn--line" type="button" data-go="home">No, I made this payment</button>
+        </div>
+      </section>
+
+      <!-- 13 · S · Cancelled (sticky note in 80:5123: "Your transaction is canceled / if this was a fraud, please report it to us") -->
+      <section class="screen" data-screen="s-done" aria-label="Your transaction is cancelled">
+        <button class="icon-btn conf-x" type="button" data-go="home" aria-label="Close"><img src="assets/img/icon-close-x3.svg" alt=""></button>
+        <p class="hdr-title" style="top:64px">Transaction details</p>
+        <img class="hdr-line" src="assets/img/line-header.svg" alt="" style="top:91px">
+        <img class="abs conf-check" src="assets/img/icon-check-big.svg" alt="">
+        <p class="abs sd-title">Your transaction is cancelled</p>
+        <div class="abs conf-rows">
+          <div class="conf-row"><span>To</span><b>MZ Starling</b></div>
+          <img class="conf-line" src="assets/img/line-344.svg" alt="">
+          <div class="conf-row"><span>Amount</span><b>£ 100.00</b></div>
+          <img class="conf-line" src="assets/img/line-344.svg" alt="">
+          <div class="conf-row"><span>Status</span><b class="teal">Cancelled</b></div>
+        </div>
+        <div class="abs conf-box">
+          <div class="limit-tip">
+            <div class="l"><img src="assets/img/icon-info.svg" alt=""><div class="t"><b>Was this fraud?</b><span>If so, please report it to us.</span></div></div>
+            <img class="chev" src="assets/img/icon-chevron-sm.svg" alt="">
+          </div>
+          <button class="conf-btn conf-btn--red" type="button" id="sdReport">Report fraud</button>
+          <button class="conf-btn conf-btn--line" type="button" data-go="home">Done</button>
+        </div>
+      </section>
+
+      <!-- Shared on-screen keyboard (Figma 80:4236), filled in by js/app.js -->
+      <div class="kb" id="kb" aria-hidden="true"><div class="kb-keys" id="kbKeys"></div><div class="kb-foot"></div></div>
+
+      <img class="home-ind" src="assets/img/home-indicator.svg" alt="">
+      <p class="toast" id="toast" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <aside class="panel" aria-label="Prototype navigation">
+    <div class="panel-head"><button class="panel-restart" type="button" id="restartBtn">Restart</button></div>
+    <div class="panel-routes" id="panelRoutes"></div>
+  </aside>
+</main>
+
+<script src="js/app.js?v=11"></script>
+</body>
+</html>
