@@ -1,9 +1,11 @@
 /* Password gate for case studies that are still a work in progress.
    Load it in <head> (no defer) so the page stays hidden until the password is entered.
-   This is a light lock for casual visitors only: the page source and images are still public. */
+   This is a light lock for casual visitors only: the page source and images are still public.
+   Optional data-eyebrow / data-title / data-text on the script tag replace the default wording. */
 (function () {
   var PASSWORD = '1234';
   var KEY = 'wipUnlocked';
+  var copy = (document.currentScript && document.currentScript.dataset) || {};
 
   try { if (sessionStorage.getItem(KEY) === '1') return; } catch (e) {}
 
@@ -33,9 +35,9 @@
     gate.id = 'wip-gate';
     gate.innerHTML =
       '<div class="wip-card">' +
-        '<div class="wip-eyebrow">Work in progress</div>' +
-        '<h1 class="wip-title">This case study is still in progress</h1>' +
-        '<p class="wip-text">Enter the password to view it.</p>' +
+        '<div class="wip-eyebrow">' + (copy.eyebrow || 'Work in progress') + '</div>' +
+        '<h1 class="wip-title">' + (copy.title || 'This case study is still in progress') + '</h1>' +
+        '<p class="wip-text">' + (copy.text || 'Enter the password to view it.') + '</p>' +
         '<form class="wip-form" novalidate>' +
           '<input class="wip-input" type="password" inputmode="numeric" autocomplete="off" aria-label="Password" placeholder="Password">' +
           '<button class="wip-btn" type="submit">Enter</button>' +

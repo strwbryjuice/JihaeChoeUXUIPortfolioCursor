@@ -1,0 +1,25 @@
+<svg width="152" height="150" viewBox="0 0 152 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="earnify-ppt">
+<g id="Earnify Slide 31">
+<g id="Group 1000012856">
+<path id="Rectangle 6669102" d="M0.574219 69.4982L76.1035 16.082L151.633 69.4982V124.063H0.574219V69.4982Z" fill="#D9D9D9"/>
+<path id="Rectangle 6669101" d="M0 68.9238L75.8165 123.776L151.633 68.9238V149.91H0V68.9238Z" fill="#0350FD"/>
+<rect id="Rectangle 6669095" x="25.8457" width="99.9399" height="124.063" fill="#04D180"/>
+<g id="Mask group">
+<mask id="mask0_80_2" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="68" width="152" height="82">
+<path id="Rectangle 6669103" d="M0 68.9238L75.8165 123.776L151.633 68.9238V149.91H0V68.9238Z" fill="#0350FD"/>
+</mask>
+<g mask="url(#mask0_80_2)">
+<rect id="Rectangle 6669104" x="25.8457" width="99.9399" height="124.063" fill="#191919"/>
+</g>
+</g>
+<g id="Group 1000012853">
+<rect id="Rectangle 6669096" x="44.2266" y="24.6973" width="62.606" height="7.46677" fill="white"/>
+<rect id="Rectangle 6669097" x="44.2266" y="43.6514" width="62.606" height="7.46677" fill="white"/>
+<rect id="Rectangle 6669098" x="44.2266" y="62.6055" width="62.606" height="7.46677" fill="white"/>
+<rect id="Rectangle 6669099" x="44.2266" y="80.4111" width="62.606" height="7.46677" fill="white"/>
+</g>
+</g>
+</g>
+</g>
+</svg>

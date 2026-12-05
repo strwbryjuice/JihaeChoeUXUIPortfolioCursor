@@ -1,0 +1,35 @@
+<svg width="112" height="157" viewBox="0 0 112 157" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="earnify-ppt">
+<g id="Earnify Slide 31">
+<g id="Group 1000012931">
+<circle id="Ellipse 4021" cx="35.2278" cy="78.1136" r="35.2278" fill="#0350FD"/>
+<g id="Mask group">
+<mask id="mask0_80_2" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="42" width="71" height="72">
+<circle id="Ellipse 4026" cx="35.3091" cy="77.9175" r="35.3091" fill="#04D180"/>
+</mask>
+<g mask="url(#mask0_80_2)">
+<circle id="Ellipse 4027" cx="76.3384" cy="35.3091" r="35.3091" fill="#04D180"/>
+</g>
+</g>
+<circle id="Ellipse 4019" cx="35.2274" cy="70.4559" r="10.7215" fill="#F6F6F6"/>
+<path id="Union" d="M35.6182 83.4678C38.8911 83.4678 42.0304 84.7687 44.3447 87.083C46.6588 89.3973 47.9589 92.5359 47.959 95.8086H23.2773C23.2774 92.5358 24.5775 89.3973 26.8916 87.083C29.206 84.7687 32.3452 83.4678 35.6182 83.4678Z" fill="#F6F6F6"/>
+<g id="Group 1000012930">
+<circle id="Ellipse 4022" cx="76.5814" cy="35.2278" r="35.2278" fill="#D9D9D9"/>
+<circle id="Ellipse 4024" cx="76.5814" cy="121" r="35.2278" fill="#191919"/>
+<g id="Mask group_2">
+<mask id="mask1_80_2" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="42" width="71" height="72">
+<circle id="Ellipse 4026_2" cx="35.3091" cy="77.9175" r="35.3091" fill="#04D180"/>
+</mask>
+<g mask="url(#mask1_80_2)">
+<circle id="Ellipse 4027_2" cx="76.3384" cy="120.919" r="35.3091" fill="#04D180"/>
+</g>
+</g>
+<circle id="Ellipse 4027_3" cx="76.5809" cy="114.107" r="10.7215" fill="#F6F6F6"/>
+<circle id="Ellipse 4026_3" cx="76.5809" cy="28.3358" r="10.7215" fill="#F6F6F6"/>
+<path id="Union_2" d="M76.6455 126.864C79.9185 126.864 83.0577 128.164 85.3721 130.479C87.6863 132.793 88.9863 135.932 88.9863 139.205H64.3047C64.3047 135.932 65.6046 132.793 67.9189 130.479C70.2333 128.164 73.3725 126.864 76.6455 126.864Z" fill="#F6F6F6"/>
+<path id="Union_3" d="M76.6455 41.2539C79.9185 41.2539 83.0577 42.5548 85.3721 44.8691C87.6861 47.1834 88.9862 50.322 88.9863 53.5947H64.3047C64.3048 50.322 65.6048 47.1834 67.9189 44.8691C70.2333 42.5548 73.3725 41.2539 76.6455 41.2539Z" fill="#F6F6F6"/>
+</g>
+</g>
+</g>
+</g>
+</svg>

@@ -10,6 +10,11 @@
 /* hero photo fills the 16:9 hero frame from casestudy.css */
 img.hero-img { display:block; height:auto; object-fit:cover; }
 
+/* "View in PPT" link under the overview summary; opens earnify-slides.html in a new tab */
+.deck-btn { display:inline-flex; align-items:center; gap:8px; font-size:15px; font-weight:500; padding:11px 18px; border-radius:10px; background:var(--ink); color:#fff; text-decoration:none; transition:opacity .15s; }
+.deck-btn:hover { opacity:.85; }
+.deck-btn:focus-visible { outline:2px solid var(--ink); outline-offset:3px; }
+
 /* center content column */
 .content { display:flex; flex-direction:column; align-items:center; }
 .content > * { width:100%; }
@@ -48,9 +53,10 @@ img.hero-img { display:block; height:auto; object-fit:cover; }
 }
 /* DELIVER — design boards shown whole at content width */
 .deliver-img { display:block; width:100%; height:auto; margin:20px 0; border-radius:6px; }
-/* two boards with no gap: each column is sized by its image's width ÷ height (1549×787, 981×2000), so both show at the same height */
-.brand-row { display:grid; grid-template-columns:minmax(0,1.968fr) minmax(0,0.4905fr); margin:20px 0; border-radius:6px; overflow:hidden; }
-.brand-row img { display:block; width:100%; height:auto; }
+/* final illustrations: 6 x 2 on a white board like the Figma slide; each width = its Figma width ÷ 230 so the set keeps its relative scale */
+.illu-grid { display:grid; grid-template-columns:repeat(6, minmax(0, 1fr)); gap:40px 16px; align-items:center; justify-items:center; margin:20px 0; padding:40px 32px; background:#FFFFFF; border:1px solid var(--border); border-radius:6px; }
+.illu-grid img { display:block; height:auto; }
+@media (max-width:600px) { .illu-grid { grid-template-columns:repeat(3, minmax(0, 1fr)); gap:28px 12px; padding:28px 16px; } }
 .ps-block { background:var(--ink); padding:48px; border-radius:12px; max-width:900px; width:100%; text-align:center; margin:0 auto; }
 .ps-block .ps-lbl { font-size:var(--cat); font-weight:500; letter-spacing:0.12em; color:rgba(255,255,255,0.4); text-transform:uppercase; margin-bottom:28px; }
 .ps-block .ps-q { font-size:clamp(20px,2.2vw,32px); font-weight:400; line-height:1.5; color:#FFFFFF; margin:0; text-align:center; max-width:none !important; }
@@ -318,6 +324,9 @@ img.hero-img { display:block; height:auto; object-fit:cover; }
       <div class="sum-k">Goal</div><div class="sum-v">To close this gap by transforming passive financial knowledge into proactive, daily routines during the critical 14–16 young age.</div>
       <div class="sum-k">Solution</div><div class="sum-v">A Financial Navigator that systemizes autonomy through flexible budgeting and frictionless guardian involvement, secured by a human-in-the-loop AI mentorship model.</div>
     </div>
+    <a class="deck-btn" href="earnify-slides.html" target="_blank" rel="noopener" aria-label="View in PPT (opens the Earnify slides in a new tab)">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="9" rx="1.5" stroke="currentColor" stroke-width="1.4"/><path d="M8 11.5V14M5.5 14h5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>View in PPT
+    </a>
   </section>
 
   <!-- KEYWORDS -->
@@ -903,10 +912,20 @@ img.hero-img { display:block; height:auto; object-fit:cover; }
     <img class="deliver-img" src="../images/Habitta/mid-fidelity-overview.png" width="1694" height="742" alt="Overview of the mid-fidelity Figma board: rows of phone wireframes grouped into flows, with sticky notes and red frames marking screens to revisit" loading="lazy">
     <div class="cat">Components</div>
     <img class="deliver-img" src="../images/Habitta/components-sheet.png" width="2400" height="4150" alt="Earnify foundations and components: blue and green 15-step colour ramps with supporting tints, the IBM Plex Sans Devanagari type scale, navigation bar states, buttons and chips, inputs, a date picker, progress bars and selection controls, and cards and list rows with their selected states" loading="lazy">
-    <div class="cat">Brand Illustration · Reference and Process</div>
-    <div class="brand-row">
-      <img src="../images/Habitta/brand-illustration.png?v=2" width="1549" height="787" alt="Brand illustration board: paper plane, coin, mountain and piggy bank explorations in Earnify's blue, green and yellow, reference images of people connecting, and test versions of the speech bubble and profile icons" loading="lazy">
-      <img src="../images/Habitta/brand-illustration-popper.webp" width="981" height="2000" alt="Party popper explorations in Earnify's blue, green and yellow, with reference icons along the top" loading="lazy">
+    <div class="cat">Brand Illustration</div>
+    <div class="illu-grid">
+      <img src="../images/Habitta/illustrations/notebook.svg" width="177" height="147" style="width:77%" alt="Notebook with a yellow coin" loading="lazy">
+      <img src="../images/Habitta/illustrations/mountain.svg" width="190" height="229" style="width:82.6%" alt="Mountain with a flag at the summit" loading="lazy">
+      <img src="../images/Habitta/illustrations/profiles.svg" width="112" height="157" style="width:48.7%" alt="Three connected profile icons" loading="lazy">
+      <img src="../images/Habitta/illustrations/envelope.svg" width="152" height="150" style="width:66.1%" alt="Envelope holding a letter" loading="lazy">
+      <img src="../images/Habitta/illustrations/piggy.svg" width="213" height="196" style="width:92.6%" alt="Piggy bank with coins and sparkles" loading="lazy">
+      <img src="../images/Habitta/illustrations/plane.svg" width="203" height="70" style="width:88.3%" alt="Paper plane with motion lines" loading="lazy">
+      <img src="../images/Habitta/illustrations/cart.svg" width="148" height="143" style="width:64.3%" alt="Shopping cart with a coin" loading="lazy">
+      <img src="../images/Habitta/illustrations/chat.svg" width="185" height="153" style="width:80.4%" alt="Two speech bubbles with a sparkle" loading="lazy">
+      <img src="../images/Habitta/illustrations/bulb.svg" width="145" height="160" style="width:63%" alt="Light bulb with motion lines" loading="lazy">
+      <img src="../images/Habitta/illustrations/popper.svg" width="206" height="171" style="width:89.6%" alt="Party popper with confetti" loading="lazy">
+      <img src="../images/Habitta/illustrations/coins.svg" width="81" height="162" style="width:35.2%" alt="Coin above stacked bars" loading="lazy">
+      <img src="../images/Habitta/illustrations/bank.svg" width="103" height="140" style="width:44.8%" alt="Bank building with a check mark" loading="lazy">
     </div>
   </section>
 
