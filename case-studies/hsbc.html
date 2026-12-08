@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>HSBC — Jay Choe</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="casestudy.css?v=3">
+<link rel="stylesheet" href="casestudy.css?v=4">
 <style>
 /* Hero is a real image here, not the grey placeholder box */
 img.hero-img { display:block; height:auto; object-fit:cover; }
@@ -100,33 +100,6 @@ img.hero-img { display:block; height:auto; object-fit:cover; }
 .fi-purpose { transition:opacity .18s; }
 .fi-purpose.is-swapping { opacity:0; }
 @media (prefers-reduced-motion: reduce) { .fi-track { scroll-behavior:auto; transition:none; } .fi-slide, .fi-purpose { transition:none; } }
-/* USER JOURNEY 1 — the stages as circles; a zoom line opens "Verification Attempt" (.is-open) into the four steps below,
-   each with its screen and its pain point (key words in red). Lines up with the 900px column; stacks on narrow screens */
-.uj { container-type:inline-size; width:100%; max-width:900px; margin:16px 0 0; }
-.uj-stages { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); gap:16px; position:relative; z-index:1; }
-.uj-stage { aspect-ratio:1; width:100%; max-width:150px; justify-self:center; border:1.5px solid var(--ink); border-radius:50%; background:var(--bg); overflow:hidden;
-  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; padding:12px; text-align:center; }
-.uj-stage span { font-size:15px; font-weight:600; line-height:1.2; letter-spacing:-.01em; color:var(--ink); }
-.uj-stage img { display:block; height:48%; width:auto; margin-top:-4%; }
-.uj-zoom { display:block; width:100%; height:56px; margin-top:-22px; overflow:visible; }
-.uj-zoom polyline { fill:none; stroke:var(--ink); stroke-width:1.5; vector-effect:non-scaling-stroke; }
-/* each step spans three shared rows (title, screen, pain point), so the screens line up even when a title wraps */
-.uj-steps { list-style:none; margin:28px 0 0; padding:0; display:grid; grid-template-columns:1fr 1.6fr 1.4fr 1fr; grid-template-rows:auto auto auto; column-gap:20px; row-gap:12px; }
-.uj-step { display:grid; grid-row:span 3; grid-template-rows:subgrid; row-gap:12px; align-items:start; min-width:0; }
-.uj-step-title { align-self:end; }
-.uj-step-title { font-size:16px; font-weight:600; letter-spacing:-.01em; line-height:1.3; color:var(--ink); }
-.uj-shot { height:210px; display:flex; align-items:center; justify-content:center; }
-.uj-shot img { display:block; max-width:100%; max-height:100%; width:auto; height:auto; border:1px solid var(--border); border-radius:4px; background:var(--white); }
-.uj-pain { margin:0; font-size:13px; font-weight:500; line-height:1.5; color:var(--ink); }
-.uj-red { color:#C0352A; }   /* a touch darker than the page red so small text stays readable (5:1) */
-@container (max-width: 640px) {
-  .uj-stages { grid-template-columns:repeat(3, minmax(0,1fr)); row-gap:12px; }
-  .uj-stage span { font-size:13px; }
-  .uj-zoom { display:none; }
-  .uj-steps { grid-template-columns:1fr; row-gap:12px; }
-  .uj-step + .uj-step { margin-top:16px; }
-  .uj-shot { height:240px; }
-}
 /* USER JOURNEY 2 — a journey map as a table: the stages across the top (each with its picture), and the user's thought,
    needs, pain point and the opportunity down each column. Key needs in red, the conclusion in blue across the bottom.
    On narrow screens it scrolls sideways inside its box, with the row names kept in view */
@@ -140,7 +113,7 @@ img.hero-img { display:block; height:auto; object-fit:cover; }
 .uj2 th, .uj2 td { padding:12px 8px; border-bottom:1px solid #D8D6D1; vertical-align:middle; text-align:center; font-size:12.5px; line-height:1.45; color:var(--ink); }
 .uj2 td { font-weight:400; }
 .uj2 th[scope="row"] { width:92px; text-align:left; padding-left:0; font-size:14px; font-weight:600; position:sticky; left:0; background:var(--bg); z-index:1; }
-.uj2 thead th[scope="col"] { vertical-align:bottom; padding-top:16px; }
+.uj2 thead th[scope="col"] { vertical-align:top; padding-top:16px; }   /* top: the pictures share one line even when a stage name wraps */
 .uj2 thead img { display:block; width:100%; max-width:118px; height:auto; aspect-ratio:1; object-fit:cover; margin:0 auto 10px; border-radius:4px; }
 .uj2-stage { display:block; font-size:13.5px; font-weight:600; line-height:1.3; letter-spacing:-.01em; }
 .uj2 .uj2-red { color:#C0352A; }
@@ -242,71 +215,75 @@ img.hero-img { display:block; height:auto; object-fit:cover; }
 .lit-src a { color:var(--ink); font-weight:500; text-decoration:underline; text-decoration-color:#C9C6C0; text-underline-offset:2px; }
 .lit-src a:hover { text-decoration-color:currentColor; }
 @media (max-width:768px) { .lit { grid-template-columns:minmax(0, 1fr); } }
-/* IDEATION: 16 stories -> 19 ideas -> 5 picked; each picked idea next to the user story it answers; then the scoring
+/* IDEATION: each of the 5 picked ideas next to the user story it answers; then the scoring
    matrix with a red cut line under the five that went forward. Aligned to the 900px column */
 .ideas { container-type:inline-size; width:100%; max-width:900px; margin:20px 0 8px; }
-.idea-funnel { display:flex; align-items:stretch; gap:34px; list-style:none; margin:0 0 36px; padding:0; }
-.idea-funnel li { position:relative; flex:1; display:flex; flex-direction:column; align-items:center; gap:2px; padding:18px 12px 16px; background:var(--white); border:1px solid var(--border); border-radius:10px; text-align:center; }
-.idea-funnel li:not(:last-child)::after { content:''; position:absolute; top:50%; right:-24px; translate:0 -50%; border:7px solid transparent; border-right:0; border-left:11px solid #888884; }
-.idea-funnel b { font-size:34px; font-weight:600; line-height:1.1; letter-spacing:-.02em; }
-.idea-funnel span { font-size:12px; font-weight:500; letter-spacing:.08em; text-transform:uppercase; color:#6B6964; }
-.idea-funnel .is-final { background:#FBEAE8; border-color:#F3C6C0; }
-.idea-funnel .is-final b, .idea-funnel .is-final span { color:#C0352A; }
-.idea-hrow { display:flex; align-items:center; justify-content:space-between; gap:6px 16px; flex-wrap:wrap; margin-bottom:12px; }
-.idea-h { font-size:var(--body); font-weight:500; color:var(--ink); }
-/* The scoring table lives in a hover popover; unlike the image previews it takes the pointer, so it can be read and scrolled */
-.aff-raw-pop.is-table { padding:16px 16px 12px; pointer-events:auto; }
-/* Anchored to the heading row, not the link: when the link wraps under the heading on narrow screens the popover still
-   lines up with the column's right edge instead of running off the left of the screen */
-.idea-hrow { position:relative; }
-.idea-hrow .aff-raw { position:static; }
-.idea-hrow .aff-raw-pop.is-wide { width:min(760px, 100%); }
-.idea-pop-h { font-size:15px; font-weight:600; color:var(--ink); }
-.idea-sub { font-size:13px; font-weight:300; line-height:1.5; color:#6B6964; margin:2px 0 10px; }
-.idea-rows { display:flex; flex-direction:column; gap:12px; list-style:none; margin:0; padding:0; }
-.idea-row { display:grid; grid-template-columns:minmax(0, 1fr) 30px minmax(0, 1fr); align-items:stretch; gap:10px; }
-.idea-story { display:flex; flex-direction:column; align-items:flex-start; gap:8px; padding:16px 18px; background:#ECEAE6; border-radius:10px; }
-.idea-story p { margin:0; font-size:15px; font-weight:300; line-height:1.6; color:var(--ink); }
+/* two columns: the scoring table (164px) at the right edge, the post-it → idea sets in everything left of it;
+   one column on narrow screens */
+.ideas-grid { display:grid; grid-template-columns:minmax(0, 1fr) 164px; gap:32px; align-items:start; }
+.idea-pop-h { margin-bottom:10px; font-size:15px; font-weight:600; color:var(--ink); }
+/* 3 sets to a row (3 + 2, the short row centred); each set reads down: post-it, arrow, idea */
+.idea-rows { display:flex; flex-wrap:wrap; justify-content:center; gap:28px 20px; list-style:none; margin:0; padding:12px 0 0; }   /* top: room for the first pins */
+.idea-row { flex:0 0 calc((100% - 40px) / 3); min-width:0; display:flex; flex-direction:column; gap:10px; }
+/* each user story is a yellow post-it, a little askew like on a wall; the idea it led to is a plain card */
+.idea-story { position:relative; width:143px; align-self:center; aspect-ratio:1; display:flex; flex-direction:column; align-items:flex-start; gap:5px; padding:16px 10px 8px; background:#FFF3A3; border-radius:2px; box-shadow:0 2px 4px rgba(17,17,16,.14); }
+.idea-story.is-scammed { background:#FFD6DE; }   /* User 2, who was scammed, on a pink post-it; User 1 stays yellow */
+.idea-row:nth-child(odd) .idea-story { transform:rotate(-0.8deg); }
+.idea-row:nth-child(even) .idea-story { transform:rotate(0.6deg); }
+.idea-story p { margin:0; font-size:10.5px; font-weight:300; line-height:1.33; color:var(--ink); }
 .idea-story b { font-weight:600; }
-.idea-user { padding:2px 9px; border-radius:100px; background:var(--white); font-size:11px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:#6B6964; }
-.idea-arrow { align-self:center; justify-self:center; width:0; height:0; border:9px solid transparent; border-right:0; border-left:13px solid #888884; }
-.idea-card { display:flex; gap:14px; padding:16px 18px; background:var(--white); border:1px solid var(--border); border-radius:10px; }
+.idea-user { padding:1px 7px; border-radius:100px; background:rgba(255,255,255,.7); font-size:9px; font-weight:600; color:#6B6964; }
+/* the persona who wrote the story, pinned to the top of the post-it (User 1 was not scammed, User 2 was) */
+.idea-pin { position:absolute; top:-12px; left:50%; translate:-50% 0; width:24px; height:24px; border:2px solid #FFFFFF; border-radius:50%; object-fit:cover; object-position:50% 20%; box-shadow:0 1px 3px rgba(17,17,16,.25); }
+.idea-arrow { align-self:center; width:0; height:0; border:9px solid transparent; border-bottom:0; border-top:13px solid #888884; }
+.idea-card { flex:1; display:flex; flex-direction:column; align-items:center; gap:6px; padding:12px 12px; text-align:center; background:var(--white); border:1px solid var(--border); border-radius:10px; }
 .idea-id { flex:none; display:inline-grid; place-items:center; width:30px; height:30px; border:1.5px solid #C0352A; border-radius:50%; font-size:14px; font-weight:600; color:#C0352A; }
 .idea-body { min-width:0; }
 /* The same red circled letter, sized down to sit in a section label (e.g. "High-Fidelity Design for (C)") */
 .cat-idea { display:flex; align-items:center; gap:8px; }
 .cat-idea .idea-id { width:22px; height:22px; border-width:1.5px; font-size:11px; letter-spacing:0; }
-.idea-card:not(:has(ul)) { align-items:center; }   /* a title-only idea sits in the middle of its card */
-.idea-card:not(:has(ul)) .idea-title { margin:0; }
-.idea-title { font-size:15px; font-weight:600; line-height:1.4; margin:4px 0 6px; }
-.idea-body ul { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:4px; }
-.idea-body li { position:relative; padding-left:12px; font-size:13.5px; font-weight:300; line-height:1.55; color:#4A4845; }
-.idea-body li::before { content:''; position:absolute; left:0; top:.7em; width:4px; height:4px; border-radius:50%; background:#888884; }
+.idea-title { font-size:15px; font-weight:600; line-height:1.35; }
 .idea-wrap { container-type:inline-size; overflow-x:auto; overscroll-behavior-x:contain; background:var(--white); border:1px solid var(--border); border-radius:10px; scrollbar-width:thin; }
-.idea-matrix { width:100%; min-width:560px; border-collapse:collapse; font-size:13.5px; font-variant-numeric:tabular-nums; }
-.idea-matrix th, .idea-matrix td { padding:7px 10px; text-align:center; border-bottom:1px solid #EEECE8; }
-.idea-matrix thead th { font-size:11px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:#6B6964; background:#FAFAF8; }
-.idea-matrix th:first-child { width:64px; }
-.idea-matrix .idea-pr { text-align:left; }
-.idea-matrix thead th:last-child { text-align:left; }
+/* UT1 empathy map: one image at the 900px column */
+.ut-empathy { display:block; width:100%; max-width:900px; height:auto; margin:16px 0 8px; border-radius:10px; }
+/* UT1 → UT2: the finding, the two ways to read it, the question it raised and the test that answers it, left to right;
+   stacked with downward arrows on phones */
+.ut-bridge { display:grid; grid-template-columns:minmax(0, 1fr) 14px minmax(0, 1.15fr) 14px minmax(0, 1fr) 14px minmax(0, 1fr); gap:10px; align-items:center; max-width:900px; margin:16px 0 8px; }
+.ut-bridge-or { display:flex; flex-direction:column; align-items:center; gap:6px; }
+.ut-bridge-or > i { font-style:normal; font-size:12px; font-weight:500; color:var(--muted); }
+.utb { align-self:stretch; display:flex; flex-direction:column; justify-content:center; padding:14px; background:var(--white); border:1px solid var(--border); border-radius:10px; font-size:14px; line-height:1.45; color:var(--ink); }
+.ut-bridge-or .utb { width:100%; }
+.utb-k { display:block; margin-bottom:6px; font-size:var(--cat); font-weight:500; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+.utb b { font-weight:600; }
+.utb.is-q { background:var(--ink); border-color:var(--ink); color:#FFFFFF; }
+.utb.is-q .utb-k { color:rgba(255,255,255,.5); }
+.utb.is-next { background:#FBEAE8; border-color:#F3C6C0; }
+.utb.is-next .utb-k { color:#C0352A; }
+.utb-arrow { justify-self:center; width:0; height:0; border:7px solid transparent; border-right:0; border-left:11px solid #888884; }
+@media (max-width:768px) {
+  .ut-bridge { grid-template-columns:minmax(0, 1fr); }
+  .utb-arrow { border:7px solid transparent; border-bottom:0; border-top:11px solid #888884; }
+}
+/* the four score headings run upwards so their columns can stay narrow */
+.idea-matrix { width:100%; min-width:0; border-collapse:collapse; font-size:13.5px; font-variant-numeric:tabular-nums; }
+.idea-matrix th, .idea-matrix td { padding:6px 2px; text-align:center; border-bottom:1px solid #EEECE8; }
+.idea-matrix thead th { padding:8px 2px; vertical-align:bottom; font-size:11px; font-weight:600; color:#6B6964; background:#FAFAF8; }
+.idea-matrix thead th span { display:inline-block; writing-mode:vertical-rl; transform:rotate(180deg); }
+.idea-matrix .idea-id { width:22px; height:22px; font-size:11px; }
+.idea-matrix th:first-child { width:34px; }
 .idea-matrix .idea-avg { font-weight:600; }
 .idea-matrix tbody tr:last-child th, .idea-matrix tbody tr:last-child td { border-bottom:none; }
 /* The five picked ideas keep the red circled letter; the rest are greyed out below the cut line */
 .idea-matrix tr:not(.is-picked) { color:#6B6964; }
 .idea-matrix tr:not(.is-picked) .idea-id { border-color:transparent; color:#6B6964; font-weight:500; }
-.idea-matrix .is-picked .idea-pr { font-weight:500; }
 .idea-cut td { padding:0; border-bottom:none; }
-.idea-cut span { display:flex; align-items:center; gap:10px; padding:6px 12px; font-size:11px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:#C0352A; }
+.idea-cut span { display:flex; align-items:center; gap:6px; padding:6px 8px; font-size:9px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:#C0352A; }
 .idea-cut span::before, .idea-cut span::after { content:''; height:2px; background:#C0352A; }
-.idea-cut span::before { width:18px; }
+.idea-cut span::before { width:10px; }
 .idea-cut span::after { flex:1; }
 @container (max-width: 640px) {
-  .idea-funnel { gap:22px; }
-  .idea-funnel li:not(:last-child)::after { right:-17px; border-width:6px; border-left-width:9px; }
-  .idea-funnel b { font-size:26px; }
-  .idea-funnel span { font-size:10px; }
-  .idea-row { grid-template-columns:minmax(0, 1fr); gap:8px; }
-  .idea-arrow { border:9px solid transparent; border-bottom:0; border-top:13px solid #888884; }
+  .ideas-grid { grid-template-columns:minmax(0, 1fr); }
+  .idea-row { flex-basis:100%; gap:8px; }
 }
 /* HIGH-FIDELITY: explored layouts ▶ the chosen screen. Column widths follow the two images' aspect ratios, so they come out
    the same height side by side; on narrow screens they stack with the arrow pointing down */
@@ -327,11 +304,10 @@ img.hero-img { display:block; height:auto; object-fit:cover; }
   .hifi-pick { width:min(260px, 70%); justify-self:center; }
 }
 /* PROTOTYPE EMBED (same as habitta.html) */
-/* Keywords (3 across) and Hypothesis Wrap-up (2 across) drop to one column on phones. These used to be inline styles,
+/* Keywords (3 across) drop to one column on phones. This used to be an inline style,
    which beat casestudy.css's mobile rule and held the page ~630px wide at 375px */
 .kw-grid.kw-3 { grid-template-columns:repeat(3, minmax(0, 1fr)); }
-.hyp-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:16px; max-width:900px; margin-bottom:32px; }
-@media (max-width:768px) { .kw-grid.kw-3, .hyp-grid { grid-template-columns:minmax(0, 1fr); } }
+@media (max-width:768px) { .kw-grid.kw-3 { grid-template-columns:minmax(0, 1fr); } }
 .proto-embed { width:100%; max-width:900px; height:clamp(600px, calc(100vh - 96px), 860px); background:#444444; border-radius:12px; overflow:hidden; margin:20px 0 16px; }
 .proto-embed iframe { display:block; width:100%; height:100%; border:0; }
 @media (max-width:768px) {
@@ -447,11 +423,6 @@ mark.hl-red { background:#F9D5D1; color:inherit; padding:1px 3px; border-radius:
   .insight-blocks.is-rows .evident-list { grid-template-columns:minmax(0, 1fr); row-gap:24px; }
   .insight-blocks.is-rows .insight-block { padding:22px 18px 20px; }
 }
-/* PERSONAS — two cards side by side, stacked on narrow screens; the photo fills its cell beside the details */
-.hp-personas { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:20px; margin:24px 0 48px; }
-@media (max-width:768px) { .hp-personas { grid-template-columns:minmax(0, 1fr); } }
-.hp-photo { position:relative; min-height:160px; background:#D9D6D0; border-right:1px solid var(--border); overflow:hidden; }
-.hp-photo img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 20%; }
 
 /* TEST: center content column */
 .content { display:flex; flex-direction:column; align-items:center; }
@@ -542,37 +513,50 @@ mark.hl-red { background:#F9D5D1; color:inherit; padding:1px 3px; border-radius:
     <!-- MAIN FEATURES -->
     <section class="section" id="features">
       <div class="mid-title">Main Features</div>
-      <div class="fr">
-        <div class="ft">
-          <div class="ft-num">Feature 01</div>
-          <div class="ft-title">Smart Intervention</div>
-          <div class="ft-desc">Automated warnings that trigger during the transfer flow if the recipient's account is high-risk (e.g., newly created, flagged, or from a high-scam region).</div>
+      <div class="ftabs">
+        <div class="ftabs-bar" role="tablist" aria-label="Main features">
+          <button type="button" role="tab" id="ftab-1" aria-controls="fpanel-1" aria-selected="true">Smart Intervention</button>
+          <button type="button" role="tab" id="ftab-2" aria-controls="fpanel-2" aria-selected="false" tabindex="-1">Behavioral Micro-tips</button>
+          <button type="button" role="tab" id="ftab-3" aria-controls="fpanel-3" aria-selected="false" tabindex="-1">Quick Cancel</button>
+          <button type="button" role="tab" id="ftab-4" aria-controls="fpanel-4" aria-selected="false" tabindex="-1">Lower Transaction Limit</button>
         </div>
-        <div class="phone-mock"><div class="iphone-13mini"><video src="../images/HSBC/hsbc-smart-intervention.mp4" width="706" height="1528" autoplay muted loop playsinline preload="auto" aria-label="Screen recording of the extra check after Make payment: pop-ups warn that the receiver’s account is new, was opened in a high-risk region, has been reported before, or that the payment looks suspicious"></video><span class="phone-island" aria-hidden="true"></span></div></div>
-      </div>
-      <div class="fr">
-        <div class="ft">
-          <div class="ft-num">Feature 02</div>
-          <div class="ft-title">Behavioral Micro-tips</div>
-          <div class="ft-desc">Visual cues that debunk specific scam tactics (like "Safe Account" scams) on the loading screen before a transaction is finalized.</div>
+        <div class="fr" role="tabpanel" id="fpanel-1" aria-labelledby="ftab-1">
+          <div class="ft">
+            <div class="ft-num">Feature 01</div>
+            <div class="ft-title">Smart Intervention</div>
+            <div class="ft-desc">Automated warnings that trigger during the transfer flow if the recipient's account is high-risk (e.g., newly created, flagged, or from a high-scam region).</div>
+          </div>
+          <div class="phone-mock"><div class="iphone-13mini"><video src="../images/HSBC/hsbc-smart-intervention.mp4" width="706" height="1528" autoplay muted loop playsinline preload="auto" aria-label="Screen recording of the extra check after Make payment: pop-ups warn that the receiver’s account is new, was opened in a high-risk region, has been reported before, or that the payment looks suspicious"></video><span class="phone-island" aria-hidden="true"></span></div></div>
         </div>
-        <div class="phone-mock"><div class="iphone-13mini"><video src="../images/HSBC/hsbc-micro-tips.mp4" width="706" height="1528" autoplay muted loop playsinline preload="auto" aria-label="Screen recording: the user enters their Mobile Banking PIN on the number pad, a scam tip shows while the app logs in, then the home screen opens"></video><span class="phone-island" aria-hidden="true"></span></div></div>
-      </div>
-      <div class="fr">
-        <div class="ft">
-          <div class="ft-num">Feature 03</div>
-          <div class="ft-title">Quick Cancel from App Notification</div>
-          <div class="ft-desc">Allows users to cancel unauthorized transactions directly from the push notification without opening the app, minimizing the "Window of Opportunity" for scammers.</div>
+        <div class="fr" role="tabpanel" id="fpanel-2" aria-labelledby="ftab-2" hidden>
+          <div class="ft">
+            <div class="ft-num">Feature 02</div>
+            <div class="ft-title">Behavioral Micro-tips</div>
+            <div class="ft-desc">Visual cues that debunk specific scam tactics (like "Safe Account" scams) on the loading screen before a transaction is finalized.</div>
+          </div>
+          <div class="phone-mock"><div class="iphone-13mini"><video src="../images/HSBC/hsbc-micro-tips.mp4" width="706" height="1528" autoplay muted loop playsinline preload="auto" aria-label="Screen recording: the user enters their Mobile Banking PIN on the number pad, a scam tip shows while the app logs in, then the home screen opens"></video><span class="phone-island" aria-hidden="true"></span></div></div>
         </div>
-        <div class="phone-mock"><div class="iphone-13mini"><video src="../images/HSBC/hsbc-quick-cancel.mp4" width="706" height="1528" autoplay muted loop playsinline preload="auto" aria-label="Screen recording: a Money Out notification arrives on the iPhone home screen, the user taps Cancel, confirms cancelling the £100 payment in the app, sees it is cancelled and reports it as fraud"></video><span class="phone-island" aria-hidden="true"></span></div></div>
-      </div>
-      <div class="fr">
-        <div class="ft">
-          <div class="ft-num">Feature 04</div>
-          <div class="ft-title">Encouraging Lowering Transaction Limit</div>
-          <div class="ft-desc">Before the scam happens, we suggest the bank's scam prevention method in advance, instead of expecting the user to already know.</div>
+        <div class="fr" role="tabpanel" id="fpanel-3" aria-labelledby="ftab-3" hidden>
+          <div class="ft">
+            <div class="ft-num">Feature 03</div>
+            <div class="ft-title">Quick Cancel from App Notification</div>
+            <div class="ft-desc">Allows users to cancel unauthorized transactions directly from the push notification without opening the app, minimizing the "Window of Opportunity" for scammers.</div>
+          </div>
+          <div class="phone-mock"><div class="iphone-13mini"><video src="../images/HSBC/hsbc-quick-cancel.mp4" width="706" height="1528" autoplay muted loop playsinline preload="auto" aria-label="Screen recording: a Money Out notification arrives on the iPhone home screen, the user taps Cancel, confirms cancelling the £100 payment in the app, sees it is cancelled and reports it as fraud"></video><span class="phone-island" aria-hidden="true"></span></div></div>
         </div>
-        <div class="phone-mock"><div class="iphone-13mini"><img src="../images/HSBC/hsbc-daily-limit.png" width="704" height="1526" loading="lazy" alt="Confirmation screen after a £100 transfer: Thank You, the payment details, and a prompt to set a daily limit to stay safer, because a daily limit greatly reduces the risk of unauthorised transfers"><span class="phone-island" aria-hidden="true"></span></div></div>
+        <div class="fr" role="tabpanel" id="fpanel-4" aria-labelledby="ftab-4" hidden>
+          <div class="ft">
+            <div class="ft-num">Feature 04</div>
+            <div class="ft-title">Encouraging Lowering Transaction Limit</div>
+            <div class="ft-desc">Before the scam happens, we suggest the bank's scam prevention method in advance, instead of expecting the user to already know.</div>
+          </div>
+          <div class="phone-mock"><div class="iphone-13mini"><img src="../images/HSBC/hsbc-daily-limit.png" width="704" height="1526" loading="lazy" alt="Confirmation screen after a £100 transfer: Thank You, the payment details, and a prompt to set a daily limit to stay safer, because a daily limit greatly reduces the risk of unauthorised transfers"><span class="phone-island" aria-hidden="true"></span></div></div>
+        </div>
+        <div class="ftabs-nav">
+          <button type="button" data-step="-1"><span aria-hidden="true">←</span> Previous</button>
+          <span class="ftabs-count" aria-live="polite">1 / 4</span>
+          <button type="button" data-step="1">Next <span aria-hidden="true">→</span></button>
+        </div>
       </div>
     </section>
 
@@ -1074,145 +1058,35 @@ mark.hl-red { background:#F9D5D1; color:inherit; padding:1px 3px; border-radius:
       <div class="cat">User Persona</div>
       <div class="catchy" style="max-width:900px;">Digitally confident user whose risk emerges not from lack of skill, but from urgency, ambiguity, and time pressure.</div>
 
-      <div class="hp-personas">
-
-        <!-- Persona 1 -->
-        <div style="border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--white);">
-          <!-- Top: photo + metadata side by side -->
-          <div style="display:grid;grid-template-columns:120px 1fr;border-bottom:1px solid var(--border);">
-            <div class="hp-photo"><img src="../images/HSBC/persona-1.jpg" width="386" height="480" loading="lazy" alt="Persona photo: a woman in her 40s with shoulder-length hair, wearing a dark blazer"></div>
-            <div style="display:grid;grid-template-columns:auto 1fr;gap:5px 12px;align-items:baseline;padding:16px 20px;align-content:start;">
-              <span style="font-size:var(--cat);font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);">Age</span>
-              <span style="font-size:13px;font-weight:300;">44</span>
-              <span style="font-size:var(--cat);font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);">Occupation</span>
-              <span style="font-size:13px;font-weight:300;">Senior marketer</span>
-              <span style="font-size:var(--cat);font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);">Location</span>
-              <span style="font-size:13px;font-weight:300;">United Kingdom</span>
-              <span style="font-size:var(--cat);font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);line-height:1.5;">Tech Literate</span>
-              <span style="font-size:13px;font-weight:300;color:#C0430A;">Enough to download app and use it but not expert enough to customize greatly</span>
-            </div>
-          </div>
-          <!-- Bottom: Bio / Pain points / Needs -->
-          <div style="padding:20px 22px;display:flex;flex-direction:column;gap:18px;">
-            <div>
-              <div style="font-size:var(--body);font-weight:600;margin-bottom:8px;">Bio</div>
-              <ul style="list-style:disc;padding-left:18px;display:flex;flex-direction:column;gap:4px;">
-                <li style="font-size:13px;font-weight:300;line-height:1.6;">Use HSBC mainly</li>
-                <li style="font-size:13px;font-weight:300;line-height:1.6;">Busy career professional</li>
-                <li style="font-size:13px;font-weight:300;line-height:1.6;">Handles finances on the go</li>
-                <li style="font-size:13px;font-weight:300;line-height:1.6;">Proficient on using apps</li>
-                <li style="font-size:13px;font-weight:300;line-height:1.6;">Uses mobile banking for basics</li>
-              </ul>
-            </div>
-            <div>
-              <div style="font-size:var(--body);font-weight:600;margin-bottom:8px;">Pain points</div>
-              <ul style="list-style:disc;padding-left:18px;display:flex;flex-direction:column;gap:4px;">
-                <li style="font-size:13px;font-weight:300;line-height:1.6;">Inconvenient to manually cross-check numbers on the HSBC website or Googling</li>
-              </ul>
-            </div>
-            <div>
-              <div style="font-size:var(--body);font-weight:600;margin-bottom:8px;">Needs</div>
-              <ul style="list-style:disc;padding-left:18px;display:flex;flex-direction:column;gap:4px;">
-                <li style="font-size:13px;font-weight:300;line-height:1.6;">No clear moment to distinguish real from fake</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <!-- Persona 2 -->
-        <div style="border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--white);">
-          <!-- Top: photo + metadata side by side -->
-          <div style="display:grid;grid-template-columns:120px 1fr;border-bottom:1px solid var(--border);">
-            <div class="hp-photo"><img src="../images/HSBC/persona-2.jpg" width="240" height="320" loading="lazy" alt="Persona photo: a man around 30 in a plaid shirt, smiling at a new message on his phone"></div>
-            <div style="display:grid;grid-template-columns:auto 1fr;gap:5px 12px;align-items:baseline;padding:16px 20px;align-content:start;">
-              <span style="font-size:var(--cat);font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);">Age</span>
-              <span style="font-size:13px;font-weight:300;">30</span>
-              <span style="font-size:var(--cat);font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);">Occupation</span>
-              <span style="font-size:13px;font-weight:300;">Busy working professional</span>
-              <span style="font-size:var(--cat);font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);">Location</span>
-              <span style="font-size:13px;font-weight:300;">United Kingdom</span>
-              <span style="font-size:var(--cat);font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);line-height:1.5;">Tech Literate</span>
-              <span style="font-size:13px;font-weight:300;color:#C0430A;">High — confident with digital banking</span>
-            </div>
-          </div>
-          <!-- Bottom: Bio / Pain points / Needs -->
-          <div style="padding:20px 22px;display:flex;flex-direction:column;gap:18px;">
-            <div>
-              <div style="font-size:var(--body);font-weight:600;margin-bottom:8px;">Bio</div>
-              <ul style="list-style:disc;padding-left:18px;display:flex;flex-direction:column;gap:4px;">
-                <li style="font-size:13px;font-weight:300;line-height:1.6;">Experienced £10,000 loss from scam</li>
-                <li style="font-size:13px;font-weight:300;line-height:1.6;">After scam moved main bank from HSBC → Santander</li>
-                <li style="font-size:13px;font-weight:300;line-height:1.6;">Digitally comfortable with app</li>
-                <li style="font-size:13px;font-weight:300;line-height:1.6;">Manages finances independently and <span style="color:#C0430A;">frequently multitasks</span></li>
-                <li style="font-size:13px;font-weight:300;line-height:1.6;">Little clumsy</li>
-              </ul>
-            </div>
-            <div>
-              <div style="font-size:var(--body);font-weight:600;margin-bottom:8px;">Pain points</div>
-              <ul style="list-style:disc;padding-left:18px;display:flex;flex-direction:column;gap:4px;">
-                <li style="font-size:13px;font-weight:300;line-height:1.6;">OTP is misunderstood as protection rather than a vulnerability</li>
-              </ul>
-            </div>
-            <div>
-              <div style="font-size:var(--body);font-weight:600;margin-bottom:8px;">Needs</div>
-              <ul style="list-style:disc;padding-left:18px;display:flex;flex-direction:column;gap:4px;">
-                <li style="font-size:13px;font-weight:300;line-height:1.6;">Protection before irreversible actions (like inputting personal info on a real-like scam website)</li>
-                <li style="font-size:13px;font-weight:300;line-height:1.6;">Slow me down when I'm rushed by urgency</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
+      <div class="pt-wrap">
+        <table class="pt" style="--pt-accent:#C0430A" aria-label="Personas: a senior marketer aged 44 and a working professional aged 30">
+          <colgroup><col class="pt-lbl-col"><col><col></colgroup>
+          <thead>
+            <tr>
+              <td></td>
+              <th scope="col"><div class="pt-who"><img src="../images/HSBC/persona-1.jpg" width="386" height="480" alt="" loading="lazy"><div><b>Senior marketer, 44</b><span>HSBC customer · United Kingdom</span></div></div></th>
+              <th scope="col"><div class="pt-who"><img src="../images/HSBC/persona-2.jpg" width="240" height="320" alt="" loading="lazy"><div><b>Working professional, 30</b><span>Former HSBC customer · United Kingdom</span></div></div></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Tech literacy</th><td class="pt-hl">Enough to download and use the app, but not expert enough to customise it much</td><td class="pt-hl">High — confident with digital banking</td></tr>
+            <tr><th scope="row">Bio</th>
+              <td><ul class="pt-bio"><li>Uses HSBC mainly</li><li>Busy career professional</li><li>Handles finances on the go</li><li>Proficient at using apps</li><li>Uses mobile banking for basics</li></ul></td>
+              <td><ul class="pt-bio"><li>Lost £10,000 to a scam</li><li>After the scam, moved main bank from HSBC to Santander</li><li>Digitally comfortable with the app</li><li>Manages finances independently and <span class="pt-hl">frequently multitasks</span></li><li>A little clumsy</li></ul></td>
+            </tr>
+            <tr><th scope="row">Pain point</th>
+              <td><ul class="pt-bio"><li>Finds it inconvenient to cross-check numbers manually on the HSBC website or by Googling</li></ul></td>
+              <td><ul class="pt-bio"><li>OTP is misunderstood as protection rather than a vulnerability</li></ul></td>
+            </tr>
+            <tr><th scope="row">Needs</th>
+              <td><ul class="pt-bio pt-need"><li>A clear moment to tell real from fake</li></ul></td>
+              <td><ul class="pt-bio pt-need"><li>Protection before irreversible actions (like entering personal details on a convincing scam website)</li><li>Slow me down when I’m rushed by urgency</li></ul></td>
+            </tr>
+          </tbody>
+        </table>
       </div>
 
-      <div class="cat">User Journey 1</div>
-      <div class="catchy">Verifying suspicion came with too much friction</div>
-      <p>Scenario : User receives an SMS claiming suspicious activity or policy-related action try to check if this it is scam or not</p>
-      <!-- User journey 1: five stages, with "Verification Attempt" opened up into the four ways the user tried to verify -->
-      <figure class="uj" aria-label="User journey 1: from receiving a suspicious SMS to giving up on verifying it">
-        <ol class="uj-stages">
-          <li class="uj-stage"><img src="../images/HSBC/uj1-sms.png" width="100" height="156" alt="Phone showing a text message with a verification code"><span>Receive SMS</span></li>
-          <li class="uj-stage"><span>Thinking</span></li>
-          <li class="uj-stage"><span>Immediate Suspicion</span></li>
-          <li class="uj-stage is-open"><span>Verification Attempt</span></li>
-          <li class="uj-stage"><span>Outcome</span></li>
-        </ol>
-        <svg class="uj-zoom" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true">
-          <polyline points="0,9.5 64,9.5 66.5,0" /><polyline points="73.5,0 76,9.5 100,9.5" />
-        </svg>
-        <ol class="uj-steps">
-          <li class="uj-step">
-            <div class="uj-step-title">1. Ask via chatbot</div>
-            <div class="uj-shot"><img src="../images/HSBC/uj1-chatbot.png" width="161" height="342" alt="HSBC app chat: the user asks whether a number is HSBC’s, and the chatbot replies that it didn’t understand and offers common queries"></div>
-            <p class="uj-pain">Default AI cannot serve users instantly / Delayed human responses</p>
-          </li>
-          <li class="uj-step">
-            <div class="uj-step-title">2. Search in app</div>
-            <div class="uj-shot"><img src="../images/HSBC/uj1-app.png" width="535" height="350" alt="Three HSBC app screens: Library, then Fraud and security tips, then a long text page on latest scams, with arrows tracing the path between them"></div>
-            <p class="uj-pain">Hard-to-find UI paths and <span class="uj-red">text-heavy scam guidance</span> in the HSBC app</p>
-          </li>
-          <li class="uj-step">
-            <div class="uj-step-title">3. Search on Google</div>
-            <div class="uj-shot"><img src="../images/HSBC/uj1-google.png" width="472" height="340" alt="Google results for “hsbc official number in uk”: Companies House, the FCA register and Wikipedia appear before any official HSBC page"></div>
-            <p class="uj-pain">Need to scroll down to find the official HSBC site because <span class="uj-red">the top links are often irrelevant</span></p>
-          </li>
-          <li class="uj-step">
-            <div class="uj-step-title">4. Tired from the journey</div>
-            <div class="uj-shot"><img src="../images/HSBC/uj1-tired.jpg" width="483" height="600" alt="Illustration: a young person stopped on a busy London pavement with a tote bag and takeaway coffee, pressing a hand to their forehead while checking their phone as commuters rush past"></div>
-            <p class="uj-pain">User faces a <span class="uj-red">high cost of verifying</span> a suspicious number properly</p>
-          </li>
-        </ol>
-      </figure>
-      <div class="block-arrow" style="max-width:900px;">
-        <svg width="24" height="16" viewBox="0 0 24 16" xmlns="http://www.w3.org/2000/svg"><polygon points="0,0 24,0 12,16" fill="#888884"/></svg>
-      </div>
-      <div class="prob-block" style="max-width:900px;">
-        <div style="font-size:var(--cat);font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.45);margin-bottom:10px;">Initial Hypothesis 1</div>
-        <div style="font-size:var(--catchy);font-weight:600;letter-spacing:-0.01em;line-height:1.3;color:var(--white);margin-bottom:16px;">Verification becomes harder across fragmented touchpoints</div>
-        <p>When users try to verify a suspicious message, the information they need is spread across multiple touchpoints, including Google, the HSBC app, and the HSBC website. This fragmented experience increases cognitive load and makes users more vulnerable to mistakes under time pressure.</p>
-      </div>
-
-      <div class="cat" style="max-width:900px;">User Journey 2</div>
+      <div class="cat" style="max-width:900px;">User Journey</div>
       <div class="catchy" style="max-width:900px;">When users are busy or distracted, the current system intervenes too late.</div>
       <p style="max-width:900px;">Scenario : User receives an SMS claiming to be from HSBC and lost money from putting personal info to scammer while User was busy to hang out with his friend</p>
       <!-- User journey 2: a journey map table, stages across, thoughts / needs / pain points / opportunities down -->
@@ -1281,28 +1155,6 @@ mark.hl-red { background:#F9D5D1; color:inherit; padding:1px 3px; border-radius:
         </table>
       </div>
       </div>
-      <div class="block-arrow" style="max-width:900px;">
-        <svg width="24" height="16" viewBox="0 0 24 16" xmlns="http://www.w3.org/2000/svg"><polygon points="0,0 24,0 12,16" fill="#888884"/></svg>
-      </div>
-      <div class="prob-block" style="max-width:900px;">
-        <div style="font-size:var(--cat);font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.45);margin-bottom:10px;">Initial Hypothesis 2</div>
-        <div style="font-size:var(--catchy);font-weight:600;letter-spacing:-0.01em;line-height:1.3;color:var(--white);margin-bottom:16px;">Risk awareness may break down under pressure</div>
-        <p>Scam prevention currently depends too much on users recognizing risks on their own. But in urgent situations, people are less able to think clearly, making it difficult to rely on awareness alone. Users need more direct and timely support.</p>
-      </div>
-
-      <!-- HYPOTHESIS WRAP-UP -->
-      <div class="cat" style="max-width:900px;margin-top:48px;">Hypothesis Wrap-up</div>
-      <p style="max-width:900px;">Based on two user stories above again two hypothesis were declared, which get evaluate later in UTs.</p>
-      <div class="hyp-grid">
-        <div style="background:var(--white);border:1px solid var(--border);border-radius:10px;padding:24px 22px;">
-          <div style="font-size:var(--cat);font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;">Initial Hypothesis 1</div>
-          <div style="font-size:var(--catchy);font-weight:600;letter-spacing:-0.01em;line-height:1.3;color:var(--ink);">Verification becomes harder across fragmented touchpoints</div>
-        </div>
-        <div style="background:var(--white);border:1px solid var(--border);border-radius:10px;padding:24px 22px;">
-          <div style="font-size:var(--cat);font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;">Initial Hypothesis 2</div>
-          <div style="font-size:var(--catchy);font-weight:600;letter-spacing:-0.01em;line-height:1.3;color:var(--ink);">Risk awareness may break down under pressure</div>
-        </div>
-      </div>
 
     </section>
 
@@ -1314,48 +1166,11 @@ mark.hl-red { background:#F9D5D1; color:inherit; padding:1px 3px; border-radius:
       <div class="catchy">From user stories to ideas to a decision</div>
       <p>From 16 user stories, we generated 19 ideas. After scoring each one on feasibility, viability and desirability, we narrowed them down to <strong class="em-red">5 ideas to redesign</strong>.</p>
       <div class="ideas">
-        <ol class="idea-funnel" aria-label="16 user stories, then 19 ideas, then 5 ideas selected">
-          <li><b>16</b><span>User stories</span></li>
-          <li><b>19</b><span>Ideas</span></li>
-          <li class="is-final"><b>5</b><span>Ideas to redesign</span></li>
-        </ol>
-
-        <div class="idea-hrow">
-          <div class="idea-h">The 5 selected ideas and the user stories behind them</div>
-          <div class="aff-raw">
-            <button type="button" class="aff-raw-btn" aria-describedby="idea-score-pop">
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><rect x="1.5" y="2" width="11" height="10" rx="1.5" stroke="currentColor" stroke-width="1.3"/><path d="M1.5 5.5h11M1.5 9h11M5 5.5V12" stroke="currentColor" stroke-width="1.3"/></svg>
-              See how the ideas were scored
-            </button>
-            <div class="aff-raw-pop is-wide is-table" id="idea-score-pop" role="tooltip">
-              <div class="idea-pop-h">Scoring the ideas</div>
-              <div class="idea-sub">Each idea was rated from 1 to 5 on three criteria. The top 5 by average went forward.</div>
-              <div class="idea-wrap" role="region" aria-label="Idea evaluation matrix">
-              <table class="idea-matrix">
-                <thead><tr><th scope="col">Idea</th><th scope="col">Feasibility</th><th scope="col">Viability</th><th scope="col">Desirability</th><th scope="col">Average</th><th scope="col">Priority</th></tr></thead>
-                <tbody>
-                  <tr class="is-picked"><th scope="row"><span class="idea-id">N</span></th><td>5</td><td>5</td><td>5</td><td class="idea-avg">5.0</td><td class="idea-pr">Top priority (must-have)</td></tr>
-                  <tr class="is-picked"><th scope="row"><span class="idea-id">C</span></th><td>5</td><td>5</td><td>5</td><td class="idea-avg">5.0</td><td class="idea-pr">Top priority (must-have)</td></tr>
-                  <tr class="is-picked"><th scope="row"><span class="idea-id">A</span></th><td>5</td><td>5</td><td>4</td><td class="idea-avg">4.7</td><td class="idea-pr">Quick win</td></tr>
-                  <tr class="is-picked"><th scope="row"><span class="idea-id">F</span></th><td>5</td><td>3</td><td>5</td><td class="idea-avg">4.3</td><td class="idea-pr">Core experience (high value)</td></tr>
-                  <tr class="is-picked"><th scope="row"><span class="idea-id">S</span></th><td>5</td><td>4</td><td>4</td><td class="idea-avg">4.3</td><td class="idea-pr">Safe to adopt</td></tr>
-                  <tr class="idea-cut" aria-hidden="true"><td colspan="6"><span>Top 5 selected for redesign</span></td></tr>
-                  <tr><th scope="row"><span class="idea-id">E</span></th><td>5</td><td>3</td><td>4</td><td class="idea-avg">4.0</td><td class="idea-pr">Mid-term task</td></tr>
-                  <tr><th scope="row"><span class="idea-id">J</span></th><td>3</td><td>3</td><td>4</td><td class="idea-avg">3.3</td><td class="idea-pr">Needs detailed planning</td></tr>
-                  <tr><th scope="row"><span class="idea-id">H</span></th><td>4</td><td>1</td><td>5</td><td class="idea-avg">3.3</td><td class="idea-pr">Needs cost optimisation</td></tr>
-                  <tr><th scope="row"><span class="idea-id">B</span></th><td>2</td><td>2</td><td>3</td><td class="idea-avg">2.3</td><td class="idea-pr">Long-term review (low priority)</td></tr>
-                  <tr><th scope="row"><span class="idea-id">K</span></th><td>2</td><td>3</td><td>2</td><td class="idea-avg">2.3</td><td class="idea-pr">Low priority</td></tr>
-                  <tr><th scope="row"><span class="idea-id">R</span></th><td>2</td><td>2</td><td>2</td><td class="idea-avg">2.0</td><td class="idea-pr">Consider dropping</td></tr>
-                </tbody>
-              </table>
-              </div>
-            </div>
-          </div>
-        </div>
+        <div class="ideas-grid">
         <ol class="idea-rows">
           <li class="idea-row">
-            <div class="idea-story">
-              <span class="idea-user">User 2</span>
+            <div class="idea-story is-scammed">
+              <img class="idea-pin" src="../images/HSBC/persona-2.jpg" width="240" height="320" alt="" loading="lazy"><span class="idea-user">User 2 · Scammed</span>
               <p>As an HSBC customer, <b>I want</b> simple daily habits to prevent scams, <b>so that</b> I can protect myself with minimal effort.</p>
             </div>
             <span class="idea-arrow" aria-hidden="true"></span>
@@ -1363,13 +1178,12 @@ mark.hl-red { background:#F9D5D1; color:inherit; padding:1px 3px; border-radius:
               <span class="idea-id">N</span>
               <div class="idea-body">
                 <div class="idea-title">Tips on the loading and completion pages</div>
-                <ul><li>Micro-tips: when a user opens the transfer page, or while it loads, a short tip appears: “Did you know? Scammers often ask you to move money to a ‘safe account’. HSBC will never ask you to do this.”</li></ul>
               </div>
             </div>
           </li>
           <li class="idea-row">
-            <div class="idea-story">
-              <span class="idea-user">User 2</span>
+            <div class="idea-story is-scammed">
+              <img class="idea-pin" src="../images/HSBC/persona-2.jpg" width="240" height="320" alt="" loading="lazy"><span class="idea-user">User 2 · Scammed</span>
               <p>As an HSBC customer, <b>I want</b> to easily reduce or manage my daily transfer limit, <b>so that</b> even if I’m tricked, the loss is capped.</p>
             </div>
             <span class="idea-arrow" aria-hidden="true"></span>
@@ -1377,13 +1191,12 @@ mark.hl-red { background:#F9D5D1; color:inherit; padding:1px 3px; border-radius:
               <span class="idea-id">C</span>
               <div class="idea-body">
                 <div class="idea-title">Encourage lowering the daily transfer limit</div>
-                <ul><li>Show this prompt next to the features a user uses most</li><li>Let users set a lower limit, with a short explanation of why it helps</li></ul>
               </div>
             </div>
           </li>
           <li class="idea-row">
             <div class="idea-story">
-              <span class="idea-user">User 1</span>
+              <img class="idea-pin" src="../images/HSBC/persona-1.jpg" width="386" height="480" alt="" loading="lazy"><span class="idea-user">User 1 · Not scammed</span>
               <p>As an HSBC customer, <b>I want</b> to verify suspicious messages inside the official app or website, <b>so that</b> I can check whether it is real without clicking any links.</p>
             </div>
             <span class="idea-arrow" aria-hidden="true"></span>
@@ -1391,13 +1204,12 @@ mark.hl-red { background:#F9D5D1; color:inherit; padding:1px 3px; border-radius:
               <span class="idea-id">A</span>
               <div class="idea-body">
                 <div class="idea-title">Quick upload on the home page</div>
-                <ul><li>Verify a message by copy and paste, screenshot or forwarding</li><li>The app replies: Confirmed HSBC, Not from HSBC, or Can’t confirm, so treat it as suspicious</li></ul>
               </div>
             </div>
           </li>
           <li class="idea-row">
-            <div class="idea-story">
-              <span class="idea-user">User 2</span>
+            <div class="idea-story is-scammed">
+              <img class="idea-pin" src="../images/HSBC/persona-2.jpg" width="240" height="320" alt="" loading="lazy"><span class="idea-user">User 2 · Scammed</span>
               <p>As an HSBC customer, <b>I want</b> extra verification (a call-back or security questions) for large transfers, <b>so that</b> the bank can step in before the money leaves.</p>
             </div>
             <span class="idea-arrow" aria-hidden="true"></span>
@@ -1405,13 +1217,12 @@ mark.hl-red { background:#F9D5D1; color:inherit; padding:1px 3px; border-radius:
               <span class="idea-id">F</span>
               <div class="idea-body">
                 <div class="idea-title">Extra verification in an unusual context</div>
-                <ul><li>Triggered by a high amount, a new payee, a first-time destination, an unusual time, or a device the user does not normally use</li></ul>
               </div>
             </div>
           </li>
           <li class="idea-row">
-            <div class="idea-story">
-              <span class="idea-user">User 2</span>
+            <div class="idea-story is-scammed">
+              <img class="idea-pin" src="../images/HSBC/persona-2.jpg" width="240" height="320" alt="" loading="lazy"><span class="idea-user">User 2 · Scammed</span>
               <p>As an HSBC customer, <b>I want</b> the bank to step in before a risky transfer is completed, <b>so that</b> a potential loss is prevented before money leaves my account.</p>
             </div>
             <span class="idea-arrow" aria-hidden="true"></span>
@@ -1423,6 +1234,29 @@ mark.hl-red { background:#F9D5D1; color:inherit; padding:1px 3px; border-radius:
             </div>
           </li>
         </ol>
+        <div class="idea-score">
+              <div class="idea-pop-h">Scoring the ideas</div>
+              <div class="idea-wrap" role="region" aria-label="Idea evaluation matrix">
+              <table class="idea-matrix">
+                <thead><tr><th scope="col">Idea</th><th scope="col"><span>Feasibility</span></th><th scope="col"><span>Viability</span></th><th scope="col"><span>Desirability</span></th><th scope="col"><span>Average</span></th></tr></thead>
+                <tbody>
+                  <tr class="is-picked"><th scope="row"><span class="idea-id">N</span></th><td>5</td><td>5</td><td>5</td><td class="idea-avg">5.0</td></tr>
+                  <tr class="is-picked"><th scope="row"><span class="idea-id">C</span></th><td>5</td><td>5</td><td>5</td><td class="idea-avg">5.0</td></tr>
+                  <tr class="is-picked"><th scope="row"><span class="idea-id">A</span></th><td>5</td><td>5</td><td>4</td><td class="idea-avg">4.7</td></tr>
+                  <tr class="is-picked"><th scope="row"><span class="idea-id">F</span></th><td>5</td><td>3</td><td>5</td><td class="idea-avg">4.3</td></tr>
+                  <tr class="is-picked"><th scope="row"><span class="idea-id">S</span></th><td>5</td><td>4</td><td>4</td><td class="idea-avg">4.3</td></tr>
+                  <tr class="idea-cut" aria-hidden="true"><td colspan="5"><span>Top 5 selected for redesign</span></td></tr>
+                  <tr><th scope="row"><span class="idea-id">E</span></th><td>5</td><td>3</td><td>4</td><td class="idea-avg">4.0</td></tr>
+                  <tr><th scope="row"><span class="idea-id">J</span></th><td>3</td><td>3</td><td>4</td><td class="idea-avg">3.3</td></tr>
+                  <tr><th scope="row"><span class="idea-id">H</span></th><td>4</td><td>1</td><td>5</td><td class="idea-avg">3.3</td></tr>
+                  <tr><th scope="row"><span class="idea-id">B</span></th><td>2</td><td>2</td><td>3</td><td class="idea-avg">2.3</td></tr>
+                  <tr><th scope="row"><span class="idea-id">K</span></th><td>2</td><td>3</td><td>2</td><td class="idea-avg">2.3</td></tr>
+                  <tr><th scope="row"><span class="idea-id">R</span></th><td>2</td><td>2</td><td>2</td><td class="idea-avg">2.0</td></tr>
+                </tbody>
+              </table>
+              </div>
+        </div>
+        </div>
       </div>
       <div class="cat cat-idea">High-Fidelity Design for <span class="idea-id">C</span></div>
       <!-- HIGH-FIDELITY: the layouts explored for the confirmation screen, and the one that was picked (same height side by side) -->
@@ -1517,13 +1351,6 @@ mark.hl-red { background:#F9D5D1; color:inherit; padding:1px 3px; border-radius:
                 <p>Verify scam shows the gap. It scored 90, yet <strong class="em-red">its Q1 was only 2 out of 5</strong>. During the think-aloud, the participant said an “80% likely to be a scam” result was not convincing enough to trust, and their facial expression stayed indifferent throughout. So despite its high SUS score, the feature was judged unlikely to be used in real life, which is why it was the one feature tested again in the second round.</p>
               </div>
             </div>
-            <!-- UT1 conclusion: what the first round suggests about the first hypothesis -->
-            <div class="block-arrow" style="max-width:900px;">
-              <svg width="24" height="16" viewBox="0 0 24 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><polygon points="0,0 24,0 12,16" fill="#888884"/></svg>
-            </div>
-            <div class="prob-block" style="max-width:900px;margin-bottom:24px;">
-              <div style="font-size:var(--catchy);font-weight:600;letter-spacing:-0.01em;line-height:1.3;color:var(--white);text-align:center;">Initial Hypothesis 1 May Be Wrong</div>
-            </div>
           </div>
           <div class="fi-slide" role="group" aria-roledescription="slide" aria-label="2 of 2: Finding 02">
             <div class="ut-findings-block is-single">
@@ -1546,10 +1373,28 @@ mark.hl-red { background:#F9D5D1; color:inherit; padding:1px 3px; border-radius:
         <button type="button" class="fi-arrow is-prev" aria-label="Show Finding 01" hidden><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M11 4L6 9l5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <button type="button" class="fi-arrow is-next" aria-label="Show Finding 02"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M7 4l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
+      <!-- UT1 empathy map: what the first-round participant said, thought, did and felt -->
+      <div class="cat">First Round · Empathy Map</div>
+      <img class="ut-empathy" src="../images/HSBC/ut1-empathy-map.webp" width="2000" height="1306" loading="lazy" alt="Empathy map of a first-round participant around a photo of a smiling young man looking at his phone. Says: I already know this test is not a real scam; I don’t think I need this feature; why do I need to verify this again; I’m not doing anything suspicious; this feels like an unnecessary step; I can judge whether it’s a scam myself; why do I need to click more if I already know this is just a test. Thinks: I’m capable of spotting scams on my own; this feature is for people who are not sure; if there’s a real risk the bank should know; why spend extra time verifying something I already know; it is not hard to use, but am I going to use it frequently? No; there is little benefit in using it. Does: questions the need for additional verification; judges scam risk personally; questions the reliability of the 80% risk assessment; shows little reaction to the result; rates usability positively despite low willingness to use it. Feels: I am not going to get scammed again; indifferent towards preventive features; sceptical about probability-based warnings; unconvinced by the value of manual verification; frustrated by seemingly unnecessary security steps; reluctant to spend extra effort on prevention; a sense of control over their own financial decisions.">
+      <!-- UT1 → UT2: why the second round raised the urgency -->
+      <div class="catchy" style="margin-top:40px;">Is it user overconfidence or the testing environment?</div>
+      <div class="ut-bridge">
+        <div class="utb"><span class="utb-k">UT1 Finding</span><b>High usability, low willingness to use</b></div>
+        <span class="utb-arrow" aria-hidden="true"></span>
+        <div class="ut-bridge-or">
+          <div class="utb"><span class="utb-k">Possibility A</span>Users are overconfident in their ability to recognise scams.</div>
+          <i>or</i>
+          <div class="utb"><span class="utb-k">Possibility B</span>The testing environment does not create a realistic sense of risk.</div>
+        </div>
+        <span class="utb-arrow" aria-hidden="true"></span>
+        <div class="utb is-q"><span class="utb-k">Research Question for UT2</span><b>Would users behave differently if the threat felt more real and urgent?</b></div>
+        <span class="utb-arrow" aria-hidden="true"></span>
+        <div class="utb is-next"><span class="utb-k">UT2 — Redesign Testing</span>Test under a heightened sense of urgency.</div>
+      </div>
       <div class="cat">Second Round · Redesign Testing</div>
       <div class="catchy">More urgency, same rejection to verification function</div>
       <div class="ut-method">
-        <div class="ut-method-row"><span class="ut-mk">Aim</span><span class="ut-mv">To evaluate whether a more urgent flow would encourage users to use the scam verification feature. Also to check if hypothesis 1 is right.</span></div>
+        <div class="ut-method-row"><span class="ut-mk">Aim</span><span class="ut-mv">To evaluate whether a more urgent flow would encourage users to use the scam verification feature.</span></div>
         <div class="ut-method-row"><span class="ut-mk">Method</span><span class="ut-mv">Think aloud method and SUS · 45 minutes per person</span></div>
         <div class="ut-method-row"><span class="ut-mk">Who</span><span class="ut-mv">5 HSBC account holders (all did not get scammed)</span></div>
       </div>
@@ -1577,29 +1422,9 @@ mark.hl-red { background:#F9D5D1; color:inherit; padding:1px 3px; border-radius:
       <div class="cat" style="margin-top:48px;">UT Reflection</div>
       <p>Usability testing showed that the main issue was not simply the fragmented journey of verifying suspicious messages across multiple channels. More importantly, <mark class="hl-red">users were often unwilling to take extra steps to verify scams at all, even when urgency was increased.</mark> This revealed that the experience relied too heavily on users recognizing risk and acting on their own in moments of pressure.</p>
 
-      <div style="display:grid;grid-template-columns:1fr 40px 1fr;gap:16px;align-items:center;margin-top:24px;max-width:900px;">
-
-        <!-- Left: 2 stacked hypothesis blocks -->
-        <div style="display:flex;flex-direction:column;gap:12px;">
-          <div style="background:var(--white);border:1px solid var(--border);border-radius:10px;padding:20px 22px;">
-            <div style="font-size:var(--cat);font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;">Hypothesis 1 was invalidated</div>
-            <div style="font-size:var(--body);font-weight:300;line-height:1.7;color:var(--ink);">The fragmented journey itself was not the core issue.</div>
-          </div>
-          <div style="background:var(--white);border:1px solid var(--border);border-radius:10px;padding:20px 22px;">
-            <div style="font-size:var(--cat);font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;">Hypothesis 2 was validated</div>
-            <div style="font-size:var(--body);font-weight:300;line-height:1.7;color:var(--ink);">Under pressure, users' risk awareness broke down.</div>
-          </div>
-        </div>
-
-        <!-- Center: right-pointing triangle -->
-        <div style="display:flex;justify-content:center;align-items:center;">
-          <svg width="16" height="24" viewBox="0 0 16 24" xmlns="http://www.w3.org/2000/svg">
-            <polygon points="0,0 0,24 16,12" fill="#888884"/>
-          </svg>
-        </div>
-
-        <!-- Right: Final design direction block -->
-        <div style="background:var(--ink);border-radius:10px;padding:24px 22px;align-self:stretch;display:flex;flex-direction:column;justify-content:center;">
+      <div style="margin-top:24px;max-width:900px;">
+        <!-- Final design direction -->
+        <div style="background:var(--ink);border-radius:10px;padding:24px 22px;">
           <div style="font-size:var(--cat);font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.45);margin-bottom:10px;">Final Design Direction</div>
           <div style="font-size:var(--body);font-weight:300;line-height:1.8;color:rgba(255,255,255,0.85);">Instead of manual verification users could go through, give proactive warnings so users do not have to take extra steps but still remain safe.</div>
         </div>
@@ -1614,7 +1439,6 @@ mark.hl-red { background:#F9D5D1; color:inherit; padding:1px 3px; border-radius:
       <!-- Interactive prototype (prototypes/hsbc), embedded like the Earnify one in habitta.html -->
       <div class="cat" style="max-width:900px;">Prototype</div>
       <div class="catchy" style="max-width:900px;">Try it out yourself</div>
-      <p style="max-width:900px;">Click through it as you would on a phone. On desktop, the panel beside the phone jumps between three flows: logging on, with a scam tip while it loads (N); paying a new payee, with an extra check for an unusual payment (F) and a confirmation that suggests a daily limit (C); and cancelling an unknown payment straight from its notification (S).</p>
       <div class="proto-embed">
         <iframe src="../prototypes/hsbc/index.html?v=11" title="HSBC scam prevention interactive prototype" loading="lazy"></iframe>
       </div>
@@ -1890,5 +1714,6 @@ document.querySelectorAll('.aff-raw').forEach(raw => {
   document.addEventListener('pointerdown', e => { if (!raw.contains(e.target)) close(); });
 });
 </script>
+<script src="feature-tabs.js"></script>
 </body>
 </html>

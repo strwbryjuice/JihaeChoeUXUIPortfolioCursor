@@ -126,6 +126,45 @@ p.ph,p.placeholder{color:#C4C4C0;font-style:italic;}
 /* FEATURE ROWS (habitta: .fr / hsbc: .feature-row) */
 .fr,.feature-row{display:grid;grid-template-columns:1fr 320px;gap:32px;align-items:center;padding:32px 0;border-bottom:1px solid var(--border);}
 .fr:first-of-type,.feature-row:first-of-type{border-top:1px solid var(--border);}
+/* PERSONA TABLE (habitta, hsbc) — two personas compared in one table: a dark row with who they are, grey labels down
+   the left. On phones the table keeps its width and scrolls sideways inside its frame. --pt-accent is the page's colour */
+.pt-wrap { margin:16px 0 24px; max-width:900px; border:1px solid var(--border); border-radius:10px; overflow-x:auto; contain:inline-size; background:var(--white); }
+.pt { width:100%; min-width:720px; table-layout:fixed; border-collapse:collapse; font-size:14px; line-height:1.5; color:var(--ink); }
+.pt col.pt-lbl-col { width:132px; }
+.pt th, .pt td { padding:10px 16px; text-align:left; vertical-align:top; border-top:1px solid var(--border); }
+.pt td + td { border-left:1px solid var(--border); }
+.pt thead th, .pt thead td { padding:10px 16px; background:#111110; border:0; vertical-align:middle; }
+.pt tbody th { background:#E8E8E8; font-size:10px; font-weight:500; letter-spacing:0.14em; line-height:1.6; text-transform:uppercase; color:var(--muted); padding:12px 14px 10px; }
+.pt-who { display:flex; align-items:center; gap:12px; }
+.pt-who img { flex:none; width:44px; height:44px; border-radius:50%; object-fit:cover; object-position:50% 25%; }
+.pt-who b { display:block; font-size:18px; font-weight:500; line-height:1.3; color:#FFFFFF; }
+.pt-who span { display:block; font-size:12px; font-weight:400; color:rgba(255,255,255,.6); }
+.pt-quote { font-size:16px; font-style:italic; font-weight:400; line-height:1.4; color:#33332F; }
+.pt-bio { margin:0; padding:0; list-style:none; }
+.pt-bio li { position:relative; padding-left:18px; }
+.pt-bio li + li { margin-top:4px; }
+.pt-bio li::before { content:'—'; position:absolute; left:0; color:#A6A6A3; }
+/* pain point → need: every pair on its own three-column line, so the arrows and needs line up */
+.pt-pn { margin:0; padding:0; list-style:none; }
+.pt-pn li { display:grid; grid-template-columns:minmax(0,1fr) 14px minmax(0,1fr); column-gap:8px; }
+.pt-pn li + li { margin-top:5px; }
+.pt-pn i { font-style:normal; color:var(--muted); }
+.pt-pn b { font-weight:600; color:var(--pt-accent, #0350FD); }
+.pt-hl { color:var(--pt-accent, #0350FD); }
+.pt-need li { font-weight:600; color:var(--pt-accent, #0350FD); }
+/* FEATURE TABS — one feature at a time: a tab bar above, previous / next below */
+.ftabs{margin-top:8px;}
+/* contain: the row of tab names must not widen the page on phones; it scrolls sideways instead */
+.ftabs-bar{position:relative;display:flex;gap:28px;border-bottom:1px solid var(--border);overflow-x:auto;scrollbar-width:none;contain:inline-size;}
+.ftabs-bar::-webkit-scrollbar{display:none;}
+.ftabs-bar [role=tab]{flex:none;padding:0 0 12px;margin-bottom:-1px;border:0;border-bottom:2px solid transparent;background:none;font:inherit;font-size:11px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;white-space:nowrap;color:var(--muted);cursor:pointer;transition:color .2s,border-color .2s;}
+.ftabs-bar [role=tab]:hover{color:var(--ink);}
+.ftabs-bar [role=tab][aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink);}
+.ftabs .fr{border:0;}
+.ftabs [role=tabpanel][hidden]{display:none;}
+.ftabs-nav{display:flex;align-items:center;justify-content:space-between;padding-top:14px;border-top:1px solid var(--border);}
+.ftabs-nav button{display:inline-flex;align-items:center;gap:8px;padding:6px 0;border:0;background:none;font:inherit;font-size:11px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink);cursor:pointer;}
+.ftabs-count{font-size:11px;letter-spacing:0.12em;color:var(--muted);}
 /* habitta feature text */
 .ft{display:flex;flex-direction:column;gap:8px;}
 .ft-num{font-size:var(--cat);font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);}

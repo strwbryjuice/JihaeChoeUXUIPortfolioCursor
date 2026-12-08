@@ -5,8 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Earnify App — Jay Choe</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="casestudy.css?v=3">
+<link rel="stylesheet" href="casestudy.css?v=4">
 <style>
+/* SECTION SPACING — three times the shared 64px between sections; Overview → Keywords → next keep 64px, as does the last section */
+.section { margin-bottom:192px; }
+#overview, #keywords, #takeaway { margin-bottom:64px; }
 /* hero photo fills the 16:9 hero frame from casestudy.css */
 img.hero-img { display:block; height:auto; object-fit:cover; }
 
@@ -26,23 +29,7 @@ img.hero-img { display:block; height:auto; object-fit:cover; }
 #testing > *, #define > * { width:100%; }
 
 /* PROBLEM STATEMENT */
-/* PERSONA — photo fills its cell; quote under the details; bio with the key lines marked like the supporting articles */
-.persona-photo.has-img { position:relative; padding:0; }
-.persona-photo.has-img img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 25%; }
-/* details as a two-column table so every value starts on the same line */
-.persona-dl { display:grid; grid-template-columns:112px minmax(0,1fr); margin:0; }
-.persona-dl dt, .persona-dl dd { margin:0; padding:7px 0; border-bottom:1px solid var(--border); font-size:var(--body); line-height:1.5; }
-.persona-dl dt { font-weight:500; color:var(--ink); }
-.persona-dl dd { font-weight:300; }
-.persona-dl dt:first-of-type, .persona-dl dd:first-of-type { padding-top:0; }
-.persona-dl dt:last-of-type, .persona-dl dd:last-of-type { border-bottom:none; }
-.persona-quote { margin:8px 0 0; padding-top:16px; border-top:1px solid var(--border); font-size:18px; font-weight:500; line-height:1.45; color:var(--ink); }
-.persona-bio { padding:20px 24px 4px; border-bottom:1px solid var(--border); }
-.persona-bio .bl { margin:10px 0 16px; gap:4px; }
-.persona-bio mark, #takeaway mark { background:#CCDBFF; color:inherit; padding:0 3px; border-radius:2px; -webkit-box-decoration-break:clone; box-decoration-break:clone; }
-@media (max-width:768px) {
-  .persona-photo.has-img { min-height:0; aspect-ratio:1; max-width:200px; width:100%; margin:20px 0 0 28px; border:none; border-radius:8px; overflow:hidden; }
-}
+#takeaway mark { background:#CCDBFF; color:inherit; padding:0 3px; border-radius:2px; -webkit-box-decoration-break:clone; box-decoration-break:clone; }
 .ps-wrap { margin:32px 0 0; }
 /* method tables: the label column fits "Objective", so every value starts on the same line */
 .ut-mk { min-width:88px; }
@@ -51,11 +38,54 @@ img.hero-img { display:block; height:auto; object-fit:cover; }
 @media (max-width:768px) {
   .idea-row { grid-template-columns:minmax(0,1fr); }
 }
+/* RESEARCH FRAMEWORK — each Financial Foundations outcome (blue card) linked to the survey question and the interview
+   criteria built from it. One grid: outcome | 40px | survey | 12px | interview; the blue card is a box behind column 1.
+   Connector lines hang off the left of each box, so a row without a survey question uses an empty .rf-pass cell. */
+.rf-board { margin:20px 0; padding:24px; background:#FFFFFF; border:1px solid var(--border); border-radius:6px; }
+.rf { display:grid; grid-template-columns:minmax(0,0.97fr) 40px minmax(0,1fr) 12px minmax(0,1fr); grid-template-rows:auto repeat(5, auto) 6px; row-gap:10px; align-items:center; font-size:14px; line-height:1.45; }
+.rf-bg { grid-column:1; grid-row:1 / -1; align-self:stretch; background:#E6EEFF; border-radius:12px; }
+.rf-intro { grid-column:1; grid-row:1; padding:20px 16px 6px; }
+.rf-intro .rf-lbl { font-size:10px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:#0350FD; }
+.rf-intro .rf-name { margin-top:6px; font-size:15px; line-height:1.35; color:var(--ink); }
+.rf-intro .rf-src { margin-top:2px; font-size:12px; color:var(--muted); }
+.rf-intro .rf-lead { margin-top:12px; font-weight:600; color:var(--ink); }
+.rf-head { grid-row:1; align-self:start; padding-bottom:8px; border-bottom:1px solid var(--ink); font-size:16px; color:var(--ink); }
+.rf-head.is-survey { grid-column:3; }
+.rf-head.is-interview { grid-column:5; }
+.rf-out, .rf-q, .rf-pass { position:relative; }
+.rf-out { grid-column:1; margin:0 16px; padding:8px 12px; background:#FFFFFF; border-radius:6px; color:var(--ink); }
+.rf-q { padding:8px 12px; background:#F7F9FF; border:1px solid var(--border); border-radius:6px; color:var(--ink); }
+.rf-q.is-survey, .rf-pass { grid-column:3; }
+.rf-q.is-interview { grid-column:5; }
+.rf-q b { display:block; font-weight:600; color:#0350FD; }
+/* connectors: a dot on the outcome's right edge, a line to each box and a dot on its left edge */
+.rf-out::after, .rf-q::after { content:""; position:absolute; top:50%; width:7px; height:7px; margin-top:-3.5px; border-radius:50%; background:#0350FD; }
+.rf-out::after { right:-3.5px; }
+.rf-q::after { left:-4.5px; }
+.rf-q::before, .rf-pass::before { content:""; position:absolute; top:50%; height:1px; background:#0350FD; }
+.rf-q.is-survey::before { left:-57px; width:56px; }
+.rf-q.is-interview::before { left:-13px; width:12px; }
+.rf-pass { align-self:stretch; }
+.rf-pass::before { left:-56px; right:0; }
+.rf-k { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+@media (max-width:768px) {
+  /* one column: the framework intro, then each outcome with its survey question and interview criteria below it */
+  .rf-board { padding:16px; }
+  .rf { display:flex; flex-direction:column; align-items:stretch; gap:8px; }
+  .rf-bg, .rf-pass, .rf-out::after, .rf-q::after, .rf-q::before { display:none; }
+  .rf-intro { padding:16px; background:#E6EEFF; border-radius:10px; }
+  .rf-head { padding:0; border:0; font-size:13px; color:var(--muted); }
+  .rf-out { margin:16px 0 0; background:#E6EEFF; font-weight:600; }
+  .rf-k { position:static; width:auto; height:auto; overflow:visible; clip:auto; display:block; margin-bottom:2px; font-size:10px; font-weight:500; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted); }
+}
 /* DELIVER — design boards shown whole at content width */
 .deliver-img { display:block; width:100%; height:auto; margin:20px 0; border-radius:6px; }
 /* final illustrations: 6 x 2 on a white board like the Figma slide; each width = its Figma width ÷ 230 so the set keeps its relative scale */
 .illu-grid { display:grid; grid-template-columns:repeat(6, minmax(0, 1fr)); gap:40px 16px; align-items:center; justify-items:center; margin:20px 0; padding:40px 32px; background:#FFFFFF; border:1px solid var(--border); border-radius:6px; }
 .illu-grid img { display:block; height:auto; }
+/* the sketches behind three of them (Figma "Illustration Progress"), in a dropdown below the set */
+.illu-process { padding:24px; background:#FFFFFF; border:1px solid var(--border); border-radius:6px; }
+.illu-process img { display:block; width:100%; height:auto; }
 @media (max-width:600px) { .illu-grid { grid-template-columns:repeat(3, minmax(0, 1fr)); gap:28px 12px; padding:28px 16px; } }
 .ps-block { background:var(--ink); padding:48px; border-radius:12px; max-width:900px; width:100%; text-align:center; margin:0 auto; }
 .ps-block .ps-lbl { font-size:var(--cat); font-weight:500; letter-spacing:0.12em; color:rgba(255,255,255,0.4); text-transform:uppercase; margin-bottom:28px; }
@@ -70,11 +100,9 @@ img.hero-img { display:block; height:auto; object-fit:cover; }
   box-shadow:0 4px 20px rgba(0,0,0,0.35); pointer-events:none;
   background-repeat:no-repeat; z-index:10; overflow:hidden;
 }
-/* UT spreadsheet inside a finding's dropdown — hover zooms to the sheet's native size */
-.ut-data { display:block; max-width:none; border:1px solid var(--border); border-radius:6px; overflow:hidden; }
-.ut-data img { height:auto; }
-.ut-zoom-hint { position:absolute; right:10px; bottom:10px; padding:4px 8px; border-radius:4px; background:rgba(0,0,0,0.65); color:#fff; font-size:12px; font-weight:400; letter-spacing:0.04em; pointer-events:none; }
-@media (hover:none) { .ut-zoom-hint { display:none; } }
+/* UT spreadsheet inside a finding's dropdown, shown at column width (no zoom) */
+.ut-data { border:1px solid var(--border); border-radius:6px; overflow:hidden; }
+.ut-data img { display:block; width:100%; height:auto; }
 
 /* FEATURE VIDEO IN AN iPHONE 13 mini MOCKUP
    Body 64.2 x 131.5 mm with a 3.4 mm black border; screen 375 x 812 pt with 44 pt corners.
@@ -92,7 +120,7 @@ img.hero-img { display:block; height:auto; object-fit:cover; }
 @media (max-width:768px) { .phone-mock { width:200px; } }
 
 /* PROTOTYPE EMBED */
-.proto-block { display:flex; flex-direction:column; align-items:center; margin-top:32px; scroll-margin-top:80px; }
+.proto-block { display:flex; flex-direction:column; align-items:center; margin-top:128px; scroll-margin-top:80px; }
 .proto-block > * { width:100%; }
 .proto-embed { max-width:900px; height:clamp(600px, calc(100vh - 96px), 860px); background:#444444; border-radius:12px; overflow:hidden; margin:20px 0 16px; }
 .proto-embed iframe { display:block; width:100%; height:100%; border:0; }
@@ -144,12 +172,14 @@ img.hero-img { display:block; height:auto; object-fit:cover; }
 .bar-plot { display:flex; align-items:flex-end; height:150px; border-bottom:1px solid #C4C4C0; }
 .bar-col { position:relative; flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%; outline:none; }
 .bar-val { font-size:12px; font-weight:600; line-height:1; color:var(--ink); margin-bottom:6px; }
-.bar { width:24px; height:calc(var(--v) * 2%); background:#CCDBFF; border-radius:4px 4px 0 0; transition:opacity .15s; }
+.bar { width:24px; height:calc(var(--v) * var(--k, 2%)); background:#CCDBFF; border-radius:4px 4px 0 0; transition:opacity .15s; }
 .bar-col.is-key .bar { background:#0350FD; }
 .bar-col:hover .bar, .bar-col:focus-visible .bar { opacity:.75; }
-.bar-col::after { content:attr(data-tip); position:absolute; bottom:calc(var(--v) * 2% + 26px); left:50%; transform:translateX(-50%); width:max-content; max-width:140px; padding:6px 8px; border-radius:6px; background:var(--ink); color:#FFFFFF; font-size:11px; line-height:1.35; text-align:center; opacity:0; pointer-events:none; transition:opacity .15s; z-index:2; }
+.bar-col::after { content:attr(data-tip); position:absolute; bottom:calc(var(--v) * var(--k, 2%) + 26px); left:50%; transform:translateX(-50%); width:max-content; max-width:140px; padding:6px 8px; border-radius:6px; background:var(--ink); color:#FFFFFF; font-size:11px; line-height:1.35; text-align:center; opacity:0; pointer-events:none; transition:opacity .15s; z-index:2; }
 .bar-col:hover::after, .bar-col:focus-visible::after { opacity:1; }
 .bar-labels { display:flex; margin-top:8px; }
+.bar-sub { margin:6px 0 0; font-size:12px; line-height:1.4; color:var(--muted); }
+.bar-sub b { font-weight:400; color:#0350FD; }
 .bar-labels span { flex:1; padding:0 2px; text-align:center; font-size:11px; line-height:1.35; color:var(--muted); }
 /* donut: 27% vs the rest, 2px surface gap between the two arcs */
 .donut { position:relative; width:150px; margin:0 auto; }
@@ -177,36 +207,40 @@ img.hero-img { display:block; height:auto; object-fit:cover; }
 .dot-rows li.is-key .dot-line i.on { background:var(--ink); }
 .ov-shot { display:block; width:100%; height:auto; border:1px solid var(--border); border-radius:6px; }
 
-/* User story board: colour-coded epics with sticky notes, pin colour = who the story is for */
-.us-board-wrap { container-type:inline-size; }
-.us-board { padding:24px; background:var(--white); border:1px solid var(--border); border-radius:12px; }
-.us-legend { display:flex; justify-content:flex-end; gap:16px; margin-bottom:16px; font-size:11px; color:var(--muted); }
-.us-legend span { display:inline-flex; align-items:center; gap:6px; }
-.us-legend i { font-style:normal; font-size:14px; line-height:1; }
-.us-grid { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:32px 12px; align-items:start; }
-.us-group { grid-column:span var(--n); }
-.us-head { background:var(--c); padding:9px 12px; border-radius:4px; font-size:12px; font-weight:500; line-height:1.3; text-align:center; color:var(--ink); }
-/* group head: the pillar it became, then the original user story group */
-.us-head b { display:block; font-weight:600; }
-.us-head span { display:block; margin-top:2px; font-size:11px; font-weight:400; color:rgba(17,17,16,0.68); }
-.us-note { margin:0 0 12px; font-size:13px; line-height:1.5; color:var(--muted); }
-.us-note b { font-weight:500; color:var(--ink); }
-.us-cards { list-style:none; margin:22px 0 0; padding:0; display:grid; grid-template-columns:repeat(var(--n), minmax(0,1fr)); gap:26px 12px; }
-/* each sticky note is a lighter tint of its pillar colour (--c on the group) */
-.us-card { position:relative; padding:22px 14px 16px; background:#DCDCDA; background:color-mix(in srgb, var(--c) 50%, #fff); border-radius:2px; font-size:12px; line-height:1.5; color:var(--ink); }
-/* who the story belongs to: an emoji pinned to the top of each note, and the same emoji in the legend */
-.us-card::before { position:absolute; top:0; left:50%; transform:translate(-50%,-50%); font-size:20px; line-height:1; }
-.us-card.teen::before, .us-legend .teen::before { content:'👧'; }
-.us-card.parent::before, .us-legend .parent::before { content:'👱'; }
-.us-card b { display:block; margin-bottom:4px; font-weight:600; }
-.us-card span { display:block; margin-top:4px; }
-@container (max-width:640px) {
-  .us-board { padding:20px 16px; }
-  .us-grid { grid-template-columns:minmax(0,1fr); }
-  .us-group { grid-column:auto; }
-  .us-cards { grid-template-columns:repeat(2, minmax(0,1fr)); }
-}
-@container (max-width:380px) { .us-cards { grid-template-columns:minmax(0,1fr); } }
+/* USER STORIES — the Figma sticky-note board: one column per pillar (--c header colour, --n note colour), notes two to a
+   row with an emoji for who the story is for. Columns go 4 → 2 → 1 as the board narrows */
+.usb { container-type:inline-size; position:relative; max-height:640px; overflow:hidden; margin:20px 0; padding:20px 16px; background:var(--white); border:1px solid var(--border); border-radius:12px; }
+/* like the slide: the board is cut off part-way into the fourth row of notes and fades out to white */
+.usb::after { content:""; position:absolute; left:0; right:0; bottom:0; height:120px; background:linear-gradient(rgba(255,255,255,0), #FFFFFF 85%); pointer-events:none; }
+.usb-legend { display:flex; justify-content:flex-end; gap:16px; margin-bottom:14px; font-size:12px; color:var(--muted); }
+.usb-legend span { display:inline-flex; align-items:center; gap:6px; }
+.usb-legend span::before, .usb-notes li::before { font-size:14px; line-height:1; }
+.usb-cols { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:28px 10px; align-items:start; }
+.usb-head { padding:7px 4px; background:var(--c); border-radius:2px; font-size:10.5px; font-weight:600; line-height:1.3; text-align:center; white-space:nowrap; color:var(--ink); }
+.usb-lbl { margin:14px 0 0; font-size:9px; font-weight:600; letter-spacing:0.04em; line-height:1.3; text-transform:uppercase; color:var(--muted); }
+.usb-notes { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:18px 6px; margin:14px 0 0; padding:0; list-style:none; }
+.usb-notes li { position:relative; aspect-ratio:1.1; padding:14px 8px 8px; background:var(--n); box-shadow:0 2px 3px rgba(17,17,16,.12); font-size:10.5px; line-height:1.4; color:var(--ink); }
+.usb-notes li:nth-child(3n+1) { transform:rotate(-0.6deg); }
+.usb-notes li:nth-child(3n+2) { transform:rotate(0.5deg); }
+.usb-notes li::before { position:absolute; top:0; left:50%; transform:translate(-50%,-50%); }
+.usb-legend .teen::before, .usb-notes .teen::before { content:'👧'; }
+.usb-legend .guardian::before, .usb-notes .guardian::before { content:'👱'; }
+.usb-notes b { font-weight:600; }
+/* 840px: below it the longest pillar name no longer fits on one line in a quarter column */
+@container (max-width:840px) { .usb-cols { grid-template-columns:repeat(2, minmax(0,1fr)); } .usb-notes li { font-size:11.5px; } }
+@container (max-width:420px) { .usb-cols { grid-template-columns:minmax(0,1fr); } }
+/* hovering a pillar card fills it with its pillar colour and veils the other three columns of the board (card n ↔ column n) */
+.pillar-card { transition:background .2s; }
+.pillar-card:hover { background:var(--c, var(--white)); }
+.pillar-card > * { transition:color .2s; }
+/* Pillar 04's blue is too dark for the grey and black text, so its text turns white while it is highlighted */
+.pillar-card.is-dark:hover > * { color:#FFFFFF; }
+.usb-cols > div { position:relative; }
+.usb-cols > div::after { content:""; position:absolute; inset:-12px -4px -4px; z-index:1; background:rgba(255,255,255,.72); opacity:0; transition:opacity .2s; pointer-events:none; }
+.pillar-grid:has(> :nth-child(1):hover) ~ .usb .usb-cols > :not(:nth-child(1))::after,
+.pillar-grid:has(> :nth-child(2):hover) ~ .usb .usb-cols > :not(:nth-child(2))::after,
+.pillar-grid:has(> :nth-child(3):hover) ~ .usb .usb-cols > :not(:nth-child(3))::after,
+.pillar-grid:has(> :nth-child(4):hover) ~ .usb .usb-cols > :not(:nth-child(4))::after { opacity:1; }
 
 /* Supporting articles: screenshots with the key lines marked like a highlighter pen */
 /* one row: each column is sized by its screenshot's width ÷ height (585×412, 655×322, 319×294), so all three show at the same height */
@@ -294,6 +328,7 @@ img.hero-img { display:block; height:auto; object-fit:cover; }
   <ul class="toc-list">
     <li><a href="#overview" class="active">Project Overview</a></li>
     <li><a href="#keywords">Keywords</a></li>
+    <li><a href="#business-objective">Business Objective</a></li>
     <li><a href="#features">Main Features</a></li>
     <li><a href="#discover">Discover</a></li>
     <li><a href="#define">Define</a></li>
@@ -301,7 +336,6 @@ img.hero-img { display:block; height:auto; object-fit:cover; }
     <li><a href="#deliver">Deliver</a></li>
     <li><a href="#testing">Usability Testing</a></li>
     <li><a href="#prototype">Prototype</a></li>
-    <li><a href="#business-objective">Business Objective</a></li>
     <li><a href="#takeaway">Takeaway</a></li>
   </ul>
 </aside>
@@ -338,13 +372,87 @@ img.hero-img { display:block; height:auto; object-fit:cover; }
     </div>
   </section>
 
+  <!-- BUSINESS OBJECTIVE -->
+  <section class="section" id="business-objective">
+    <div class="mid-title">Business Objective</div>
+
+    <!-- Diagram wrapper -->
+    <div style="margin-top:8px;">
+
+      <!-- 3-col 2-row grid: same row height = dividers align -->
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:auto auto;column-gap:12px;row-gap:0;">
+        <!-- Row 1 top cells -->
+        <div style="background:var(--white);border-radius:12px 12px 0 0;padding:24px 22px 20px;">
+          <div style="font-size:var(--cat);font-weight:500;letter-spacing:0.12em;color:rgba(0,0,0,0.5);margin-bottom:12px;">01</div>
+          <div style="font-size:var(--catchy);font-weight:700;color:#111110;line-height:1.25;margin-bottom:8px;">Market Expansion</div>
+          <div style="font-size:14px;font-weight:400;color:rgba(0,0,0,0.6);line-height:1.5;">Capturing the niche market</div>
+        </div>
+        <div style="background:var(--white);border-radius:12px 12px 0 0;padding:24px 22px 20px;">
+          <div style="font-size:var(--cat);font-weight:500;letter-spacing:0.12em;color:rgba(0,0,0,0.5);margin-bottom:12px;">02</div>
+          <div style="font-size:var(--catchy);font-weight:700;color:#111110;line-height:1.25;margin-bottom:8px;">User Retention</div>
+          <div style="font-size:14px;font-weight:400;color:rgba(0,0,0,0.6);line-height:1.5;">Early brand loyalty</div>
+        </div>
+        <div style="background:var(--white);border-radius:12px 12px 0 0;padding:24px 22px 20px;">
+          <div style="font-size:var(--cat);font-weight:500;letter-spacing:0.12em;color:rgba(0,0,0,0.5);margin-bottom:12px;">03</div>
+          <div style="font-size:var(--catchy);font-weight:700;color:#111110;line-height:1.25;margin-bottom:8px;">Social Impact</div>
+          <div style="font-size:14px;font-weight:400;color:rgba(0,0,0,0.6);line-height:1.5;">Financial resilience</div>
+        </div>
+        <!-- Row 2 bottom cells -->
+        <div style="background:var(--white);border-radius:0 0 12px 12px;padding:0 22px 24px;">
+          <div style="height:1px;background:rgba(0,0,0,0.12);margin-bottom:20px;"></div>
+          <div style="font-size:var(--body);font-weight:400;color:#111110;line-height:1.5;margin-bottom:4px;">Target segment</div>
+          <div style="font-size:var(--body);font-weight:400;color:#111110;line-height:1.5;margin-bottom:4px;">Ages 14–16</div>
+          <div style="font-size:var(--body);font-weight:400;color:#111110;line-height:1.5;">Underserved youth market</div>
+        </div>
+        <div style="background:var(--white);border-radius:0 0 12px 12px;padding:0 22px 24px;">
+          <div style="height:1px;background:rgba(0,0,0,0.12);margin-bottom:20px;"></div>
+          <div style="font-size:var(--body);font-weight:400;color:#111110;line-height:1.5;margin-bottom:4px;">Transition journey</div>
+          <div style="font-size:var(--body);font-weight:400;color:#111110;line-height:1.5;margin-bottom:4px;">Monitored → Independent</div>
+          <div style="font-size:var(--body);font-weight:400;color:#111110;line-height:1.5;">Saving to banking</div>
+        </div>
+        <div style="background:var(--white);border-radius:0 0 12px 12px;padding:0 22px 24px;">
+          <div style="height:1px;background:rgba(0,0,0,0.12);margin-bottom:20px;"></div>
+          <div style="font-size:var(--body);font-weight:400;color:#111110;line-height:1.5;margin-bottom:4px;">Long-term outcome</div>
+          <div style="font-size:var(--body);font-weight:400;color:#111110;line-height:1.5;margin-bottom:4px;">Reduce debt dependency</div>
+          <div style="font-size:var(--body);font-weight:400;color:#111110;line-height:1.5;">Next generation resilience</div>
+        </div>
+      </div>
+
+      <!-- Arrow 2 -->
+      <div style="display:flex;justify-content:center;padding:20px 0 16px;">
+        <svg width="20" height="13" viewBox="0 0 24 16"><polygon points="0,0 24,0 12,16" fill="#888884"/></svg>
+      </div>
+
+      <!-- Conclusion -->
+      <div style="background:#191919;border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:32px 36px;text-align:center;">
+        <div style="font-size:13px;font-weight:400;color:rgba(255,255,255,0.4);letter-spacing:0.06em;margin-bottom:12px;">Growth · Loyalty · Impact</div>
+        <div style="font-size:var(--catchy);font-weight:600;color:#FFFFFF;line-height:1.4;">Building the financial foundation for the next generation</div>
+      </div>
+
+    </div>
+
+  </section>
+
   <!-- FEATURES -->
   <section class="section" id="features">
     <div class="mid-title">Main Features</div>
-    <div class="fr"><div class="ft"><div class="ft-num">Feature 01</div><div class="ft-title">Adaptive Budgeting for Irregular Income</div><div class="ft-desc">A system that allows teens to manage fragmental income or irregular allowances without overspending, including "save-before-spend" mechanisms.</div></div><div class="phone-mock"><div class="iphone-13mini"><video src="../images/Habitta/earnify-adaptive-budgeting.mp4" width="700" height="1514" autoplay muted loop playsinline preload="auto" aria-label="Screen recording: after a missed saving day for the Nintendo goal, Penny reassures the teen and offers two options, saving double tomorrow or delaying the deadline by a day, and the teen chooses to save double"></video></div></div></div>
-    <div class="fr"><div class="ft"><div class="ft-num">Feature 02</div><div class="ft-title">Guidance-Teen Financial Dashboard</div><div class="ft-desc">A space for voluntary discussion and transparency where parents can view saving progress and provide positive feedback without "nagging" or causing stress.</div></div><div class="phone-mock"><div class="iphone-13mini"><video src="../images/Habitta/earnify-dashboard.mp4" width="700" height="1514" autoplay muted loop playsinline preload="auto" aria-label="Screen recording of the Earnify teen dashboard: the Insight tab with money left this month and shared budgets, then the Spending tab with recent transactions"></video></div></div></div>
-    <div class="fr"><div class="ft"><div class="ft-num">Feature 03</div><div class="ft-title">Goal with Occasional Encouragement</div><div class="ft-desc">For specific short-term (e.g., a laptop) and long-term goals to provide a sense of achievement.</div></div><div class="phone-mock"><div class="iphone-13mini"><video src="../images/Habitta/earnify-occasional-encouragement.mp4" width="700" height="1514" autoplay muted loop playsinline preload="auto" aria-label="Screen recording: Penny checks in on the Nintendo goal, asking what was hardest to save for this week, and later celebrates 15 days of saving in a row and asks for the teen’s tips"></video></div></div></div>
-    <div class="fr"><div class="ft"><div class="ft-num">Feature 04</div><div class="ft-title">Dialogue Before Invest</div><div class="ft-desc">Instead of just buying a commodity, teens must talk with AI and explain why they decided to invest — a human-in-the-loop safety guardrail.</div></div><div class="phone-mock"><div class="iphone-13mini"><video src="../images/Habitta/earnify-dialogue-before-invest.mp4" width="700" height="1514" autoplay muted loop playsinline preload="auto" aria-label="Screen recording: before buying, the teen starts a money talk with Penny, answers five questions about a company, then chooses what to buy and sees the updated pocket"></video></div></div></div>
+    <div class="ftabs">
+      <div class="ftabs-bar" role="tablist" aria-label="Main features">
+        <button type="button" role="tab" id="ftab-1" aria-controls="fpanel-1" aria-selected="true">Adaptive Budgeting</button>
+        <button type="button" role="tab" id="ftab-2" aria-controls="fpanel-2" aria-selected="false" tabindex="-1">Financial Dashboard</button>
+        <button type="button" role="tab" id="ftab-3" aria-controls="fpanel-3" aria-selected="false" tabindex="-1">Goal Encouragement</button>
+        <button type="button" role="tab" id="ftab-4" aria-controls="fpanel-4" aria-selected="false" tabindex="-1">Dialogue Before Invest</button>
+      </div>
+      <div class="fr" role="tabpanel" id="fpanel-1" aria-labelledby="ftab-1"><div class="ft"><div class="ft-num">Feature 01</div><div class="ft-title">Adaptive Budgeting for Irregular Income</div><div class="ft-desc">A system that allows teens to manage fragmental income or irregular allowances without overspending, including "save-before-spend" mechanisms.</div></div><div class="phone-mock"><div class="iphone-13mini"><video src="../images/Habitta/earnify-adaptive-budgeting.mp4" width="700" height="1514" autoplay muted loop playsinline preload="auto" aria-label="Screen recording: after a missed saving day for the Nintendo goal, Penny reassures the teen and offers two options, saving double tomorrow or delaying the deadline by a day, and the teen chooses to save double"></video></div></div></div>
+      <div class="fr" role="tabpanel" id="fpanel-2" aria-labelledby="ftab-2" hidden><div class="ft"><div class="ft-num">Feature 02</div><div class="ft-title">Guidance-Teen Financial Dashboard</div><div class="ft-desc">A space for voluntary discussion and transparency where parents can view saving progress and provide positive feedback without "nagging" or causing stress.</div></div><div class="phone-mock"><div class="iphone-13mini"><video src="../images/Habitta/earnify-dashboard.mp4" width="700" height="1514" autoplay muted loop playsinline preload="auto" aria-label="Screen recording of the Earnify teen dashboard: the Insight tab with money left this month and shared budgets, then the Spending tab with recent transactions"></video></div></div></div>
+      <div class="fr" role="tabpanel" id="fpanel-3" aria-labelledby="ftab-3" hidden><div class="ft"><div class="ft-num">Feature 03</div><div class="ft-title">Goal with Occasional Encouragement</div><div class="ft-desc">For specific short-term (e.g., a laptop) and long-term goals to provide a sense of achievement.</div></div><div class="phone-mock"><div class="iphone-13mini"><video src="../images/Habitta/earnify-occasional-encouragement.mp4" width="700" height="1514" autoplay muted loop playsinline preload="auto" aria-label="Screen recording: Penny checks in on the Nintendo goal, asking what was hardest to save for this week, and later celebrates 15 days of saving in a row and asks for the teen’s tips"></video></div></div></div>
+      <div class="fr" role="tabpanel" id="fpanel-4" aria-labelledby="ftab-4" hidden><div class="ft"><div class="ft-num">Feature 04</div><div class="ft-title">Dialogue Before Invest</div><div class="ft-desc">Instead of just buying a commodity, teens must talk with AI and explain why they decided to invest — a human-in-the-loop safety guardrail.</div></div><div class="phone-mock"><div class="iphone-13mini"><video src="../images/Habitta/earnify-dialogue-before-invest.mp4" width="700" height="1514" autoplay muted loop playsinline preload="auto" aria-label="Screen recording: before buying, the teen starts a money talk with Penny, answers five questions about a company, then chooses what to buy and sees the updated pocket"></video></div></div></div>
+      <div class="ftabs-nav">
+        <button type="button" data-step="-1"><span aria-hidden="true">←</span> Previous</button>
+        <span class="ftabs-count" aria-live="polite">1 / 4</span>
+        <button type="button" data-step="1">Next <span aria-hidden="true">→</span></button>
+      </div>
+    </div>
   </section>
 
   <!-- DISCOVER -->
@@ -535,6 +643,36 @@ img.hero-img { display:block; height:auto; object-fit:cover; }
         <p>Teens fall in the gap</p>
       </div>
     </div>
+    <div class="cat">Research Framework</div>
+    <div class="catchy">How survey and interview questions are formed</div>
+    <p>Each outcome of a meaningful financial education in the Financial Foundations report became a survey question, an interview criterion, or both.</p>
+    <div class="rf-board">
+      <div class="rf">
+        <div class="rf-bg" aria-hidden="true"></div>
+        <div class="rf-intro">
+          <div class="rf-lbl">Framework</div>
+          <div class="rf-name">UK Children and Young People’s Financial Wellbeing Survey: Financial Foundations</div>
+          <div class="rf-src">Money and Pensions Service, June 2023</div>
+          <div class="rf-lead">A meaningful financial education leads to</div>
+        </div>
+        <div class="rf-head is-survey">Survey · 9 teens, 26 parents</div>
+        <div class="rf-head is-interview">Interview criteria · 6 teens</div>
+        <div class="rf-out" style="grid-row:2">Confidence, less money anxiety</div>
+        <div class="rf-q is-survey" style="grid-row:2"><span class="rf-k">Survey</span>What parents think causes teens’ money anxiety<b>17 of 26 parents: lack of knowledge</b></div>
+        <div class="rf-out" style="grid-row:3">Saving regularly</div>
+        <div class="rf-q is-survey" style="grid-row:3"><span class="rf-k">Survey</span>Always set money aside for goals<b>3 of 9 teens</b></div>
+        <div class="rf-q is-interview" style="grid-row:3"><span class="rf-k">Interview criteria</span>5a Saving habit<br>5b Saving rate</div>
+        <div class="rf-out" style="grid-row:4">A bank account they use</div>
+        <div class="rf-pass" style="grid-row:4" aria-hidden="true"></div>
+        <div class="rf-q is-interview" style="grid-row:4"><span class="rf-k">Interview criteria</span>4 Know bank account type</div>
+        <div class="rf-out" style="grid-row:5">Open to talk about money</div>
+        <div class="rf-q is-survey" style="grid-row:5"><span class="rf-k">Survey</span>Parental money guidance at least weekly<b>5 of 7 teens aged 14–16</b></div>
+        <div class="rf-q is-interview" style="grid-row:5"><span class="rf-k">Interview criteria</span>3 Willing to discuss saving with parents</div>
+        <div class="rf-out" style="grid-row:6">Everyday money skills</div>
+        <div class="rf-q is-survey" style="grid-row:6"><span class="rf-k">Survey</span>Saving or investing goals<b>8 of 9 teens</b></div>
+        <div class="rf-q is-interview" style="grid-row:6"><span class="rf-k">Interview criteria</span>1 Budget proactively<br>6 Effective spending<br>7–8 Short and long goals</div>
+      </div>
+    </div>
     <div class="cat">Overview of Survey and Interview</div>
     <div class="catchy">Targeting the ages from 14 to 16.</div>
     <p>Seven of the nine teens surveyed were aged 14–16, giving us more insight into this group than other ages. Within this group, all had saving or investing goals, but only three always set money aside for them. Five also received parental money guidance at least weekly. Combined with desk research on developing financial independence during adolescence, these findings informed our choice of ages 14–16 as the initial design focus.</p>
@@ -573,11 +711,17 @@ img.hero-img { display:block; height:auto; object-fit:cover; }
           <p class="bg-card-src">Source: Teen survey (Google Forms, 9 teens)</p>
         </figure>
         <figure class="bg-card">
-          <figcaption class="bg-card-title">Desk research</figcaption>
+          <figcaption class="bg-card-title">Preferred age to start financial education</figcaption>
+          <p class="bar-sub">would start between <b>11 and 18</b></p>
           <div class="bg-card-body">
-            <img class="ov-shot" src="../images/Habitta/desk-cfpb-teens-young-adults.jpg" width="700" height="406" alt="CFPB page 'Teenagers and young adults': teens start to earn money and make decisions on their own, and adult supervision, guidance and feedback can help them navigate successfully" loading="lazy">
+            <div class="bar-plot" style="--k:1.5%">
+              <div class="bar-col" style="--v:8" tabindex="0" aria-label="10 and under: 8%" data-tip="8% would start at 10 and under"><span class="bar-val">8%</span><span class="bar"></span></div>
+              <div class="bar-col is-key" style="--v:29" tabindex="0" aria-label="11–14: 29%" data-tip="29% would start at 11–14"><span class="bar-val">29%</span><span class="bar"></span></div>
+              <div class="bar-col is-key" style="--v:56" tabindex="0" aria-label="15–18: 56%" data-tip="56% would start at 15–18"><span class="bar-val">56%</span><span class="bar"></span></div>
+            </div>
+            <div class="bar-labels" aria-hidden="true"><span>10 and under</span><span>11–14</span><span>15–18</span></div>
           </div>
-          <p class="bg-card-src">Source: Consumer Financial Protection Bureau (CFPB), Money as You Grow</p>
+          <p class="bg-card-src">Source: Young Persons’ Money Index 2023/24, p.28</p>
         </figure>
       </div>
     </div>
@@ -699,98 +843,30 @@ img.hero-img { display:block; height:auto; object-fit:cover; }
   <section class="section" id="define">
     <div class="mid-title">Define</div>
     <div class="cat">Persona</div>
-    <div class="persona" style="max-width:900px;">
-      <div class="persona-top">
-        <div class="persona-photo has-img"><img src="../images/Habitta/persona-ethan.jpg" width="254" height="289" alt="Persona photo of Ethan, a teenage boy in a grey hoodie" loading="lazy"></div>
-        <div class="persona-info">
-          <dl class="persona-dl">
-            <dt>Name</dt><dd>Ethan</dd>
-            <dt>Age</dt><dd>15 years old</dd>
-            <dt>Gender</dt><dd>Male</dd>
-            <dt>Location</dt><dd>Living with his parents in Chiswick, London</dd>
-            <dt>Education</dt><dd>Year 11 student at a local secondary school, preparing for his GCSEs</dd>
-          </dl>
-          <p class="persona-quote">“I know saving and budgeting are important, but they’re hard to put into practice.”</p>
-        </div>
-      </div>
-      <div class="persona-bio">
-        <div class="p-header">Bio</div>
-        <ul class="bl">
-          <li>Wants to save money, but <mark>his irregular allowance makes it harder to save</mark>.</li>
-          <li>Eager to make money.</li>
-          <li>Has a decent relationship with his parents, but not close enough for long conversations about money.</li>
-          <li><mark>Has no long-term goal</mark> for his savings.</li>
-          <li>Previously saved around £500 to buy his laptop, but has struggled to save since.</li>
-          <li><mark>Does not write his own budget.</mark></li>
-        </ul>
-      </div>
-      <div class="persona-bottom">
-        <div class="p-col">
-          <div class="p-header">Pain points</div>
-          <div class="p-item">Irregular / Fragmented Income</div>
-          <div class="p-item">Motivation dies after one purchase</div>
-          <div class="p-item">Limited or excessive parental guidance</div>
-          <div class="p-item">Fear of complex investing</div>
-        </div>
-        <div class="p-arrow-col">
-          <div class="p-arrow">›</div>
-          <div class="p-arrow">›</div>
-          <div class="p-arrow">›</div>
-          <div class="p-arrow">›</div>
-        </div>
-        <div class="p-col">
-          <div class="p-header">Needs</div>
-          <div class="p-item">Saving with flexibility</div>
-          <div class="p-item">Long-term saving consistency</div>
-          <div class="p-item">Autonomy with frictionless parental guidance</div>
-          <div class="p-item">Safe exploration on investing</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- PARENT PERSONA -->
-    <div class="persona" style="max-width:900px;">
-      <div class="persona-top">
-        <div class="persona-photo has-img"><img src="../images/Habitta/persona-tracey.jpg" width="241" height="255" alt="Persona photo of Tracey, a smiling woman in her 50s at a desk" loading="lazy"></div>
-        <div class="persona-info">
-          <dl class="persona-dl">
-            <dt>Name</dt><dd>Tracey</dd>
-            <dt>Age</dt><dd>In her 50s</dd>
-            <dt>Gender</dt><dd>Female</dd>
-            <dt>Family</dt><dd>Mother of two boys, including Ethan</dd>
-            <dt>Occupation</dt><dd>Working</dd>
-          </dl>
-          <p class="persona-quote">“I don’t want to nag my kids about money, but I know financial education is important.”</p>
-        </div>
-      </div>
-      <div class="persona-bio">
-        <div class="p-header">Bio</div>
-        <ul class="bl">
-          <li>Did not receive proper financial education from her own parents when she was young.</li>
-          <li>Tries her best to model healthy money habits for Ethan, comparing prices while grocery shopping and asking how much he has saved so far.</li>
-          <li><mark>Does not use a budgeting app or write her own budget</mark>, as she believes she knows her money flow without one.</li>
-          <li>Pays Ethan’s monthly rent with her husband’s money.</li>
-        </ul>
-      </div>
-      <div class="persona-bottom">
-        <div class="p-col">
-          <div class="p-header">Pain points</div>
-          <div class="p-item">No financial education of her own to draw on</div>
-          <div class="p-item">Avoids nagging, so money talks stay light</div>
-          <div class="p-item">Doesn’t budget herself, so can’t model it</div>
-        </div>
-        <div class="p-arrow-col">
-          <div class="p-arrow">›</div>
-          <div class="p-arrow">›</div>
-          <div class="p-arrow">›</div>
-        </div>
-        <div class="p-col">
-          <div class="p-header">Needs</div>
-          <div class="p-item">Guide without being a money expert</div>
-          <div class="p-item">Easy prompts to start money conversations</div>
-          <div class="p-item">Ethan’s saving progress at a glance</div>
-        </div>
-      </div>
+    <div class="pt-wrap">
+      <table class="pt" aria-label="Personas: Ethan, the teen, and Tracey, his mother">
+        <colgroup><col class="pt-lbl-col"><col><col></colgroup>
+        <thead>
+          <tr>
+            <td></td>
+            <th scope="col"><div class="pt-who"><img src="../images/Habitta/persona-ethan.jpg" width="254" height="289" alt="" loading="lazy"><div><b>Ethan, 15</b><span>Teen · the main user</span></div></div></th>
+            <th scope="col"><div class="pt-who"><img src="../images/Habitta/persona-tracey.jpg" width="241" height="255" alt="" loading="lazy"><div><b>Tracey, 50s</b><span>Parent · Ethan’s mother</span></div></div></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">In their words</th><td class="pt-quote">“I know saving and budgeting are important, but they’re hard to put into practice.”</td><td class="pt-quote">“I don’t want to nag my kids about money, but I know financial education is important.”</td></tr>
+          <tr><th scope="row">Profile</th><td>Male · lives with his parents in Chiswick, London</td><td>Mother of two boys, including Ethan</td></tr>
+          <tr><th scope="row">Day to day</th><td>Year 11 at a local secondary school, preparing for college</td><td>Senior marketing manager</td></tr>
+          <tr><th scope="row">Bio</th>
+            <td><ul class="pt-bio"><li>Wants to save, but his irregular allowance makes it hard</li><li>Eager to make money</li><li>Gets on with his parents, but not well enough for long money talks</li><li>Has no long-term goal for his savings</li><li>Saved about £500 for a laptop, but has struggled since</li><li>Doesn’t write his own budget</li></ul></td>
+            <td><ul class="pt-bio"><li>Didn’t get a proper financial education from her own parents</li><li>Models good habits: compares prices, asks Ethan how much he has saved</li><li>Doesn’t budget or use an app</li><li>She feels she knows her money flow</li><li>Covers Ethan’s monthly costs with her husband</li></ul></td>
+          </tr>
+          <tr><th scope="row">Pain point<br><span aria-hidden="true">→</span><br>Need</th>
+            <td><ul class="pt-pn"><li><span>Irregular, fragmented income</span><i aria-hidden="true">→</i><b>Saving with flexibility</b></li><li><span>Motivation dies after one purchase</span><i aria-hidden="true">→</i><b>Long-term saving consistency</b></li><li><span>Limited or excessive parental guidance</span><i aria-hidden="true">→</i><b>Autonomy with frictionless guidance</b></li><li><span>Fear of complex investing</span><i aria-hidden="true">→</i><b>Safe exploration of investing</b></li></ul></td>
+            <td><ul class="pt-pn"><li><span>No financial education of her own</span><i aria-hidden="true">→</i><b>Guide without being a money expert</b></li><li><span>Avoids nagging, so talks stay light</span><i aria-hidden="true">→</i><b>Easy prompts to start money talks</b></li><li><span>Doesn’t budget, so can’t model it</span><i aria-hidden="true">→</i><b>Ethan’s saving progress at a glance</b></li></ul></td>
+          </tr>
+        </tbody>
+      </table>
     </div>
 
     <!-- PROBLEM STATEMENT full-bleed -->
@@ -810,85 +886,82 @@ img.hero-img { display:block; height:auto; object-fit:cover; }
   <section class="section" id="develop">
     <div class="mid-title">Develop</div>
     <div class="cat">User Story</div>
-    <div class="catchy">4 MVPs for Meaningful Financial Habit Building</div>
+    <div class="catchy">4 Main Features for Meaningful Financial Habit Building</div>
     <p>Translated 40+ user stories into four core functional pillars — a system that manages irregular income and facilitates safe, AI-supported exploration.</p>
     <div class="pillar-grid">
-      <div class="pillar-card"><div class="pillar-num">Pillar 01</div><div class="pillar-title">Proactive Budgeting</div><div class="pillar-sub">Setting the foundation</div></div>
-      <div class="pillar-card"><div class="pillar-num">Pillar 02</div><div class="pillar-title">Tangible Goal Setting</div><div class="pillar-sub">Maintaining motivation with encouragement</div></div>
-      <div class="pillar-card"><div class="pillar-num">Pillar 03</div><div class="pillar-title">Collaborative Transparency</div><div class="pillar-sub">Sharing with guardians</div></div>
-      <div class="pillar-card"><div class="pillar-num">Pillar 04</div><div class="pillar-title">Dialogue before Purchase</div><div class="pillar-sub">Talk about why interested in that commodity</div></div>
+      <div class="pillar-card" style="--c:#FFFF88"><div class="pillar-num">Pillar 01</div><div class="pillar-title">Proactive Budgeting</div><div class="pillar-sub">Setting the foundation</div></div>
+      <div class="pillar-card" style="--c:#A0F8A6"><div class="pillar-num">Pillar 02</div><div class="pillar-title">Tangible Goal Setting</div><div class="pillar-sub">Maintaining motivation with encouragement</div></div>
+      <div class="pillar-card" style="--c:#F1A09E"><div class="pillar-num">Pillar 03</div><div class="pillar-title">Collaborative Transparency</div><div class="pillar-sub">Sharing with guardians</div></div>
+      <div class="pillar-card is-dark" style="--c:#8A9CF6"><div class="pillar-num">Pillar 04</div><div class="pillar-title">Dialogue before Purchase</div><div class="pillar-sub">Talk about why interested in that commodity</div></div>
     </div>
-    <div class="adrop">
-      <button class="adrop-btn" onclick="toggleDrop(this,'userstory-drop')">
-        <div class="adrop-icon"><svg viewBox="0 0 10 10" fill="none"><path d="M2 3.5L5 6.5L8 3.5" stroke="#888884" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        See user story process
-      </button>
-      <div class="adrop-body" id="userstory-drop">
-        <div class="us-board-wrap">
-          <div class="us-board">
-            <p class="us-note">Each group is labelled with the pillar it became. <b>Pillar 01 · Proactive Budgeting</b> brings together two groups: budget habit, and spending tracking with real tips.</p>
-            <div class="us-legend"><span><i class="teen"></i>Teen</span><span><i class="parent"></i>Guardian</span></div>
-            <div class="us-grid">
-              <div class="us-group" style="--n:1;--c:#F6C988">
-                <div class="us-head"><b>Onboarding</b><span>Before the pillars</span></div>
-                <ul class="us-cards">
-                  <li class="us-card teen"><b>As a teen,</b>I want to choose whether to connect a parent/carer now or later <span>so that I can start privately and add support.</span></li>
-                </ul>
-              </div>
-              <div class="us-group" style="--n:3;--c:#FFFF88">
-                <div class="us-head"><b>Pillar 01 · Proactive Budgeting</b><span>Budget habit</span></div>
-                <ul class="us-cards">
-                  <li class="us-card teen"><b>As a teen,</b>I want a system that is easier than excel to do the budgeting, <span>so that I can start budgeting without feeling overwhelmed.</span></li>
-                  <li class="us-card teen"><b>As a teen,</b>I want a finance system that is relatable <span>so that I don’t stop using the system in the middle.</span></li>
-                  <li class="us-card teen"><b>As a teen,</b>I want a finance system that is relatable <span>so that I don’t stop using the system in the middle.</span></li>
-                </ul>
-              </div>
-              <div class="us-group" style="--n:4;--c:#FFFF88">
-                <div class="us-head"><b>Pillar 01 · Proactive Budgeting</b><span>Spending tracking with real tips</span></div>
-                <ul class="us-cards">
-                  <li class="us-card teen"><b>As a teen,</b>I want short practical tips based on my spending patterns <span>so that I learn by doing instead of hard vocabulary definitions.</span></li>
-                  <li class="us-card teen"><b>As a teen,</b>I want to separate “flexible cash” from “locked savings for goals” <span>so that I don’t feel stuck with no usable money.</span></li>
-                  <li class="us-card parent"><b>As a guardian,</b>I want to show my teens how to really compare prices in daily life <span>so that I am not repeating nagging.</span></li>
-                  <li class="us-card teen"><b>As a teen,</b>I want to use money in the most effective way <span>so that later I will have enough saving for other goals.</span></li>
-                </ul>
-              </div>
-              <div class="us-group" style="--n:4;--c:#A0F8A6">
-                <div class="us-head"><b>Pillar 02 · Tangible Goal Setting</b><span>Saving with goal</span></div>
-                <ul class="us-cards">
-                  <li class="us-card parent"><b>As a guardian,</b>I want some finance experts for my teens <span>so that my teens to save money wisely.</span></li>
-                  <li class="us-card parent"><b>As a guardian,</b>I want some finance experts for my teens <span>so that I do not have to nag them to save.</span></li>
-                  <li class="us-card parent"><b>As a guardian,</b>I want my teen to apply a template like “50/30/20” <span>so that teens can follow clear structure and guidance that I may be hard to always ask them to do so.</span></li>
-                  <li class="us-card parent"><b>As a guardian,</b>I want teen’s “saving plan” for a big purchase (e.g., laptop) <span>so that I can save consistently and not struggle after buying it.</span></li>
-                  <li class="us-card parent"><b>As a guardian,</b>I want to see whether my teen has a long-term goal set <span>so that I can help them plan beyond immediate spending.</span></li>
-                  <li class="us-card teen"><b>As a teen,</b>I want to categorize spending as “need / want / goal” <span>so that I can reflect on saving habits.</span></li>
-                </ul>
-              </div>
-              <div class="us-group" style="--n:3;--c:#F1A09E">
-                <div class="us-head"><b>Pillar 03 · Collaborative Transparency</b><span>Connect and share</span></div>
-                <ul class="us-cards">
-                  <li class="us-card parent"><b>As a guardian,</b>I want to view teens spending summaries and leave positive feedback <span>so that I can know if the teen is using money wisely.</span></li>
-                  <li class="us-card parent"><b>As a guardian,</b>I want a situation that is not awkward to ask how much saving has been done <span>so that I can guide them even if I’m not confident in finance.</span></li>
-                  <li class="us-card parent"><b>As a guardian,</b>I want to see teen’s saving without asking them directly <span>so that I do not pressure the teens but care their finance situation.</span></li>
-                </ul>
-              </div>
-              <div class="us-group" style="--n:4;--c:#8A9CF6">
-                <div class="us-head"><b>Pillar 04 · Dialogue before Purchase</b><span>Investment direction</span></div>
-                <ul class="us-cards">
-                  <li class="us-card teen"><b>As a teen,</b>I want to explore investing with simple explanations <span>so that I know the direction to start invest.</span></li>
-                  <li class="us-card teen"><b>As a teen,</b>I want to explore investing with simple explanations and risk reminders <span>so that I can learn safely without overconfidence.</span></li>
-                  <li class="us-card teen"><b>As a teen,</b>I want to know many other investment options <span>so that I can a starting points to study investment.</span></li>
-                  <li class="us-card parent"><b>As a guardian,</b>I want a finance system that is relatable for teens to learn and save, <span>so that I don’t need financial knowledge to begin.</span></li>
-                </ul>
-              </div>
-            </div>
-          </div>
+    <div class="usb">
+      <div class="usb-legend"><span class="teen">Teen</span><span class="guardian">Guardian</span></div>
+      <div class="usb-cols">
+        <div style="--c:#FFFF88;--n:#FFFFB5">
+          <div class="usb-head">Pillar 01 · Proactive Budgeting</div>
+          <div class="usb-lbl">Budget habit</div>
+          <ul class="usb-notes">
+            <li class="teen"><b>As a teen,</b> I want a system that is easier than Excel for budgeting, so that I can start without feeling overwhelmed.</li>
+            <li class="teen"><b>As a teen,</b> I want a finance system that is relatable, so that I don’t stop using it halfway.</li>
+          </ul>
+          <div class="usb-lbl">Spending tracking with real tips</div>
+          <ul class="usb-notes">
+            <li class="teen"><b>As a teen,</b> I want short, practical tips based on my spending, so that I learn by doing instead of from hard vocabulary.</li>
+            <li class="teen"><b>As a teen,</b> I want to separate “flexible cash” from “locked savings for goals”, so that I don’t feel stuck with no usable money.</li>
+            <li class="guardian"><b>As a guardian,</b> I want to show my teen how to really compare prices in daily life, so that I am not repeating nagging.</li>
+            <li class="teen"><b>As a teen,</b> I want to use money in the most effective way, so that I’ll have enough saved for other goals later.</li>
+            <li class="guardian"><b>As a guardian,</b> I want to show my teen how to really compare prices in daily life, so that I am not repeating nagging.</li>
+            <li class="guardian"><b>As a guardian,</b> I want to show how to manage money without nagging.</li>
+          </ul>
+        </div>
+        <div style="--c:#A0F8A6;--n:#C4FBC8">
+          <div class="usb-head">Pillar 02 · Tangible Goal Setting</div>
+          <div class="usb-lbl">Saving with goal</div>
+          <ul class="usb-notes">
+            <li class="guardian"><b>As a guardian,</b> I want finance experts for my teen, so that they save money wisely.</li>
+            <li class="guardian"><b>As a guardian,</b> I want finance experts for my teen, so that I don’t have to nag them to save.</li>
+            <li class="guardian"><b>As a guardian,</b> I want my teen to apply a template like “50/30/20”, so that they follow a clear structure without me always asking.</li>
+            <li class="guardian"><b>As a guardian,</b> I want my teen’s saving plan for a big purchase (e.g. a laptop), so that they keep saving after buying it.</li>
+            <li class="guardian"><b>As a guardian,</b> I want to see whether my teen has a long-term goal, so that I can help them plan beyond immediate spending.</li>
+            <li class="teen"><b>As a teen,</b> I want to categorise spending as need / want / goal, so that I can reflect on my saving habits.</li>
+            <li class="guardian"><b>As a guardian,</b> I want to tell my teen the importance of saving money without putting much pressure on them.</li>
+            <li class="teen"><b>As a teen,</b> I want to save money for a realistic plan.</li>
+          </ul>
+        </div>
+        <div style="--c:#F1A09E;--n:#F6C4C3">
+          <div class="usb-head">Pillar 03 · Collaborative Transparency</div>
+          <div class="usb-lbl">Connect and share</div>
+          <ul class="usb-notes">
+            <li class="guardian"><b>As a guardian,</b> I want to view my teen’s spending summaries and leave positive feedback, so that I know they use money wisely.</li>
+            <li class="guardian"><b>As a guardian,</b> I want a way to ask how much has been saved that isn’t awkward, so that I can guide them even if I’m not confident in finance.</li>
+            <li class="guardian"><b>As a guardian,</b> I want to see my teen’s saving without asking directly, so that I don’t pressure them but still care about their finances.</li>
+            <li class="guardian"><b>As a guardian,</b> I want a way to understand my child’s financial situation.</li>
+            <li class="teen"><b>As a teen,</b> I want to know a good way to practise money management skills.</li>
+            <li class="teen"><b>As a teen,</b> I want to know a good way to practise money management skills.</li>
+            <li class="guardian"><b>As a guardian,</b> I want a practical way to discuss money with my child.</li>
+            <li class="guardian"><b>As a guardian,</b> I need a way to talk beyond simple nagging to save money.</li>
+          </ul>
+        </div>
+        <div style="--c:#8A9CF6;--n:#B6C2F9">
+          <div class="usb-head">Pillar 04 · Dialogue before Purchase</div>
+          <div class="usb-lbl">Investment direction</div>
+          <ul class="usb-notes">
+            <li class="teen"><b>As a teen,</b> I want to explore investing with simple explanations, so that I know where to start.</li>
+            <li class="teen"><b>As a teen,</b> I want simple explanations and risk reminders, so that I can learn safely without overconfidence.</li>
+            <li class="teen"><b>As a teen,</b> I want to know other investment options, so that I have a starting point to study investing.</li>
+            <li class="guardian"><b>As a guardian,</b> I want a finance system that is relatable for teens, so that I don’t need financial knowledge to begin.</li>
+            <li class="teen"><b>As a teen,</b> I want to make a lot of money now, instead of waiting until I get old.</li>
+            <li class="teen"><b>As a teen,</b> I want to know where to begin if I start investing.</li>
+            <li class="teen"><b>As a teen,</b> I want to know what kinds of questions I need to ask about investing.</li>
+            <li class="teen"><b>As a teen,</b> I want to learn a different way to earn money because I cannot rely on my allowance.</li>
+          </ul>
         </div>
       </div>
     </div>
 
     <div class="cat">Ideation</div>
-    <div class="catchy">4 MVPs for Financial Confidence Building</div>
-    <p>Used the UK Financial Foundations survey’s picture of a meaningful financial education as the benchmark: children who receive one feel more confident, save more regularly and talk about money. Feature ideas were then scored out of 100 on habits, confidence, goal motivation, dialogue, autonomy and safety, and ease of delivery, and the top-ranked ideas shaped the four MVPs.</p>
+    <div class="catchy">4 Main Features for Financial Confidence Building</div>
+    <p>Used the UK Financial Foundations survey’s picture of a meaningful financial education as the benchmark: children who receive one feel more confident, save more regularly and talk about money. Feature ideas were then scored out of 100 on habits, confidence, goal motivation, dialogue, autonomy and safety, and ease of delivery, and the top-ranked ideas shaped the four main features.</p>
     <div class="idea-row">
       <figure class="article-card">
         <div class="article-shot">
@@ -927,6 +1000,15 @@ img.hero-img { display:block; height:auto; object-fit:cover; }
       <img src="../images/Habitta/illustrations/coins.svg" width="81" height="162" style="width:35.2%" alt="Coin above stacked bars" loading="lazy">
       <img src="../images/Habitta/illustrations/bank.svg" width="103" height="140" style="width:44.8%" alt="Bank building with a check mark" loading="lazy">
     </div>
+    <div class="adrop">
+      <button class="adrop-btn" onclick="toggleDrop(this,'illu-process-drop')">
+        <div class="adrop-icon"><svg viewBox="0 0 10 10" fill="none"><path d="M2 3.5L5 6.5L8 3.5" stroke="#888884" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        See illustration process
+      </button>
+      <div class="adrop-body" id="illu-process-drop">
+        <div class="illu-process"><img src="../images/Habitta/illustrations/progress.svg" width="1163" height="458" alt="Illustration progress: the final paper plane, bank and party popper on the left, each beside a faded row of the sketches that led to it — paper planes with and without motion lines and a coin, banks with a check mark in different column colours, and party poppers with varied confetti" loading="lazy"></div>
+      </div>
+    </div>
   </section>
 
   <!-- USABILITY TESTING -->
@@ -958,10 +1040,8 @@ img.hero-img { display:block; height:auto; object-fit:cover; }
           See UT participant data
         </button>
         <div class="adrop-body" id="ut1-who-drop">
-          <div class="magnifier-wrap ut-data">
-            <img id="ut1-data1-img" src="../images/Habitta/Habitta-UT1-data1.webp" width="2000" height="1059" alt="Usability test spreadsheet for the goal flow: all four testers were marked Not pass on Create your goal, where they questioned what “study habit” means, and Iffy on Let’s set your first goal" loading="lazy">
-            <div class="magnifier-lens" id="ut1-data1-lens"></div>
-            <div class="ut-zoom-hint">Hover to zoom in</div>
+          <div class="ut-data">
+            <img src="../images/Habitta/Habitta-UT1-data1.webp" width="2000" height="1059" alt="Usability test spreadsheet for the goal flow: all four testers were marked Not pass on Create your goal, where they questioned what “study habit” means, and Iffy on Let’s set your first goal" loading="lazy">
           </div>
         </div>
       </div>
@@ -987,18 +1067,16 @@ img.hero-img { display:block; height:auto; object-fit:cover; }
           See UT participant data
         </button>
         <div class="adrop-body" id="ut1-card2-drop">
-          <div class="magnifier-wrap ut-data">
-            <img id="ut1-data2-img" src="../images/Habitta/Habitta-UT1-data2.webp" width="2000" height="1088" alt="Usability test spreadsheet for the investment flow: all four testers were marked Not pass on Decision Hall (Start discussion), where they tried to buy the stock directly without discussing with their parents" loading="lazy">
-            <div class="magnifier-lens" id="ut1-data2-lens"></div>
-            <div class="ut-zoom-hint">Hover to zoom in</div>
+          <div class="ut-data">
+            <img src="../images/Habitta/Habitta-UT1-data2.webp" width="2000" height="1088" alt="Usability test spreadsheet for the investment flow: all four testers were marked Not pass on Decision Hall (Start discussion), where they tried to buy the stock directly without discussing with their parents" loading="lazy">
           </div>
         </div>
       </div>
     </div>
     <img src="../images/Habitta/Habitta-UT1-card2.png" width="1580" height="1112" alt="Before and after of the investment flow: before, My Cart led straight to the Decision Hall; after, a new screen between them says the teen is ready for a money talk and that Penny will guide them with thought-provoking questions" style="width:100%;height:auto;max-width:900px;display:block;border-radius:0 0 10px 10px;border:1px solid var(--border);border-top:none;margin-bottom:16px;" loading="lazy">
 
-    <!-- SECOND ROUND -->
-    <div class="cat">Second Round · Wireframe Stage</div>
+    <!-- SECOND ROUND — 144px above it (128px + the 16px under the image before it) to separate the two rounds -->
+    <div class="cat" style="margin-top:128px;">Second Round · Wireframe Stage</div>
     <div class="catchy">Parents side UT showed that they wanted to support teen financial habits, but not as experts, judges, or comparison targets.</div>
     <div class="ut-method">
       <div class="ut-method-row"><span class="ut-mk">Aim</span><span class="ut-mv">To explore ideas for additional features and test whether the current functions were understandable and usable for parents with 14–16 year old children.</span></div>
@@ -1218,67 +1296,6 @@ img.hero-img { display:block; height:auto; object-fit:cover; }
     </script>
   </section>
 
-  <!-- BUSINESS OBJECTIVE -->
-  <section class="section" id="business-objective">
-    <div class="mid-title">Business Objective</div>
-
-    <!-- Diagram wrapper -->
-    <div style="margin-top:8px;">
-
-      <!-- 3-col 2-row grid: same row height = dividers align -->
-      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:auto auto;column-gap:12px;row-gap:0;">
-        <!-- Row 1 top cells -->
-        <div style="background:var(--white);border-radius:12px 12px 0 0;padding:24px 22px 20px;">
-          <div style="font-size:var(--cat);font-weight:500;letter-spacing:0.12em;color:rgba(0,0,0,0.5);margin-bottom:12px;">01</div>
-          <div style="font-size:var(--catchy);font-weight:700;color:#111110;line-height:1.25;margin-bottom:8px;">Market Expansion</div>
-          <div style="font-size:14px;font-weight:400;color:rgba(0,0,0,0.6);line-height:1.5;">Capturing the niche market</div>
-        </div>
-        <div style="background:var(--white);border-radius:12px 12px 0 0;padding:24px 22px 20px;">
-          <div style="font-size:var(--cat);font-weight:500;letter-spacing:0.12em;color:rgba(0,0,0,0.5);margin-bottom:12px;">02</div>
-          <div style="font-size:var(--catchy);font-weight:700;color:#111110;line-height:1.25;margin-bottom:8px;">User Retention</div>
-          <div style="font-size:14px;font-weight:400;color:rgba(0,0,0,0.6);line-height:1.5;">Early brand loyalty</div>
-        </div>
-        <div style="background:var(--white);border-radius:12px 12px 0 0;padding:24px 22px 20px;">
-          <div style="font-size:var(--cat);font-weight:500;letter-spacing:0.12em;color:rgba(0,0,0,0.5);margin-bottom:12px;">03</div>
-          <div style="font-size:var(--catchy);font-weight:700;color:#111110;line-height:1.25;margin-bottom:8px;">Social Impact</div>
-          <div style="font-size:14px;font-weight:400;color:rgba(0,0,0,0.6);line-height:1.5;">Financial resilience</div>
-        </div>
-        <!-- Row 2 bottom cells -->
-        <div style="background:var(--white);border-radius:0 0 12px 12px;padding:0 22px 24px;">
-          <div style="height:1px;background:rgba(0,0,0,0.12);margin-bottom:20px;"></div>
-          <div style="font-size:var(--body);font-weight:400;color:#111110;line-height:1.5;margin-bottom:4px;">Target segment</div>
-          <div style="font-size:var(--body);font-weight:400;color:#111110;line-height:1.5;margin-bottom:4px;">Ages 14–16</div>
-          <div style="font-size:var(--body);font-weight:400;color:#111110;line-height:1.5;">Underserved youth market</div>
-        </div>
-        <div style="background:var(--white);border-radius:0 0 12px 12px;padding:0 22px 24px;">
-          <div style="height:1px;background:rgba(0,0,0,0.12);margin-bottom:20px;"></div>
-          <div style="font-size:var(--body);font-weight:400;color:#111110;line-height:1.5;margin-bottom:4px;">Transition journey</div>
-          <div style="font-size:var(--body);font-weight:400;color:#111110;line-height:1.5;margin-bottom:4px;">Monitored → Independent</div>
-          <div style="font-size:var(--body);font-weight:400;color:#111110;line-height:1.5;">Saving to banking</div>
-        </div>
-        <div style="background:var(--white);border-radius:0 0 12px 12px;padding:0 22px 24px;">
-          <div style="height:1px;background:rgba(0,0,0,0.12);margin-bottom:20px;"></div>
-          <div style="font-size:var(--body);font-weight:400;color:#111110;line-height:1.5;margin-bottom:4px;">Long-term outcome</div>
-          <div style="font-size:var(--body);font-weight:400;color:#111110;line-height:1.5;margin-bottom:4px;">Reduce debt dependency</div>
-          <div style="font-size:var(--body);font-weight:400;color:#111110;line-height:1.5;">Next generation resilience</div>
-        </div>
-      </div>
-
-      <!-- Arrow 2 -->
-      <div style="display:flex;justify-content:center;padding:20px 0 16px;">
-        <svg width="20" height="13" viewBox="0 0 24 16"><polygon points="0,0 24,0 12,16" fill="#888884"/></svg>
-      </div>
-
-      <!-- Conclusion -->
-      <div style="background:#191919;border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:32px 36px;text-align:center;">
-        <div style="font-size:13px;font-weight:400;color:rgba(255,255,255,0.4);letter-spacing:0.06em;margin-bottom:12px;">Growth · Loyalty · Impact</div>
-        <div style="font-size:var(--catchy);font-weight:600;color:#FFFFFF;line-height:1.4;">Building the financial foundation for the next generation</div>
-      </div>
-
-    </div>
-
-  </section>
-
   <!-- TAKEAWAY -->
   <section class="section" id="takeaway">
     <div class="mid-title">Takeaway</div>
@@ -1321,13 +1338,12 @@ function initMagnifier(imgId, lensId, zoom) {
   img.addEventListener('mouseleave', function() { lens.style.display = 'none'; });
 }
 initMagnifier('ut1-card1-img', 'ut1-card1-lens', 3);
-initMagnifier('ut1-data1-img', 'ut1-data1-lens', 2.4);
-initMagnifier('ut1-data2-img', 'ut1-data2-lens', 2.4);
 // Interview table: each button switches its highlight colour on or off
 // Interview table: the full-table button shows the criteria hidden in the summary
 document.querySelectorAll('.iv-full').forEach(btn=>btn.addEventListener('click',()=>{const on=btn.getAttribute('aria-pressed')!=='true';btn.setAttribute('aria-pressed',String(on));btn.textContent=on?'View summary':'View full table';btn.closest('.iv-wrap').classList.toggle('show-full',on);}));
 document.querySelectorAll('.iv-toggle').forEach(btn=>btn.addEventListener('click',()=>{const on=btn.getAttribute('aria-pressed')!=='true';btn.setAttribute('aria-pressed',String(on));btn.closest('.iv-wrap').classList.toggle('show-'+btn.dataset.color,on);}));
 function toggleUTFindings(gridId,btnId){const grid=document.getElementById(gridId);const btn=document.getElementById(btnId);const isOpen=grid.classList.toggle('expanded');btn.classList.toggle('open',isOpen);btn.querySelector('span').textContent=isOpen?'Show less':'See 4 more findings';}
 </script>
+<script src="feature-tabs.js"></script>
 </body>
 </html>
