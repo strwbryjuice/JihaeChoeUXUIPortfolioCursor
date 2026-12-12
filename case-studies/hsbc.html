@@ -117,7 +117,10 @@ img.hero-img { display:block; height:auto; object-fit:cover; }
 .uj2 thead img { display:block; width:100%; max-width:118px; height:auto; aspect-ratio:1; object-fit:cover; margin:0 auto 10px; border-radius:4px; }
 .uj2-stage { display:block; font-size:13.5px; font-weight:600; line-height:1.3; letter-spacing:-.01em; }
 .uj2 .uj2-red { color:#C0352A; }
-.uj2-conclusion td { padding:18px 8px; font-size:15px; font-weight:600; line-height:1.45; color:#2E4FD8; }
+.uj2-conclusion td { padding:18px 8px; font-size:15px; font-weight:600; line-height:1.45; color:#FFFFFF; }
+/* the conclusion row is a black band with white text, row name included */
+.uj2-conclusion th, .uj2-conclusion td { background:var(--ink); border-bottom:none; }
+.uj2-conclusion th[scope="row"] { padding-left:14px; background:var(--ink); color:#FFFFFF; }
 .uj2-wrap:focus-visible { outline:2px solid var(--ink); outline-offset:4px; }
 /* Light red highlight for a key sentence (Limitation) */
 /* BUSINESS OBJECTIVE: today's path vs. the redesigned path, with the two business costs lined up in the last two columns.
@@ -167,23 +170,28 @@ img.hero-img { display:block; height:auto; object-fit:cover; }
 .app-chart { margin:24px 0 8px; padding:24px 24px 18px; background:var(--white); border:1px solid var(--border); border-radius:12px; }
 .app-chart-title { font-size:20px; font-weight:600; letter-spacing:-.01em; line-height:1.3; color:var(--ink); }
 .app-chart-sub { margin-top:4px; font-size:14px; font-weight:300; color:#6B6964; }
-.app-bars { list-style:none; margin:18px 0 14px; padding:0; display:flex; flex-direction:column; gap:10px; }
-.app-bars li { display:grid; grid-template-columns:44px minmax(0, 1fr) 76px; align-items:center; gap:14px; }
-.app-bars .y { font-size:14px; color:#6B6964; font-variant-numeric:tabular-nums; }
-.app-bars .bar { height:24px; }
-.app-bars .bar i { display:block; width:var(--v); height:100%; border-radius:0 4px 4px 0; background:#B4B1AB; transition:filter .15s; }
-.app-bars li:hover .bar i { filter:brightness(.9); }
-.app-bars b { font-size:14px; font-weight:400; text-align:right; font-variant-numeric:tabular-nums; color:var(--ink); }
-.app-bars .is-now .bar i { background:#C0352A; }
-.app-bars .is-now b { font-weight:600; }
-#background .app-src { margin:0; font-size:13px; font-weight:300; line-height:1.5; color:#6B6964; }
+/* fraud cases by channel: one line per channel, mobile in red; on phones the chart keeps 600px and scrolls in its frame */
+.ch-legend { display:flex; flex-wrap:wrap; gap:6px 18px; list-style:none; margin:16px 0 4px; padding:0; font-size:13px; color:#6B6964; }
+.ch-legend li { display:inline-flex; align-items:center; gap:7px; }
+.ch-legend i { width:16px; height:3px; border-radius:2px; }
+.ch-plot { overflow-x:auto; contain:inline-size; }
+.ch-svg { display:block; width:100%; min-width:600px; height:auto; font-family:inherit; }
+.ch-grid { stroke:#ECEAE6; stroke-width:1; }
+.ch-ytick, .ch-xtick { font-size:12px; fill:#8A8781; font-variant-numeric:tabular-nums; }
+.ch-ytick { text-anchor:end; }
+.ch-xtick { text-anchor:middle; }
+.ch-line { fill:none; stroke-width:2; stroke-linejoin:round; stroke-linecap:round; }
+.ch-line.is-key { stroke-width:3.5; }   /* mobile banking, the trend the section is about */
+.ch-dot { stroke:#FFFFFF; stroke-width:1.5; transition:r .15s; }
+.ch-dot:hover { r:6; }
+.ch-end { font-size:13px; fill:var(--ink); font-variant-numeric:tabular-nums; }
+.ch-end tspan { font-weight:600; }
+.ch-end.is-key { fill:#C0352A; }
+#background .app-src { margin:12px 0 0; font-size:13px; font-weight:300; line-height:1.5; color:#6B6964; }
 .app-src a { color:inherit; text-decoration:underline; text-decoration-color:#C9C6C0; text-underline-offset:2px; }
 .app-src a:hover { color:var(--ink); text-decoration-color:currentColor; }
 @media (max-width:640px) {
   .app-chart { padding:20px 16px 16px; }
-  .app-bars li { grid-template-columns:36px minmax(0, 1fr) 64px; gap:10px; }
-  .app-bars .bar { height:20px; }
-  .app-bars .y, .app-bars b { font-size:13px; }
 }
 /* FEATURE VIDEO IN AN iPHONE 13 mini MOCKUP — same frame as the Earnify feature videos (habitta.html)
    Body 64.2 x 131.5 mm with a 3.4 mm black border; screen 375 x 812 pt with 44 pt corners.
@@ -480,23 +488,17 @@ mark.hl-red { background:#F9D5D1; color:inherit; padding:1px 3px; border-radius:
     <!-- BACKGROUND -->
     <section class="section" id="background">
       <div class="mid-title">Background</div>
-      <div class="catchy">Protecting customers before it’s too late</div>
-      <p>Scams are a growing threat to financial security in the UK. In 2025 alone, £576.4 million was lost to Authorised Push Payment (APP) scams, with over 248,000 reported cases.</p>
-      <p>Unlike unauthorised fraud, APP scams exploit human trust, manipulating customers into willingly transferring money to fraudsters. This makes scam prevention not only a security challenge, but also a behavioural and UX design challenge.</p>
+      <div class="catchy">The fraud landscape is changing as banking becomes increasingly mobile.</div>
+      <p>Banking in the UK is moving onto the phone, and fraud is following it. In 2025, UK Finance recorded <strong class="em-red">25,180 mobile banking fraud cases</strong>, the highest number ever reported and 21% more than in 2024. Mobile overtook internet banking in 2023 and now accounts for two in three remote banking fraud cases.</p>
+      <p>UK Finance classifies a case as <strong>Mobile Banking Fraud</strong> when a criminal gets into the account through a mobile banking app installed on a device. Access through a web browser, even on a phone, is counted as <strong>Internet Banking Fraud</strong>.</p>
       <figure class="app-chart">
         <figcaption>
-          <div class="app-chart-title">APP fraud losses in the UK</div>
-          <div class="app-chart-sub">2020–2025 · £ million</div>
+          <div class="app-chart-title">Fraud cases by banking channel</div>
+          <div class="app-chart-sub">UK, 2016–2025 · number of cases</div>
         </figcaption>
-        <ol class="app-bars">
-          <li style="--v:70.12%"><span class="y">2020</span><span class="bar" aria-hidden="true"><i></i></span><b>£420.7m</b></li>
-          <li style="--v:97.20%"><span class="y">2021</span><span class="bar" aria-hidden="true"><i></i></span><b>£583.2m</b></li>
-          <li style="--v:80.90%"><span class="y">2022</span><span class="bar" aria-hidden="true"><i></i></span><b>£485.4m</b></li>
-          <li style="--v:76.62%"><span class="y">2023</span><span class="bar" aria-hidden="true"><i></i></span><b>£459.7m</b></li>
-          <li style="--v:80.62%"><span class="y">2024</span><span class="bar" aria-hidden="true"><i></i></span><b>£483.7m</b></li>
-          <li class="is-now" style="--v:96.07%"><span class="y">2025</span><span class="bar" aria-hidden="true"><i></i></span><b>£576.4m</b></li>
-        </ol>
-        <p class="app-src">Source: <a href="https://www.ukfinance.org.uk/system/files/2026-06/UK%20Finance%20Fraud%20Report%202026.pdf" target="_blank" rel="noopener">UK Finance, Annual Fraud Report 2026</a></p>
+        <ul class="ch-legend"><li><i style="background:#C0352A"></i>Mobile banking</li><li><i style="background:#2E4FD8"></i>Internet banking</li><li><i style="background:#B4B1AB"></i>Telephone banking</li></ul>
+        <div class="ch-plot"><svg class="ch-svg" viewBox="0 0 860 320" role="img" aria-label="Line chart of fraud cases by banking channel, 2016 to 2025. Mobile banking cases rose from 2,809 to 25,180 and overtook internet banking in 2023. Internet banking peaked at 72,557 in 2021 and fell to 9,562 in 2025. Telephone banking fell from 10,495 to 2,904."><line class="ch-grid" x1="56" x2="720" y1="282.0" y2="282.0"/><text class="ch-ytick" x="46" y="286.0">0</text><line class="ch-grid" x1="56" x2="720" y1="216.0" y2="216.0"/><text class="ch-ytick" x="46" y="220.0">20k</text><line class="ch-grid" x1="56" x2="720" y1="150.0" y2="150.0"/><text class="ch-ytick" x="46" y="154.0">40k</text><line class="ch-grid" x1="56" x2="720" y1="84.0" y2="84.0"/><text class="ch-ytick" x="46" y="88.0">60k</text><line class="ch-grid" x1="56" x2="720" y1="18.0" y2="18.0"/><text class="ch-ytick" x="46" y="22.0">80k</text><text class="ch-xtick" x="56.0" y="304">2016</text><text class="ch-xtick" x="129.8" y="304">2017</text><text class="ch-xtick" x="203.6" y="304">2018</text><text class="ch-xtick" x="277.3" y="304">2019</text><text class="ch-xtick" x="351.1" y="304">2020</text><text class="ch-xtick" x="424.9" y="304">2021</text><text class="ch-xtick" x="498.7" y="304">2022</text><text class="ch-xtick" x="572.4" y="304">2023</text><text class="ch-xtick" x="646.2" y="304">2024</text><text class="ch-xtick" x="720.0" y="304">2025</text><polyline class="ch-line" points="56.0,247.4 129.8,250.4 203.6,255.8 277.3,245.0 351.1,257.3 424.9,266.7 498.7,271.8 572.4,269.8 646.2,269.7 720.0,272.4" stroke="#B4B1AB"/><circle class="ch-dot" cx="56.0" cy="247.4" r="4" fill="#B4B1AB"><title>Telephone banking, 2016: 10,495 cases</title></circle><circle class="ch-dot" cx="129.8" cy="250.4" r="4" fill="#B4B1AB"><title>Telephone banking, 2017: 9,577 cases</title></circle><circle class="ch-dot" cx="203.6" cy="255.8" r="4" fill="#B4B1AB"><title>Telephone banking, 2018: 7,937 cases</title></circle><circle class="ch-dot" cx="277.3" cy="245.0" r="4" fill="#B4B1AB"><title>Telephone banking, 2019: 11,199 cases</title></circle><circle class="ch-dot" cx="351.1" cy="257.3" r="4" fill="#B4B1AB"><title>Telephone banking, 2020: 7,490 cases</title></circle><circle class="ch-dot" cx="424.9" cy="266.7" r="4" fill="#B4B1AB"><title>Telephone banking, 2021: 4,623 cases</title></circle><circle class="ch-dot" cx="498.7" cy="271.8" r="4" fill="#B4B1AB"><title>Telephone banking, 2022: 3,076 cases</title></circle><circle class="ch-dot" cx="572.4" cy="269.8" r="4" fill="#B4B1AB"><title>Telephone banking, 2023: 3,711 cases</title></circle><circle class="ch-dot" cx="646.2" cy="269.7" r="4" fill="#B4B1AB"><title>Telephone banking, 2024: 3,733 cases</title></circle><circle class="ch-dot" cx="720.0" cy="272.4" r="4" fill="#B4B1AB"><title>Telephone banking, 2025: 2,904 cases</title></circle><text class="ch-end" x="732" y="276.4"><tspan>Telephone</tspan> 2,904</text><polyline class="ch-line" points="56.0,215.7 129.8,210.2 203.6,213.0 277.3,196.7 351.1,97.2 424.9,42.6 498.7,176.3 572.4,236.9 646.2,251.7 720.0,250.4" stroke="#2E4FD8"/><circle class="ch-dot" cx="56.0" cy="215.7" r="4" fill="#2E4FD8"><title>Internet banking, 2016: 20,088 cases</title></circle><circle class="ch-dot" cx="129.8" cy="210.2" r="4" fill="#2E4FD8"><title>Internet banking, 2017: 21,745 cases</title></circle><circle class="ch-dot" cx="203.6" cy="213.0" r="4" fill="#2E4FD8"><title>Internet banking, 2018: 20,904 cases</title></circle><circle class="ch-dot" cx="277.3" cy="196.7" r="4" fill="#2E4FD8"><title>Internet banking, 2019: 25,849 cases</title></circle><circle class="ch-dot" cx="351.1" cy="97.2" r="4" fill="#2E4FD8"><title>Internet banking, 2020: 55,995 cases</title></circle><circle class="ch-dot" cx="424.9" cy="42.6" r="4" fill="#2E4FD8"><title>Internet banking, 2021: 72,557 cases</title></circle><circle class="ch-dot" cx="498.7" cy="176.3" r="4" fill="#2E4FD8"><title>Internet banking, 2022: 32,036 cases</title></circle><circle class="ch-dot" cx="572.4" cy="236.9" r="4" fill="#2E4FD8"><title>Internet banking, 2023: 13,669 cases</title></circle><circle class="ch-dot" cx="646.2" cy="251.7" r="4" fill="#2E4FD8"><title>Internet banking, 2024: 9,176 cases</title></circle><circle class="ch-dot" cx="720.0" cy="250.4" r="4" fill="#2E4FD8"><title>Internet banking, 2025: 9,562 cases</title></circle><text class="ch-end" x="732" y="254.4"><tspan>Internet</tspan> 9,562</text><polyline class="ch-line is-key" points="56.0,272.7 129.8,270.7 203.6,272.2 277.3,259.3 351.1,248.5 424.9,244.8 498.7,241.2 572.4,215.9 646.2,213.1 720.0,198.9" stroke="#C0352A"/><circle class="ch-dot" cx="56.0" cy="272.7" r="4" fill="#C0352A"><title>Mobile banking, 2016: 2,809 cases</title></circle><circle class="ch-dot" cx="129.8" cy="270.7" r="4" fill="#C0352A"><title>Mobile banking, 2017: 3,424 cases</title></circle><circle class="ch-dot" cx="203.6" cy="272.2" r="4" fill="#C0352A"><title>Mobile banking, 2018: 2,956 cases</title></circle><circle class="ch-dot" cx="277.3" cy="259.3" r="4" fill="#C0352A"><title>Mobile banking, 2019: 6,872 cases</title></circle><circle class="ch-dot" cx="351.1" cy="248.5" r="4" fill="#C0352A"><title>Mobile banking, 2020: 10,155 cases</title></circle><circle class="ch-dot" cx="424.9" cy="244.8" r="4" fill="#C0352A"><title>Mobile banking, 2021: 11,270 cases</title></circle><circle class="ch-dot" cx="498.7" cy="241.2" r="4" fill="#C0352A"><title>Mobile banking, 2022: 12,361 cases</title></circle><circle class="ch-dot" cx="572.4" cy="215.9" r="4" fill="#C0352A"><title>Mobile banking, 2023: 20,032 cases</title></circle><circle class="ch-dot" cx="646.2" cy="213.1" r="4" fill="#C0352A"><title>Mobile banking, 2024: 20,879 cases</title></circle><circle class="ch-dot" cx="720.0" cy="198.9" r="4" fill="#C0352A"><title>Mobile banking, 2025: 25,180 cases</title></circle><text class="ch-end is-key" x="732" y="202.9"><tspan>Mobile</tspan> 25,180</text></svg></div>
+        <p class="app-src">Source: <a href="https://www.ukfinance.org.uk/system/files/2026-06/UK%20Finance%20Fraud%20Report%202026.pdf#page=31" target="_blank" rel="noopener">UK Finance, Annual Fraud Report 2026</a>, pp. 16, 31–32</p>
       </figure>
     </section>
 
