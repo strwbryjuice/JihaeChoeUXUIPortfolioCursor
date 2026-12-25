@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>HSBC — Jay Choe</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="casestudy.css?v=4">
+<link rel="stylesheet" href="casestudy.css?v=5">
 <style>
 /* Hero is a real image here, not the grey placeholder box */
 img.hero-img { display:block; height:auto; object-fit:cover; }
@@ -116,11 +116,12 @@ img.hero-img { display:block; height:auto; object-fit:cover; }
 .uj2 thead th[scope="col"] { vertical-align:top; padding-top:16px; }   /* top: the pictures share one line even when a stage name wraps */
 .uj2 thead img { display:block; width:100%; max-width:118px; height:auto; aspect-ratio:1; object-fit:cover; margin:0 auto 10px; border-radius:4px; }
 .uj2-stage { display:block; font-size:13.5px; font-weight:600; line-height:1.3; letter-spacing:-.01em; }
-.uj2 .uj2-red { color:#C0352A; }
+.uj2 .uj2-red { background:#FBE3E0; color:#C0352A; }
+.uj2 .uj2-red + .uj2-red { border-left:6px solid var(--bg); }   /* keeps the two red cells apart */
 .uj2-conclusion td { padding:18px 8px; font-size:15px; font-weight:600; line-height:1.45; color:#FFFFFF; }
-/* the conclusion row is a black band with white text, row name included */
+/* the conclusion row is a black band with white text; its row name is dimmed so the eye goes to the conclusion itself */
 .uj2-conclusion th, .uj2-conclusion td { background:var(--ink); border-bottom:none; }
-.uj2-conclusion th[scope="row"] { padding-left:14px; background:var(--ink); color:#FFFFFF; }
+.uj2-conclusion th[scope="row"] { padding-left:14px; background:var(--ink); color:rgba(255,255,255,.6); }
 .uj2-wrap:focus-visible { outline:2px solid var(--ink); outline-offset:4px; }
 /* Light red highlight for a key sentence (Limitation) */
 /* BUSINESS OBJECTIVE: today's path vs. the redesigned path, with the two business costs lined up in the last two columns.
@@ -225,14 +226,16 @@ img.hero-img { display:block; height:auto; object-fit:cover; }
 @media (max-width:768px) { .lit { grid-template-columns:minmax(0, 1fr); } }
 /* IDEATION: each of the 5 picked ideas next to the user story it answers; then the scoring
    matrix with a red cut line under the five that went forward. Aligned to the 900px column */
-.ideas { container-type:inline-size; width:100%; max-width:900px; margin:20px 0 8px; }
-/* two columns: the scoring table (164px) at the right edge, the post-it → idea sets in everything left of it;
-   one column on narrow screens */
-.ideas-grid { display:grid; grid-template-columns:minmax(0, 1fr) 164px; gap:32px; align-items:start; }
-.idea-pop-h { margin-bottom:10px; font-size:15px; font-weight:600; color:var(--ink); }
-/* 3 sets to a row (3 + 2, the short row centred); each set reads down: post-it, arrow, idea */
-.idea-rows { display:flex; flex-wrap:wrap; justify-content:center; gap:28px 20px; list-style:none; margin:0; padding:12px 0 0; }   /* top: room for the first pins */
-.idea-row { flex:0 0 calc((100% - 40px) / 3); min-width:0; display:flex; flex-direction:column; gap:10px; }
+.ideas { container:ideas / inline-size; width:100%; max-width:900px; margin:20px 0 8px; }
+/* one column on narrow screens; with room, the @container rule below puts the sets left of the scoring table */
+.ideas-grid { display:grid; grid-template-columns:minmax(0, 1fr); gap:32px; align-items:start; }
+/* the sets run down one column; each set reads down too: post-it, arrow, idea */
+.idea-rows { display:grid; gap:28px; list-style:none; margin:0; padding:0; }
+.idea-set { display:flex; flex-direction:column; gap:10px; padding-top:12px; }   /* top: room for the pin */
+.idea-tap { display:none; position:absolute; z-index:1; top:17px; left:calc(50% - 20px); width:40px; height:40px; border-radius:50%; background:#C0352A; pointer-events:none; animation:idea-tap 1.1s ease-out .4s both; }
+.idea-tap::after { content:''; position:absolute; inset:0; border-radius:50%; background:#C0352A; opacity:.3; transform:scale(2); animation:idea-ripple 1.1s ease-out .4s both; }
+@keyframes idea-tap { 0% { opacity:0; transform:scale(.5); } 20%, 65% { opacity:1; transform:none; } 100% { opacity:0; } }
+@keyframes idea-ripple { 0%, 20% { opacity:.3; transform:scale(1); } 100% { opacity:.15; transform:scale(2.7); } }
 /* each user story is a yellow post-it, a little askew like on a wall; the idea it led to is a plain card */
 .idea-story { position:relative; width:143px; align-self:center; aspect-ratio:1; display:flex; flex-direction:column; align-items:flex-start; gap:5px; padding:16px 10px 8px; background:#FFF3A3; border-radius:2px; box-shadow:0 2px 4px rgba(17,17,16,.14); }
 .idea-story.is-scammed { background:#FFD6DE; }   /* User 2, who was scammed, on a pink post-it; User 1 stays yellow */
@@ -272,13 +275,11 @@ img.hero-img { display:block; height:auto; object-fit:cover; }
   .ut-bridge { grid-template-columns:minmax(0, 1fr); }
   .utb-arrow { border:7px solid transparent; border-bottom:0; border-top:11px solid #888884; }
 }
-/* the four score headings run upwards so their columns can stay narrow */
-.idea-matrix { width:100%; min-width:0; border-collapse:collapse; font-size:13.5px; font-variant-numeric:tabular-nums; }
-.idea-matrix th, .idea-matrix td { padding:6px 2px; text-align:center; border-bottom:1px solid #EEECE8; }
+.idea-matrix { width:100%; min-width:0; table-layout:fixed; border-collapse:collapse; font-size:15px; font-variant-numeric:tabular-nums; }
+.idea-matrix tr { transition:background .35s; }
+.idea-matrix th, .idea-matrix td { padding:12px 2px; text-align:center; border-bottom:1px solid #EEECE8; }
 .idea-matrix thead th { padding:8px 2px; vertical-align:bottom; font-size:11px; font-weight:600; color:#6B6964; background:#FAFAF8; }
-.idea-matrix thead th span { display:inline-block; writing-mode:vertical-rl; transform:rotate(180deg); }
 .idea-matrix .idea-id { width:22px; height:22px; font-size:11px; }
-.idea-matrix th:first-child { width:34px; }
 .idea-matrix .idea-avg { font-weight:600; }
 .idea-matrix tbody tr:last-child th, .idea-matrix tbody tr:last-child td { border-bottom:none; }
 /* The five picked ideas keep the red circled letter; the rest are greyed out below the cut line */
@@ -289,10 +290,22 @@ img.hero-img { display:block; height:auto; object-fit:cover; }
 .idea-cut span::before, .idea-cut span::after { content:''; height:2px; background:#C0352A; }
 .idea-cut span::before { width:10px; }
 .idea-cut span::after { flex:1; }
-@container (max-width: 640px) {
-  .ideas-grid { grid-template-columns:minmax(0, 1fr); }
-  .idea-row { flex-basis:100%; gap:8px; }
+/* With room: the table takes 70% and only one set is full size (N, or the one being pointed at, here or in the table: .is-on); the others shrink to a
+   quarter. No gaps between the sets, so the mouse never falls between two; the heights always add up to the same total */
+@container ideas (min-width: 760px) {   /* named: the table sits in a container of its own */
+  .ideas-grid { grid-template-columns:minmax(0, 1fr) 70%; gap:0; }
+  .idea-rows { --h:294px; gap:0; padding-right:24px; }
+  .idea-row { --s:.25; position:relative; height:calc(var(--h) * var(--s) + 8px); display:flex; justify-content:center; align-items:flex-start; border-radius:6px; transition:height .35s ease; }
+  .idea-set { flex:none; width:min(221px, 100%); height:var(--h); transform:scale(var(--s)); transform-origin:50% 0; transition:transform .35s ease; }
+  .idea-row.is-on { --s:1; }
+  /* hint that the small sets open: a tap (red dot, paler circle spreading from the same centre) on C, then C opens
+     for a moment and closes again */
+  .ideas.is-hint .idea-tap { display:block; }
+  .ideas.is-hint .is-on { z-index:1; }   /* C swings a little past its place, over its neighbours */
+  .idea-matrix .is-on { background:#FFE4EA; }   /* the post-it's colour, lighter */
+  .idea-matrix .is-on.is-user1 { background:#FFF7C4; }
 }
+@media (prefers-reduced-motion: reduce) { .idea-row, .idea-set, .idea-matrix tr { transition:none; } .idea-tap, .idea-tap::after { animation:none; } }
 /* HIGH-FIDELITY: explored layouts ▶ the chosen screen. Column widths follow the two images' aspect ratios, so they come out
    the same height side by side; on narrow screens they stack with the arrow pointing down */
 .hifi { container-type:inline-size; width:100%; max-width:900px; margin:16px 0 8px; }
@@ -515,49 +528,40 @@ mark.hl-red { background:#F9D5D1; color:inherit; padding:1px 3px; border-radius:
     <!-- MAIN FEATURES -->
     <section class="section" id="features">
       <div class="mid-title">Main Features</div>
-      <div class="ftabs">
-        <div class="ftabs-bar" role="tablist" aria-label="Main features">
-          <button type="button" role="tab" id="ftab-1" aria-controls="fpanel-1" aria-selected="true">Smart Intervention</button>
-          <button type="button" role="tab" id="ftab-2" aria-controls="fpanel-2" aria-selected="false" tabindex="-1">Behavioral Micro-tips</button>
-          <button type="button" role="tab" id="ftab-3" aria-controls="fpanel-3" aria-selected="false" tabindex="-1">Quick Cancel</button>
-          <button type="button" role="tab" id="ftab-4" aria-controls="fpanel-4" aria-selected="false" tabindex="-1">Lower Transaction Limit</button>
-        </div>
-        <div class="fr" role="tabpanel" id="fpanel-1" aria-labelledby="ftab-1">
-          <div class="ft">
-            <div class="ft-num">Feature 01</div>
-            <div class="ft-title">Smart Intervention</div>
-            <div class="ft-desc">Automated warnings that trigger during the transfer flow if the recipient's account is high-risk (e.g., newly created, flagged, or from a high-scam region).</div>
+      <div class="fscroll" style="--ft-accent:#DB0011">
+        <div class="fscroll-pin">
+          <div class="fr is-on">
+            <div class="ft">
+              <div class="ft-num">1</div>
+              <div class="ft-title">Smart Intervention</div>
+              <div class="ft-desc">Automated warnings that trigger during the transfer flow if the recipient's account is high-risk (e.g., newly created, flagged, or from a high-scam region).</div>
+            </div>
+            <div class="phone-mock"><div class="iphone-13mini"><video src="../images/HSBC/hsbc-smart-intervention.mp4" width="706" height="1528" autoplay muted loop playsinline preload="auto" aria-label="Screen recording of the extra check after Make payment: pop-ups warn that the receiver’s account is new, was opened in a high-risk region, has been reported before, or that the payment looks suspicious"></video><span class="phone-island" aria-hidden="true"></span></div></div>
           </div>
-          <div class="phone-mock"><div class="iphone-13mini"><video src="../images/HSBC/hsbc-smart-intervention.mp4" width="706" height="1528" autoplay muted loop playsinline preload="auto" aria-label="Screen recording of the extra check after Make payment: pop-ups warn that the receiver’s account is new, was opened in a high-risk region, has been reported before, or that the payment looks suspicious"></video><span class="phone-island" aria-hidden="true"></span></div></div>
-        </div>
-        <div class="fr" role="tabpanel" id="fpanel-2" aria-labelledby="ftab-2" hidden>
-          <div class="ft">
-            <div class="ft-num">Feature 02</div>
-            <div class="ft-title">Behavioral Micro-tips</div>
-            <div class="ft-desc">Visual cues that debunk specific scam tactics (like "Safe Account" scams) on the loading screen before a transaction is finalized.</div>
+          <div class="fr">
+            <div class="ft">
+              <div class="ft-num">2</div>
+              <div class="ft-title">Behavioral Micro-tips</div>
+              <div class="ft-desc">Visual cues that debunk specific scam tactics (like "Safe Account" scams) on the loading screen before a transaction is finalized.</div>
+            </div>
+            <div class="phone-mock"><div class="iphone-13mini"><video src="../images/HSBC/hsbc-micro-tips.mp4" width="706" height="1528" autoplay muted loop playsinline preload="auto" aria-label="Screen recording: the user enters their Mobile Banking PIN on the number pad, a scam tip shows while the app logs in, then the home screen opens"></video><span class="phone-island" aria-hidden="true"></span></div></div>
           </div>
-          <div class="phone-mock"><div class="iphone-13mini"><video src="../images/HSBC/hsbc-micro-tips.mp4" width="706" height="1528" autoplay muted loop playsinline preload="auto" aria-label="Screen recording: the user enters their Mobile Banking PIN on the number pad, a scam tip shows while the app logs in, then the home screen opens"></video><span class="phone-island" aria-hidden="true"></span></div></div>
-        </div>
-        <div class="fr" role="tabpanel" id="fpanel-3" aria-labelledby="ftab-3" hidden>
-          <div class="ft">
-            <div class="ft-num">Feature 03</div>
-            <div class="ft-title">Quick Cancel from App Notification</div>
-            <div class="ft-desc">Allows users to cancel unauthorized transactions directly from the push notification without opening the app, minimizing the "Window of Opportunity" for scammers.</div>
+          <div class="fr">
+            <div class="ft">
+              <div class="ft-num">3</div>
+              <div class="ft-title">Quick Cancel from App Notification</div>
+              <div class="ft-desc">Allows users to cancel unauthorized transactions directly from the push notification without opening the app, minimizing the "Window of Opportunity" for scammers.</div>
+            </div>
+            <div class="phone-mock"><div class="iphone-13mini"><video src="../images/HSBC/hsbc-quick-cancel.mp4" width="706" height="1528" autoplay muted loop playsinline preload="auto" aria-label="Screen recording: a Money Out notification arrives on the iPhone home screen, the user taps Cancel, confirms cancelling the £100 payment in the app, sees it is cancelled and reports it as fraud"></video><span class="phone-island" aria-hidden="true"></span></div></div>
           </div>
-          <div class="phone-mock"><div class="iphone-13mini"><video src="../images/HSBC/hsbc-quick-cancel.mp4" width="706" height="1528" autoplay muted loop playsinline preload="auto" aria-label="Screen recording: a Money Out notification arrives on the iPhone home screen, the user taps Cancel, confirms cancelling the £100 payment in the app, sees it is cancelled and reports it as fraud"></video><span class="phone-island" aria-hidden="true"></span></div></div>
-        </div>
-        <div class="fr" role="tabpanel" id="fpanel-4" aria-labelledby="ftab-4" hidden>
-          <div class="ft">
-            <div class="ft-num">Feature 04</div>
-            <div class="ft-title">Encouraging Lowering Transaction Limit</div>
-            <div class="ft-desc">Before the scam happens, we suggest the bank's scam prevention method in advance, instead of expecting the user to already know.</div>
+          <div class="fr">
+            <div class="ft">
+              <div class="ft-num">4</div>
+              <div class="ft-title">Encouraging Lowering Transaction Limit</div>
+              <div class="ft-desc">Before the scam happens, we suggest the bank's scam prevention method in advance, instead of expecting the user to already know.</div>
+            </div>
+            <div class="phone-mock"><div class="iphone-13mini"><img src="../images/HSBC/hsbc-daily-limit.png" width="704" height="1526" loading="lazy" alt="Confirmation screen after a £100 transfer: Thank You, the payment details, and a prompt to set a daily limit to stay safer, because a daily limit greatly reduces the risk of unauthorised transfers"><span class="phone-island" aria-hidden="true"></span></div></div>
           </div>
-          <div class="phone-mock"><div class="iphone-13mini"><img src="../images/HSBC/hsbc-daily-limit.png" width="704" height="1526" loading="lazy" alt="Confirmation screen after a £100 transfer: Thank You, the payment details, and a prompt to set a daily limit to stay safer, because a daily limit greatly reduces the risk of unauthorised transfers"><span class="phone-island" aria-hidden="true"></span></div></div>
-        </div>
-        <div class="ftabs-nav">
-          <button type="button" data-step="-1"><span aria-hidden="true">←</span> Previous</button>
-          <span class="ftabs-count" aria-live="polite">1 / 4</span>
-          <button type="button" data-step="1">Next <span aria-hidden="true">→</span></button>
         </div>
       </div>
     </section>
@@ -1170,7 +1174,8 @@ mark.hl-red { background:#F9D5D1; color:inherit; padding:1px 3px; border-radius:
       <div class="ideas">
         <div class="ideas-grid">
         <ol class="idea-rows">
-          <li class="idea-row">
+          <li class="idea-row is-on" tabindex="0">
+            <div class="idea-set">
             <div class="idea-story is-scammed">
               <img class="idea-pin" src="../images/HSBC/persona-2.jpg" width="240" height="320" alt="" loading="lazy"><span class="idea-user">User 2 · Scammed</span>
               <p>As an HSBC customer, <b>I want</b> simple daily habits to prevent scams, <b>so that</b> I can protect myself with minimal effort.</p>
@@ -1182,8 +1187,11 @@ mark.hl-red { background:#F9D5D1; color:inherit; padding:1px 3px; border-radius:
                 <div class="idea-title">Tips on the loading and completion pages</div>
               </div>
             </div>
+            </div>
           </li>
-          <li class="idea-row">
+          <li class="idea-row" tabindex="0">
+            <span class="idea-tap" aria-hidden="true"></span>
+            <div class="idea-set">
             <div class="idea-story is-scammed">
               <img class="idea-pin" src="../images/HSBC/persona-2.jpg" width="240" height="320" alt="" loading="lazy"><span class="idea-user">User 2 · Scammed</span>
               <p>As an HSBC customer, <b>I want</b> to easily reduce or manage my daily transfer limit, <b>so that</b> even if I’m tricked, the loss is capped.</p>
@@ -1195,8 +1203,10 @@ mark.hl-red { background:#F9D5D1; color:inherit; padding:1px 3px; border-radius:
                 <div class="idea-title">Encourage lowering the daily transfer limit</div>
               </div>
             </div>
+            </div>
           </li>
-          <li class="idea-row">
+          <li class="idea-row" tabindex="0">
+            <div class="idea-set">
             <div class="idea-story">
               <img class="idea-pin" src="../images/HSBC/persona-1.jpg" width="386" height="480" alt="" loading="lazy"><span class="idea-user">User 1 · Not scammed</span>
               <p>As an HSBC customer, <b>I want</b> to verify suspicious messages inside the official app or website, <b>so that</b> I can check whether it is real without clicking any links.</p>
@@ -1208,8 +1218,10 @@ mark.hl-red { background:#F9D5D1; color:inherit; padding:1px 3px; border-radius:
                 <div class="idea-title">Quick upload on the home page</div>
               </div>
             </div>
+            </div>
           </li>
-          <li class="idea-row">
+          <li class="idea-row" tabindex="0">
+            <div class="idea-set">
             <div class="idea-story is-scammed">
               <img class="idea-pin" src="../images/HSBC/persona-2.jpg" width="240" height="320" alt="" loading="lazy"><span class="idea-user">User 2 · Scammed</span>
               <p>As an HSBC customer, <b>I want</b> extra verification (a call-back or security questions) for large transfers, <b>so that</b> the bank can step in before the money leaves.</p>
@@ -1221,8 +1233,10 @@ mark.hl-red { background:#F9D5D1; color:inherit; padding:1px 3px; border-radius:
                 <div class="idea-title">Extra verification in an unusual context</div>
               </div>
             </div>
+            </div>
           </li>
-          <li class="idea-row">
+          <li class="idea-row" tabindex="0">
+            <div class="idea-set">
             <div class="idea-story is-scammed">
               <img class="idea-pin" src="../images/HSBC/persona-2.jpg" width="240" height="320" alt="" loading="lazy"><span class="idea-user">User 2 · Scammed</span>
               <p>As an HSBC customer, <b>I want</b> the bank to step in before a risky transfer is completed, <b>so that</b> a potential loss is prevented before money leaves my account.</p>
@@ -1234,17 +1248,17 @@ mark.hl-red { background:#F9D5D1; color:inherit; padding:1px 3px; border-radius:
                 <div class="idea-title">Cancel a transfer after it is completed</div>
               </div>
             </div>
+            </div>
           </li>
         </ol>
         <div class="idea-score">
-              <div class="idea-pop-h">Scoring the ideas</div>
               <div class="idea-wrap" role="region" aria-label="Idea evaluation matrix">
               <table class="idea-matrix">
-                <thead><tr><th scope="col">Idea</th><th scope="col"><span>Feasibility</span></th><th scope="col"><span>Viability</span></th><th scope="col"><span>Desirability</span></th><th scope="col"><span>Average</span></th></tr></thead>
+                <thead><tr><th scope="col">Idea</th><th scope="col">Feasibility</th><th scope="col">Viability</th><th scope="col">Desirability</th><th scope="col">Average</th></tr></thead>
                 <tbody>
-                  <tr class="is-picked"><th scope="row"><span class="idea-id">N</span></th><td>5</td><td>5</td><td>5</td><td class="idea-avg">5.0</td></tr>
+                  <tr class="is-picked is-on"><th scope="row"><span class="idea-id">N</span></th><td>5</td><td>5</td><td>5</td><td class="idea-avg">5.0</td></tr>
                   <tr class="is-picked"><th scope="row"><span class="idea-id">C</span></th><td>5</td><td>5</td><td>5</td><td class="idea-avg">5.0</td></tr>
-                  <tr class="is-picked"><th scope="row"><span class="idea-id">A</span></th><td>5</td><td>5</td><td>4</td><td class="idea-avg">4.7</td></tr>
+                  <tr class="is-picked is-user1"><th scope="row"><span class="idea-id">A</span></th><td>5</td><td>5</td><td>4</td><td class="idea-avg">4.7</td></tr>
                   <tr class="is-picked"><th scope="row"><span class="idea-id">F</span></th><td>5</td><td>3</td><td>5</td><td class="idea-avg">4.3</td></tr>
                   <tr class="is-picked"><th scope="row"><span class="idea-id">S</span></th><td>5</td><td>4</td><td>4</td><td class="idea-avg">4.3</td></tr>
                   <tr class="idea-cut" aria-hidden="true"><td colspan="5"><span>Top 5 selected for redesign</span></td></tr>
@@ -1569,6 +1583,39 @@ document.querySelectorAll('.donut-card').forEach(card => {
 });
 </script>
 <script>
+// IDEATION — pointing at a set or at its row in the scoring table (or focusing / tapping it) makes that set the big one and lights up its row; otherwise N.
+// The sets and the picked rows are in the same order
+{
+  const sets = [...document.querySelectorAll('.idea-row')], rows = [...document.querySelectorAll('.idea-matrix .is-picked')];
+  const show = i => [sets, rows].forEach(l => l.forEach((el, k) => el.classList.toggle('is-on', k === i)));
+  const open = i => {
+    if (i) { endHint(); seen.disconnect(); }   // a small set was opened: no more hints
+    show(i);
+  };
+  // The hint plays once each time C scrolls into view, until a small set has been opened. With reduced motion only the dot shows
+  const ideas = document.querySelector('.ideas');
+  let timer;
+  const endHint = () => { clearTimeout(timer); ideas.classList.remove('is-hint'); show(0); };
+  const seen = new IntersectionObserver(([e]) => {
+    endHint();
+    if (!e.isIntersecting) return;
+    ideas.classList.add('is-hint');
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !ideas.querySelector('.idea-tap').offsetWidth) return;   // no dot: narrow screen, every set is open
+    timer = setTimeout(() => {
+      show(1);
+      // animate.css's "tada" while C grows. It runs on its own, so opening C halfway through does not cut it short
+      sets[1].animate({ scale: [1, .9, .9, 1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1], rotate: ['0deg', '-3deg', '-3deg', '3deg', '-3deg', '3deg', '-3deg', '3deg', '-3deg', '3deg', '0deg'], easing: 'ease' }, 1000);
+      timer = setTimeout(endHint, 1200);
+    }, 1250);
+  }, { rootMargin: '-20% 0px' });
+  seen.observe(sets[1]);
+  [sets, rows].forEach(l => l.forEach((el, i) => {
+    ['mouseenter', 'focus'].forEach(ev => el.addEventListener(ev, () => open(i)));
+    ['mouseleave', 'blur'].forEach(ev => el.addEventListener(ev, () => open(0)));
+  }));
+}
+</script>
+<script>
 // FIRST INTERVIEW CAROUSEL — scroll-snap does the moving (arrows, swipe, or a click on the peeking slide); this keeps track of
 // the slide in view, shows only the arrow that leads somewhere, fits the track to that slide's height (also when the
 // summary switch changes it), and swaps the interview's Purpose line to the one for that slide (data-purpose)
@@ -1716,6 +1763,6 @@ document.querySelectorAll('.aff-raw').forEach(raw => {
   document.addEventListener('pointerdown', e => { if (!raw.contains(e.target)) close(); });
 });
 </script>
-<script src="feature-tabs.js"></script>
+<script src="feature-scroll.js"></script>
 </body>
 </html>

@@ -152,24 +152,34 @@ p.ph,p.placeholder{color:#C4C4C0;font-style:italic;}
 .pt-pn b { font-weight:600; color:var(--pt-accent, #0350FD); }
 .pt-hl { color:var(--pt-accent, #0350FD); }
 .pt-need li { font-weight:600; color:var(--pt-accent, #0350FD); }
-/* FEATURE TABS — one feature at a time: a tab bar above, previous / next below */
-.ftabs{margin-top:8px;}
-/* contain: the row of tab names must not widen the page on phones; it scrolls sideways instead */
-.ftabs-bar{position:relative;display:flex;gap:28px;border-bottom:1px solid var(--border);overflow-x:auto;scrollbar-width:none;contain:inline-size;}
-.ftabs-bar::-webkit-scrollbar{display:none;}
-.ftabs-bar [role=tab]{flex:none;padding:0 0 12px;margin-bottom:-1px;border:0;border-bottom:2px solid transparent;background:none;font:inherit;font-size:11px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;white-space:nowrap;color:var(--muted);cursor:pointer;transition:color .2s,border-color .2s;}
-.ftabs-bar [role=tab]:hover{color:var(--ink);}
-.ftabs-bar [role=tab][aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink);}
-.ftabs .fr{border:0;}
-.ftabs [role=tabpanel][hidden]{display:none;}
-.ftabs-nav{display:flex;align-items:center;justify-content:space-between;padding-top:14px;border-top:1px solid var(--border);}
-.ftabs-nav button{display:inline-flex;align-items:center;gap:8px;padding:6px 0;border:0;background:none;font:inherit;font-size:11px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink);cursor:pointer;}
-.ftabs-count{font-size:11px;letter-spacing:0.12em;color:var(--muted);}
-/* habitta feature text */
-.ft{display:flex;flex-direction:column;gap:8px;}
-.ft-num{font-size:var(--cat);font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);}
-.ft-title{font-size:var(--catchy);font-weight:600;letter-spacing:-0.01em;line-height:1.25;}
-.ft-desc{font-size:var(--body);font-weight:300;color:var(--muted);line-height:1.7;}
+/* MAIN FEATURES — a numbered list with a phone beside it (feature-scroll.js marks the current feature with .is-on).
+   --ft-accent is the page's colour */
+.fscroll .fr:first-child{border-top:0;}
+.fscroll .fr:last-child{border-bottom:0;}
+.ft{display:grid;grid-template-columns:44px 1fr;column-gap:20px;}
+.ft-num{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:500;background:var(--ft-accent,#0350FD);color:var(--white);}
+.ft-title{padding:6px 0;font-size:var(--catchy);font-weight:600;letter-spacing:-0.01em;line-height:1.25;}
+.ft-desc{grid-column:2;font-size:var(--body);font-weight:300;color:var(--muted);line-height:1.7;}
+/* wide screens: the pin stays in the middle of the window for 60vh per feature. Smaller ones have no room for the whole list
+   next to the phone, so there the features stack and simply scroll by */
+@media(min-width:1025px) and (min-height:600px){
+  .fscroll{--pw:min(280px,calc((100vh - 120px) / 2.042));--ph:calc(var(--pw) * 2.042);height:calc(var(--ph) + 240vh);margin-top:32px;}
+  .fscroll-pin{position:sticky;top:calc(50vh + 28px - var(--ph) / 2);height:var(--ph);padding-right:calc(var(--pw) + 52px);display:grid;align-content:center;row-gap:20px;}
+  .fscroll .fr{display:contents;}
+  .fscroll .ft{grid-template-rows:auto 0fr;cursor:pointer;transition:grid-template-rows .4s;}
+  .fscroll .ft-num{background:#E8E8E5;color:var(--muted);transition:background .4s,color .4s;}
+  .fscroll .ft-title{font-size:24px;color:var(--muted);transition:color .4s;}
+  .fscroll .ft-desc{min-height:0;overflow:hidden;opacity:0;transition:opacity .4s;}
+  .fscroll .ft:hover .ft-title{color:var(--ink);}
+  .fscroll .is-on .ft{grid-template-rows:auto 1fr;}
+  .fscroll .is-on .ft-num{background:var(--ft-accent,#0350FD);color:var(--white);}
+  .fscroll .is-on .ft-title{color:var(--ink);}
+  .fscroll .is-on .ft-desc{opacity:1;}
+  /* the new phone fades in over the old one, which only goes once it is covered */
+  .fscroll .phone-mock{position:absolute;top:0;right:20px;width:var(--pw);opacity:0;transition:opacity 0s .4s;}
+  .fscroll .is-on .phone-mock{z-index:1;opacity:1;transition:opacity .4s;}
+}
+@media(prefers-reduced-motion:reduce){.fscroll .ft,.fscroll .ft *,.fscroll .phone-mock,.fscroll .is-on .phone-mock{transition:none;}}
 /* hsbc feature text */
 .feature-text{display:flex;flex-direction:column;gap:8px;}
 .feature-num{font-size:var(--cat);font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);}
@@ -335,6 +345,9 @@ p.ph,p.placeholder{color:#C4C4C0;font-style:italic;}
   .meta-item+.meta-item{border-left:none;padding-left:0;border-top:1px solid var(--border);padding-top:16px;}
   .kw-grid,.pillar-grid,.keyword-grid{grid-template-columns:1fr;}
   .fr,.feature-row{grid-template-columns:1fr;gap:20px;padding:24px 0;}
+  .ft{grid-template-columns:32px 1fr;column-gap:12px;}
+  .ft-num{width:32px;height:32px;font-size:15px;}
+  .ft-title{padding-top:1px;}
   .gif-ph{width:160px;aspect-ratio:9/16;margin:0 auto;}
   .persona-top{grid-template-columns:1fr;}
   .persona-photo{min-height:120px;border-right:none;border-bottom:1px solid var(--border);}

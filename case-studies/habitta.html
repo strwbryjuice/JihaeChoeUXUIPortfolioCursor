@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Earnify App — Jay Choe</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="casestudy.css?v=4">
+<link rel="stylesheet" href="casestudy.css?v=5">
 <style>
 /* SECTION SPACING — three times the shared 64px between sections; Overview → Keywords → next keep 64px, as does the last section */
 .section { margin-bottom:192px; }
@@ -436,21 +436,12 @@ img.hero-img { display:block; height:auto; object-fit:cover; }
   <!-- FEATURES -->
   <section class="section" id="features">
     <div class="mid-title">Main Features</div>
-    <div class="ftabs">
-      <div class="ftabs-bar" role="tablist" aria-label="Main features">
-        <button type="button" role="tab" id="ftab-1" aria-controls="fpanel-1" aria-selected="true">Adaptive Budgeting</button>
-        <button type="button" role="tab" id="ftab-2" aria-controls="fpanel-2" aria-selected="false" tabindex="-1">Financial Dashboard</button>
-        <button type="button" role="tab" id="ftab-3" aria-controls="fpanel-3" aria-selected="false" tabindex="-1">Goal Encouragement</button>
-        <button type="button" role="tab" id="ftab-4" aria-controls="fpanel-4" aria-selected="false" tabindex="-1">Dialogue Before Invest</button>
-      </div>
-      <div class="fr" role="tabpanel" id="fpanel-1" aria-labelledby="ftab-1"><div class="ft"><div class="ft-num">Feature 01</div><div class="ft-title">Adaptive Budgeting for Irregular Income</div><div class="ft-desc">A system that allows teens to manage fragmental income or irregular allowances without overspending, including "save-before-spend" mechanisms.</div></div><div class="phone-mock"><div class="iphone-13mini"><video src="../images/Habitta/earnify-adaptive-budgeting.mp4" width="700" height="1514" autoplay muted loop playsinline preload="auto" aria-label="Screen recording: after a missed saving day for the Nintendo goal, Penny reassures the teen and offers two options, saving double tomorrow or delaying the deadline by a day, and the teen chooses to save double"></video></div></div></div>
-      <div class="fr" role="tabpanel" id="fpanel-2" aria-labelledby="ftab-2" hidden><div class="ft"><div class="ft-num">Feature 02</div><div class="ft-title">Guidance-Teen Financial Dashboard</div><div class="ft-desc">A space for voluntary discussion and transparency where parents can view saving progress and provide positive feedback without "nagging" or causing stress.</div></div><div class="phone-mock"><div class="iphone-13mini"><video src="../images/Habitta/earnify-dashboard.mp4" width="700" height="1514" autoplay muted loop playsinline preload="auto" aria-label="Screen recording of the Earnify teen dashboard: the Insight tab with money left this month and shared budgets, then the Spending tab with recent transactions"></video></div></div></div>
-      <div class="fr" role="tabpanel" id="fpanel-3" aria-labelledby="ftab-3" hidden><div class="ft"><div class="ft-num">Feature 03</div><div class="ft-title">Goal with Occasional Encouragement</div><div class="ft-desc">For specific short-term (e.g., a laptop) and long-term goals to provide a sense of achievement.</div></div><div class="phone-mock"><div class="iphone-13mini"><video src="../images/Habitta/earnify-occasional-encouragement.mp4" width="700" height="1514" autoplay muted loop playsinline preload="auto" aria-label="Screen recording: Penny checks in on the Nintendo goal, asking what was hardest to save for this week, and later celebrates 15 days of saving in a row and asks for the teen’s tips"></video></div></div></div>
-      <div class="fr" role="tabpanel" id="fpanel-4" aria-labelledby="ftab-4" hidden><div class="ft"><div class="ft-num">Feature 04</div><div class="ft-title">Dialogue Before Invest</div><div class="ft-desc">Instead of just buying a commodity, teens must talk with AI and explain why they decided to invest — a human-in-the-loop safety guardrail.</div></div><div class="phone-mock"><div class="iphone-13mini"><video src="../images/Habitta/earnify-dialogue-before-invest.mp4" width="700" height="1514" autoplay muted loop playsinline preload="auto" aria-label="Screen recording: before buying, the teen starts a money talk with Penny, answers five questions about a company, then chooses what to buy and sees the updated pocket"></video></div></div></div>
-      <div class="ftabs-nav">
-        <button type="button" data-step="-1"><span aria-hidden="true">←</span> Previous</button>
-        <span class="ftabs-count" aria-live="polite">1 / 4</span>
-        <button type="button" data-step="1">Next <span aria-hidden="true">→</span></button>
+    <div class="fscroll">
+      <div class="fscroll-pin">
+        <div class="fr is-on"><div class="ft"><div class="ft-num">1</div><div class="ft-title">Adaptive Budgeting for Irregular Income</div><div class="ft-desc">A system that allows teens to manage fragmental income or irregular allowances without overspending, including "save-before-spend" mechanisms.</div></div><div class="phone-mock"><div class="iphone-13mini"><video src="../images/Habitta/earnify-adaptive-budgeting.mp4" width="700" height="1514" autoplay muted loop playsinline preload="auto" aria-label="Screen recording: after a missed saving day for the Nintendo goal, Penny reassures the teen and offers two options, saving double tomorrow or delaying the deadline by a day, and the teen chooses to save double"></video></div></div></div>
+        <div class="fr"><div class="ft"><div class="ft-num">2</div><div class="ft-title">Guidance-Teen Financial Dashboard</div><div class="ft-desc">A space for voluntary discussion and transparency where parents can view saving progress and provide positive feedback without "nagging" or causing stress.</div></div><div class="phone-mock"><div class="iphone-13mini"><video src="../images/Habitta/earnify-dashboard.mp4" width="700" height="1514" autoplay muted loop playsinline preload="auto" aria-label="Screen recording of the Earnify teen dashboard: the Insight tab with money left this month and shared budgets, then the Spending tab with recent transactions"></video></div></div></div>
+        <div class="fr"><div class="ft"><div class="ft-num">3</div><div class="ft-title">Goal with Occasional Encouragement</div><div class="ft-desc">For specific short-term (e.g., a laptop) and long-term goals to provide a sense of achievement.</div></div><div class="phone-mock"><div class="iphone-13mini"><video src="../images/Habitta/earnify-occasional-encouragement.mp4" width="700" height="1514" autoplay muted loop playsinline preload="auto" aria-label="Screen recording: Penny checks in on the Nintendo goal, asking what was hardest to save for this week, and later celebrates 15 days of saving in a row and asks for the teen’s tips"></video></div></div></div>
+        <div class="fr"><div class="ft"><div class="ft-num">4</div><div class="ft-title">Dialogue Before Invest</div><div class="ft-desc">Instead of just buying a commodity, teens must talk with AI and explain why they decided to invest — a human-in-the-loop safety guardrail.</div></div><div class="phone-mock"><div class="iphone-13mini"><video src="../images/Habitta/earnify-dialogue-before-invest.mp4" width="700" height="1514" autoplay muted loop playsinline preload="auto" aria-label="Screen recording: before buying, the teen starts a money talk with Penny, answers five questions about a company, then chooses what to buy and sees the updated pocket"></video></div></div></div>
       </div>
     </div>
   </section>
@@ -1344,6 +1335,6 @@ document.querySelectorAll('.iv-full').forEach(btn=>btn.addEventListener('click',
 document.querySelectorAll('.iv-toggle').forEach(btn=>btn.addEventListener('click',()=>{const on=btn.getAttribute('aria-pressed')!=='true';btn.setAttribute('aria-pressed',String(on));btn.closest('.iv-wrap').classList.toggle('show-'+btn.dataset.color,on);}));
 function toggleUTFindings(gridId,btnId){const grid=document.getElementById(gridId);const btn=document.getElementById(btnId);const isOpen=grid.classList.toggle('expanded');btn.classList.toggle('open',isOpen);btn.querySelector('span').textContent=isOpen?'Show less':'See 4 more findings';}
 </script>
-<script src="feature-tabs.js"></script>
+<script src="feature-scroll.js"></script>
 </body>
 </html>
